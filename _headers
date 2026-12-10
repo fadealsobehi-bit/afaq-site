@@ -1,0 +1,7 @@
+/*
+  X-Robots-Tag: noindex, nofollow
+  Referrer-Policy: same-origin
+  X-Content-Type-Options: nosniff
+/api/*
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: no-cache

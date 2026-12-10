@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كل البرامج | آفاق رقمية</title>
+<link rel="preload" href="fonts/tajawal-arabic-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="/favicon.png"><meta name="description" content="آفاق رقمية: برامج إنجليزي مباشرة للأطفال والكبار، وكورس المعلم الرقمي، وقصص الأطفال المصورة. استشارة وتقييم مستوى قبل التسجيل."><meta property="og:type" content="website"><meta property="og:locale" content="ar_AR"><meta property="og:site_name" content="آفاق رقمية"><meta property="og:title" content="كل البرامج | آفاق رقمية"><meta property="og:description" content="آفاق رقمية: برامج إنجليزي مباشرة للأطفال والكبار، وكورس المعلم الرقمي، وقصص الأطفال المصورة. استشارة وتقييم مستوى قبل التسجيل."><meta name="robots" content="noindex,nofollow"><script src="/preview.js"></script></head>
+<body>
+<header class="top"><div class="wrap nav"><a href="index.html" class="brand"><img src="logo.png" alt="" width="44" height="44">آفاق رقمية</a><nav class="menu" aria-label="التنقل الرئيسي"><a href="index.html">الرئيسية</a><a href="courses.html">البرامج</a><a href="level-test.html">اختبر مستواك</a><a href="blog">المقالات</a><a href="instructor.html">المؤسس</a><a href="about.html">من نحن</a><a href="contact.html">تواصل معنا</a></nav></div></header>
+<main>
+  <section class="page-hero"><div class="wrap">
+    <h1 id="h1">اختر مجالك</h1>
+    <p id="sub">ثلاثة مجالات بآفاق رقمية. اختر اللي بيناسبك وشوف برامجه.</p>
+  </div></section>
+  <section class="sec" style="padding-top:24px"><div class="wrap" id="groups" aria-live="polite"><ul><li><a href="program.html?c=kids-foundation-a0">إنجليزي الأطفال: المستوى التأسيسي</a></li><li><a href="program.html?c=kids-level1-a0plus">إنجليزي الأطفال: المستوى الأول</a></li><li><a href="program.html?c=kids-level2-a1">إنجليزي الأطفال: المستوى الثاني</a></li><li><a href="program.html?c=kids-level3-a2">إنجليزي الأطفال: المستوى الثالث</a></li><li><a href="program.html?c=kids-conversation-club">إنجليزي الأطفال: نادي المحادثة</a></li><li><a href="program.html?c=adults-foundation">إنجليزي الكبار: كورس التأسيس</a></li><li><a href="program.html?c=adults-conversation">إنجليزي الكبار: كورس المحادثة</a></li><li><a href="program.html?c=digital-teacher">المعلّم الرقمي</a></li><li><a href="course.html?c=kids-stories">قصص آفاق رقمية المصورة للأطفال</a></li></ul></div></section>
+</main>
+<footer id="foot"><div class="wrap fgrid"><div><a href="index.html" class="brand">آفاق رقمية</a><p class="fabout">آفاق رقمية: برامج إنجليزي مباشرة بمجموعات صغيرة للأطفال والكبار، والمعلّم الرقمي، والتسويق الرقمي.</p></div>
+<div><h2 class="fh">البرامج</h2><a href="program.html?c=kids-foundation-a0">إنجليزي الأطفال: المستوى التأسيسي</a><a href="program.html?c=kids-level1-a0plus">إنجليزي الأطفال: المستوى الأول</a><a href="program.html?c=kids-level2-a1">إنجليزي الأطفال: المستوى الثاني</a><a href="program.html?c=kids-level3-a2">إنجليزي الأطفال: المستوى الثالث</a><a href="program.html?c=kids-conversation-club">إنجليزي الأطفال: نادي المحادثة</a><a href="program.html?c=adults-foundation">إنجليزي الكبار: كورس التأسيس</a><a href="program.html?c=adults-conversation">إنجليزي الكبار: كورس المحادثة</a><a href="program.html?c=digital-teacher">المعلّم الرقمي</a><a href="course.html?c=kids-stories">قصص آفاق رقمية المصورة للأطفال</a></div>
+<div><h2 class="fh">الموقع</h2><a href="index.html">الرئيسية</a><a href="courses.html">البرامج</a><a href="level-test.html">اختبر مستواك</a><a href="blog">المقالات</a><a href="instructor.html">المؤسس</a><a href="about.html">من نحن</a><a href="contact.html">تواصل معنا</a><a href="stories.html">قصص الأطفال المصورة</a><a href="resources">كتيبات مجانية</a><a href="assessment.html">احجز تقييم مستوى</a><a href="privacy.html">الخصوصية</a><a href="terms.html">الشروط والاسترجاع</a></div>
+<div><h2 class="fh">تواصل</h2><a href="https://wa.me/962796894302">واتساب</a><a href="https://instagram.com/academy_856">@academy_856</a></div></div></footer>
+<script src="app.js"></script>
+<script>
+initHeader();
+const count = n => n === 1 ? 'برنامج واحد' : n === 2 ? 'برنامجان' : AR(n) + (n <= 10 ? ' برامج' : ' برنامجاً');
+(async () => {
+  try {
+    const [{ courses }, { categories }, { site }] = await Promise.all([api('/courses'), api('/categories'), api('/site')]);
+    const ins = site.instructor || {};
+    const trainer = c => (c.founder || (c.parent && by[c.parent] && by[c.parent].founder)) && ins.name ? bylineHtml({ ...ins, title: 'المدرّب' }) : '';
+    const cat = new URLSearchParams(location.search).get('cat') || location.hash.slice(1);
+    const by = Object.fromEntries(categories.map(c => [c.id, c]));
+    const kids = id => categories.filter(c => c.parent === id);
+    const card = c => `<article class="mycourse c-${esc(c.theme)}">
+      <div class="cover">${esc(c.title)}</div>
+      <div class="body"><h3>${esc(c.tagline || c.subtitle || c.title)}</h3>
+        <p class="muted">${esc(c.summary)}</p>
+        <p class="facts">${c.subscription ? '<span>قصص جديدة كل شهر</span>' : c.kind === 'live' ? '<span>حصص مباشرة على زوم</span>' : `<span>${AR(c.lessons)} درس</span><span>${AR(Math.max(1, Math.round(c.minutes / 60)))} ساعات</span>`}</p>
+        <div class="buy"><span class="price${c.price > 0 ? '' : ' ask'}">${priceText(c)}</span><a class="btn btn-coral btn-sm" href="${courseHref(c)}">شوف البرنامج</a></div>
+      </div></article>`;
+    const tile = (c, n, hl = 'h3') => {
+      const sub = kids(c.id).filter(k => k.courses);
+      return `<a class="catcard ${c.courses ? '' : 'soon'}" href="${catHref(c)}">
+        ${catIcon(c.id, n)}<${hl}>${esc(c.title)}</${hl}><p>${esc(c.desc)}</p>
+        ${c.parent ? '' : trainer(c)}
+        ${sub.length > 1 ? `<span class="chips">${sub.map(k => `<span class="badge">${esc(k.title)}</span>`).join('')}</span>` : ''}
+        ${c.courses ? `<span class="btn btn-line btn-sm">${count(c.courses)}</span>` : '<span class="badge">قريباً على المنصة</span>'}
+      </a>`;
+    };
+    const empty = '<div class="empty"><h3>قريباً على المنصة</h3><p>تابعنا ليوصلك الإعلان.</p></div>';
+    const g = $('#groups'), h1 = $('#h1'), sub = $('#sub');
+    const c0 = by[cat];
+
+    if (!c0) {
+      g.innerHTML = `<div class="catgrid dept">${categories.filter(c => !c.parent).map((c, n) => tile(c, n, 'h2')).join('')}</div>
+        <section class="grp" style="margin-top:46px"><div class="sec-h" style="margin-bottom:18px"><h2>كل البرامج والأسعار</h2></div>
+        <div class="ptools"><input id="psearch" type="search" placeholder="ابحث عن برنامج (مثال: أطفال، محادثة، معلم رقمي)" aria-label="ابحث عن برنامج" maxlength="60"><div class="chips" id="pchips" role="group" aria-label="تصفية حسب القسم"></div></div>
+        <p class="muted" id="pcount" aria-live="polite"></p><div id="plist"></div></section>`;
+      (() => {   // بحث وتصفية بالقسم (على الجهاز، بدون طلبات إضافية)
+        const norm = t => String(t || '').toLowerCase().replace(/[ً-ْـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/[^a-z0-9ء-ي ]/g, ' ').replace(/\s+/g, ' ').trim();
+        // كلمات متقاربة: اللي يكتبها الزائر بصيغ مختلفة (عربي/إنجليزي، مفرد/جمع)
+        const SYN = [['طفل', 'اطفال', 'الاطفال', 'ولد', 'بنت', 'kids', 'kid', 'children'], ['كبار', 'كبير', 'بالغ', 'adults', 'adult'], ['معلم', 'معلمين', 'مدرب', 'teacher'],
+          ['محادثه', 'حوار', 'كلام', 'تكلم', 'conversation', 'speaking', 'talk'], ['تاسيس', 'مبتدئ', 'مبتدي', 'foundation', 'beginner'],
+          ['انجليزي', 'انجليزيه', 'انكليزي', 'english', 'لغه', 'لغة'], ['نادي', 'club'], ['رقمي', 'digital', 'اونلاين', 'online']];
+        // نشيل سوابق عربية شائعة (ال، لل، بال، وال...) عشان "للأطفال" و"الكبار" و"بالإنجليزي" تنفهم
+        const strip = tok => tok.replace(/^(وال|بال|فال|كال|لل|ال)(?=.{2,})/, (m, p) => p === 'لل' ? '' : '').replace(/^ل(?=اطفال|كبار|معلم|تسويق)/, '');
+        const groupOf = tok => { const t = strip(tok); return SYN.find(g => g.includes(t) || g.includes(tok)) || [t]; };
+        const hay = c => norm([c.title, c.subtitle, c.summary, c.tagline, String(c.slug).replace(/-/g, ' '), (by[c.category] || {}).title, (by[(by[c.category] || {}).parent] || {}).title].join(' '));
+        const topOf = c => (by[c.category] && by[c.category].parent) || c.category;
+        const tops = categories.filter(k => !k.parent && courses.some(c => topOf(c) === k.id));
+        const matches = (c, q) => { const H = hay(c); return norm(q).split(' ').filter(Boolean).every(tok => groupOf(tok).some(a => H.includes(a))); };
+        let sel = '', term = '';
+        const draw = () => {
+          const l = courses.filter(c => (!sel || topOf(c) === sel) && (!term || matches(c, term)));
+          $('#plist').innerHTML = l.map(c => `<a class="prow" href="${courseHref(c)}"><span>${esc(c.title)}<small>${esc(c.subtitle || '')}</small></span><span class="pr">${priceText(c)}</span></a>`).join('') || '<p class="muted">ما لقينا برنامج بهالبحث. جرّب كلمة ثانية أو راسلنا على واتساب.</p>';
+          $('#pcount').textContent = AR(l.length) + (l.length === 1 ? ' برنامج' : ' برامج');
+          $('#pchips').innerHTML = [['', 'الكل'], ...tops.map(k => [k.id, k.title])].map(([id, t]) => `<button type="button" class="chip${id === sel ? ' on' : ''}" data-id="${esc(id)}" aria-pressed="${id === sel}">${esc(t)}</button>`).join('');
+          $$('#pchips .chip').forEach(b => b.onclick = () => { sel = b.dataset.id; draw(); });
+        };
+        $('#psearch').oninput = e => { term = e.target.value.trim(); draw(); };
+        const q0 = new URLSearchParams(location.search).get('q'); if (q0) { $('#psearch').value = q0; term = q0; }
+        draw();
+      })();
+    } else {
+      const parent = c0.parent && by[c0.parent];
+      document.title = c0.title + ' | آفاق رقمية';
+      h1.textContent = c0.title; sub.textContent = c0.desc;
+      const crumbs = `<p class="crumbs" style="padding:0 0 18px"><a href="index.html">الرئيسية</a> / <a href="courses.html">البرامج</a>${parent ? ` / <a href="courses.html?cat=${esc(parent.id)}">${esc(parent.title)}</a>` : ''} / ${esc(c0.title)}</p>`;
+      const ch = kids(c0.id);
+      if (trainer(c0)) sub.insertAdjacentHTML('afterend', `<div class="wrap">${trainer(c0)}</div>`);
+      if (ch.length) {
+        const groups = [...new Set(ch.map(k => k.group || ''))];
+        g.innerHTML = crumbs + groups.map(gr => `<section class="grp">
+          ${gr ? `<div class="sec-h" style="margin-bottom:22px"><h2>${esc(gr)}</h2></div>` : ''}
+          <div class="catgrid dept">${ch.filter(k => (k.group || '') === gr).map((k, n) => tile(k, n, gr ? 'h3' : 'h2')).join('')}</div></section>`).join('');
+      } else {
+        const l = courses.filter(c => c.category === c0.id);
+        g.innerHTML = crumbs + (l.length ? `<div class="catalog3">${l.map(card).join('')}</div>` : empty);
+        if (c0.id === 'kids' && l.length > 1) {   // مرشد: أي مستوى يناسب ابني؟
+          const det = await Promise.all(l.map(c => api('/courses/' + c.slug).catch(() => null)));
+          g.insertAdjacentHTML('beforeend', `<section class="grp" style="margin-top:40px"><div class="sec-h" style="margin-bottom:12px"><h2>أي مستوى يناسب ابني؟</h2><p>المستوى الدقيق بنحدده بتقييم مجاني قبل التسجيل. هاد جدول يساعدك تعرف الفرق.</p></div>
+            <table class="cmp"><thead><tr><th>المستوى</th><th>شو بيتعلّم</th><th>المنهج</th><th>الحصص</th></tr></thead><tbody>${det.filter(Boolean).map(d => { const L = (d.sales || {}).live || {};
+              return `<tr><td data-h="المستوى"><a href="${courseHref(d.course)}" style="text-decoration:underline">${esc(d.course.title.replace('إنجليزي الأطفال: ', ''))}</a></td><td data-h="شو بيتعلّم">${esc((d.sales || {}).sub || d.course.summary)}</td><td data-h="المنهج" dir="auto">${esc(L.books || '')}</td><td data-h="الحصص">${L.sessions ? AR(L.sessions) + ' حصة · ' + AR(L.sessionMinutes || 90) + ' دقيقة' : ''}</td></tr>`; }).join('')}</tbody></table>
+            <p style="margin-top:16px"><a class="btn btn-coral" href="assessment.html">احجز تقييم المستوى المجاني</a></p></section>`);
+        }
+      }
+    }
+  } catch { $('#groups').innerHTML = '<p class="muted">ما قدرنا نحمّل البرامج. حدّث الصفحة.</p>'; }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>البرنامج | آفاق رقمية</title>
+<link rel="preload" href="fonts/tajawal-arabic-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="/favicon.png"><meta name="robots" content="noindex,nofollow"><meta name="robots" content="noindex,nofollow"><script src="/preview.js"></script></head>
+<body class="hasbuy">
+<header class="top"><div class="wrap nav"><a href="index.html" class="brand"><img src="logo.png" alt="" width="44" height="44">آفاق رقمية</a><nav class="menu" aria-label="التنقل الرئيسي"><a href="index.html">الرئيسية</a><a href="courses.html">البرامج</a><a href="level-test.html">اختبر مستواك</a><a href="blog">المقالات</a><a href="instructor.html">المؤسس</a><a href="about.html">من نحن</a><a href="contact.html">تواصل معنا</a></nav></div></header>
+<main id="main"><div class="wrap"><p class="crumbs">نجهّز الصفحة…</p></div></main>
+<div class="stickybuy hidden" id="sticky"></div>
+
+<footer id="foot"><div class="wrap fgrid"><div><a href="index.html" class="brand">آفاق رقمية</a><p class="fabout">آفاق رقمية: برامج إنجليزي مباشرة بمجموعات صغيرة للأطفال والكبار، والمعلّم الرقمي، والتسويق الرقمي.</p></div>
+<div><h2 class="fh">البرامج</h2><a href="program.html?c=kids-foundation-a0">إنجليزي الأطفال: المستوى التأسيسي</a><a href="program.html?c=kids-level1-a0plus">إنجليزي الأطفال: المستوى الأول</a><a href="program.html?c=kids-level2-a1">إنجليزي الأطفال: المستوى الثاني</a><a href="program.html?c=kids-level3-a2">إنجليزي الأطفال: المستوى الثالث</a><a href="program.html?c=kids-conversation-club">إنجليزي الأطفال: نادي المحادثة</a><a href="program.html?c=adults-foundation">إنجليزي الكبار: كورس التأسيس</a><a href="program.html?c=adults-conversation">إنجليزي الكبار: كورس المحادثة</a><a href="program.html?c=digital-teacher">المعلّم الرقمي</a><a href="course.html?c=kids-stories">قصص آفاق رقمية المصورة للأطفال</a></div>
+<div><h2 class="fh">الموقع</h2><a href="index.html">الرئيسية</a><a href="courses.html">البرامج</a><a href="level-test.html">اختبر مستواك</a><a href="blog">المقالات</a><a href="instructor.html">المؤسس</a><a href="about.html">من نحن</a><a href="contact.html">تواصل معنا</a><a href="stories.html">قصص الأطفال المصورة</a><a href="resources">كتيبات مجانية</a><a href="assessment.html">احجز تقييم مستوى</a><a href="privacy.html">الخصوصية</a><a href="terms.html">الشروط والاسترجاع</a></div>
+<div><h2 class="fh">تواصل</h2><a href="https://wa.me/962796894302">واتساب</a><a href="https://instagram.com/academy_856">@academy_856</a></div></div></footer>
+<script src="app.js"></script>
+<script>
+const slug = new URLSearchParams(location.search).get('c');
+let D = null, SITE = {};
+const li = (arr, fn) => (arr || []).map(fn).join('');
+
+async function load() {
+  await initHeader();
+  const main = $('#main');
+  if (!slug) { main.innerHTML = '<div class="wrap"><p class="crumbs"><a href="courses.html">اختر برنامجاً من القائمة</a></p></div>'; return; }
+  try { D = await api('/courses/' + encodeURIComponent(slug)); SITE = (await api('/site')).site; }
+  catch (e) { main.innerHTML = `<div class="wrap"><p class="crumbs">${esc(e.message)} · <a href="courses.html">كل البرامج</a></p></div>`; return; }
+  const c = D.course, s = D.sales || {}, L = s.live || {}, X = D.extra || {};
+  if (c.kind !== 'live') { location.replace('course.html?c=' + encodeURIComponent(c.slug)); return; }
+  if (!/\|/.test(document.title) || /^البرنامج/.test(document.title)) document.title = c.title + ' | آفاق رقمية';   // نبقي عنوان السيرفر (فيه العمر وكلمة أونلاين) إن وُجد
+  if (window.fbq) fbq('track', 'ViewContent', { content_name: c.title, value: c.price, currency: 'USD' });
+
+  const rows = L.rows || [], cols = L.cols || [];
+  const unitMode = L.unit === 'وحدة'; // خطة بالوحدات (مثل Evolve) بدل الجلسات
+  const groups = [];
+  for (let i = 0; i < rows.length; i += 4) groups.push(rows.slice(i, i + 4).map((r, j) => ({ n: i + j + 1, r })));
+  const chips = [
+    L.age || '', L.level ? 'المستوى ' + L.level : '', L.perWeek ? (L.perWeek === 2 ? 'حصتين بالأسبوع' : AR(L.perWeek) + ' حصص بالأسبوع') : '', L.sessions ? AR(L.sessions) + ' جلسة' : '',
+    L.sessionMinutes ? AR(L.sessionMinutes) + ' دقيقة للجلسة' : '', L.duration ? 'مدة الكورس ' + L.duration : '',
+    L.group ? 'مجموعات من ' + L.group : (L.noGroupChip ? '' : 'مجموعات صغيرة'), L.intl ? 'مدرّبون من دول مختلفة' : '',
+    L.monthly ? 'دورة جديدة كل شهر' : '', unitMode && rows.length && !L.sessions ? AR(rows.length) + (L.books ? ' وحدة' : ' درساً') : ''].filter(Boolean);
+  const consult = consultHref(SITE, c.title);
+  const ext = consult.startsWith('http') ? 'target="_blank" rel="noopener"' : '';
+  const buyHref = 'checkout.html?c=' + encodeURIComponent(c.slug);
+
+  main.innerHTML = `
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">الرئيسية</a> / <a href="courses.html">البرامج</a> / ${esc(c.title)}</p>
+    <div class="cp">
+      <div>
+        <h1>${esc(c.title)}</h1>
+        <p class="sum">${esc(s.sub || c.summary)}</p>
+        ${SITE.rating ? `<p style="margin:-6px 0 14px">${starsHtml(SITE.rating, SITE.ratingCount)}</p>` : ''}
+        <div class="meta-row">${li(chips, x => `<span>${esc(x)}</span>`)}</div>
+        ${L.books ? `<p class="muted" style="margin-bottom:22px">المنهج: <b dir="ltr" style="color:var(--text)">${esc(L.books)}</b></p>` : ''}
+        <div class="cta-row" id="heroCta"></div>
+      </div>
+      <aside class="buybox">
+        <div class="cover c-${esc(c.theme)}">${esc(c.title)}</div>
+        <div class="in">
+          <span class="price${c.price > 0 ? '' : ' ask'}">${esc(priceText(c))}</span>${c.price > 0 ? `<small class="muted" style="display:block;margin-top:2px">للكورس كامل${L.duration ? ' · ' + esc(L.duration) : ''}</small>` : ''}
+          <div id="state"></div>
+          <ul>${[L.monthly ? 'دورة جديدة كل شهر' : 'الدفعة القادمة: ' + nextCohort() + ' (كل دفعة أول كل شهر)', 'حصص مباشرة على زوم' + (L.perWeek ? ' (حصتين بالأسبوع)' : ''), L.monthly ? '' : 'مواعيد مرنة: بتتحدد بعد التقييم', L.recorded ? 'تسجيل كل حصة متاح لك' : '', 'قروب واتساب للمتابعة', L.noReports ? '' : 'متابعة وتقارير'].filter(Boolean).map(x => '<li>' + esc(x) + '</li>').join('')}</ul>${D.seats ? (D.seats.left <= 0
+  ? `<p class="notice bad"><b>اكتملت مقاعد الدفعة القادمة.</b> <a href="assessment.html?w=1&t=${encodeURIComponent(c.title)}">سجّل اهتمامك للدفعة اللي بعدها</a></p>`
+  : `<p class="seats${D.seats.left <= 3 ? ' low' : ''}">${D.seats.left <= 3 ? 'آخر ' + AR(D.seats.left) + (D.seats.left === 1 ? ' مقعد' : D.seats.left === 2 ? ' مقعدين' : ' مقاعد') : D.seats.left >= D.seats.cap ? 'حدّ المجموعة ' + AR(D.seats.cap) + ' طلاب، مقاعد محدودة' : 'المقاعد المتاحة: ' + AR(D.seats.left) + ' من ' + AR(D.seats.cap)} بالدفعة القادمة</p>`) : ''}
+${L.recordedSoon ? `<p class="notice"><b>النسخة المسجّلة قريباً.</b> <a href="assessment.html?w=1&t=${encodeURIComponent(c.title)}">سجّل اهتمامك لنخبرك أول ما تنزل</a></p>` : ''}
+          <p class="safe">استشارة وويبنار تعريفي مجاني قبل التسجيل</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  ${s.video && s.video.id ? `<section class="sec" id="cvideo" style="padding-top:0"><div class="wrap"><div class="vwrap">
+      <button type="button" class="vposter" id="cvplay" aria-label="شغّل الفيديو التعريفي: ${esc(c.title)}">
+        ${s.video.thumb ? `<img src="${esc(s.video.thumb)}" alt="" width="1280" height="720">` : ''}
+        <span class="vbtn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 20 12 8 19 8 5"/></svg></span>
+        <span class="vcap">تعرّف على البرنامج${s.video.duration ? '<small> · ' + AR(s.video.duration) + ' ثانية</small>' : ''}</span>
+      </button></div></div></section>` : ''}
+
+  ${s.angles?.length ? `<section class="sec"><div class="wrap">
+    <div class="sec-h"><h2>ليش هالبرنامج؟</h2></div>
+    <div class="angles">${li(s.angles, (a, i) => `<article class="angle"><b>${AR(i + 1)}</b><div><h3>${esc(a.t)}</h3><p>${esc(a.d)}</p></div></article>`)}</div></div></section>` : ''}
+
+  ${c.outcomes.length ? `<section class="sec"><div class="wrap">
+    <div class="sec-h"><h2>شو رح يتعلّم؟</h2></div>
+    <ul class="learn" style="margin:0">${li(c.outcomes, o => `<li>${esc(o)}</li>`)}</ul></div></section>` : ''}
+
+  ${(s.forWho?.length || s.notFor?.length || s.shift?.body) ? `<section class="sec"><div class="wrap">
+    <div class="sec-h"><h2>لمين هالبرنامج؟</h2></div>
+    ${s.forWho?.length ? `<ul class="learn" style="margin:0 0 18px">${li(s.forWho, o => `<li>${esc(o)}</li>`)}</ul>` : ''}
+    ${s.notFor?.length ? `<h3 style="margin:8px 0">ولمين مو مناسب؟</h3><p class="muted" style="font-size:18px">${s.notFor.map(esc).join(' · ')}</p>` : ''}
+    ${s.shift?.body ? `<div class="notice" style="margin-top:18px"><b>${esc(s.shift.title || '')}</b><br>${esc(s.shift.body)}</div>` : ''}
+  </div></section>` : ''}
+
+  ${X.how ? `<section class="sec"><div class="wrap"><div class="two-col" style="gap:34px">
+    <div><div class="sec-h"><h2>كيف تسير الحصص؟</h2></div><ul class="learn" style="margin:0;grid-template-columns:1fr">${li(X.how, o => `<li>${esc(o)}</li>`)}</ul></div>
+    <div><div class="sec-h"><h2>ما الذي تحتاجه لتبدأ؟</h2></div><ul class="learn" style="margin:0;grid-template-columns:1fr">${li(X.requirements, o => `<li>${esc(o)}</li>`)}</ul></div>
+  </div></div></section>` : ''}
+
+  ${groups.length ? `<section class="sec" id="plan"><div class="wrap">
+    <div class="sec-h"><h2>${unitMode && L.books ? 'خطة الوحدات' : unitMode ? 'خطة الدروس' : 'خطة الجلسات'}</h2><p>${unitMode ? AR(rows.length) + (L.books ? ' وحدة من الكتاب، بتتوزّع على مدة الكورس.' : ' درساً، بتتوزّع على الحصص المباشرة.') : AR(rows.length) + ' جلسة، كل جلسة بموضوعها وقواعدها ومحادثتها.'}</p></div>
+    ${li(groups, (g, gi) => `<details class="module" ${gi === 0 ? 'open' : ''}>
+      <summary>${unitMode && L.books ? 'الوحدات' : unitMode ? 'الدروس' : 'الجلسات'} ${AR(g[0].n)} إلى ${AR(g[g.length - 1].n)} <span>${AR(g.length)} ${unitMode && L.books ? 'وحدات' : unitMode ? 'دروس' : 'جلسات'}</span></summary>
+      <ul>${li(g, x => `<li class="sess"><b>${AR(x.n)}.</b> <span>${esc(x.r[0])}
+        ${x.r.slice(1).map((v, k) => v ? `<small>${esc(cols[k + 1] || '')}: <bdi>${esc(v)}</bdi></small>` : '').join('')}</span></li>`)}</ul>
+    </details>`)}
+  </div></section>` : ''}
+
+  <section class="sec dark" id="how"><div class="wrap">
+    <div class="sec-h"><h2>كيف تبدأ؟</h2></div>
+    <ol class="steps">
+      <li class="step"><h3>استشارة وتقييم مستوى</h3><p>بنقيّم المستوى وبنحدد الفئة العمرية، وبنحطّك بالكورس المناسب.</p></li>
+      <li class="step"><h3>سجّل وادفع</h3><p>من المنصة بالطريقة المتاحة عندك، وارفع صورة الإيصال.</p></li>
+      <li class="step"><h3>نضيفك للقروب</h3><p>بعد مراجعة الإيصال بنضيفك لقروب واتساب وبنرسل لك رابط زوم.</p></li>
+      <li class="step"><h3>ابدأ أول جلسة</h3><p>حصص مباشرة بمجموعة صغيرة، وبتتابع تقدّمك معنا.</p></li>
+    </ol>
+  </div></section>
+
+  <section class="sec"><div class="wrap"><div class="promise">
+    <p>الاستشارة والتقييم وويبنار التعريف مجانية قبل أي دفع، وبعدها بتقرّر إذا بدك تسجّل.</p>
+    <a class="btn btn-coral" href="${esc(consult)}" ${ext}>احجز استشارتك المجانية</a>
+  </div></div></section>
+
+  ${(X.faq || s.faq || []).length ? `<section class="sec"><div class="wrap">
+    <div class="sec-h"><h2>أسئلة بتخطر ببالك</h2></div>
+    <div class="faq">${li(X.faq || s.faq, x => `<details><summary>${esc(x.q)}</summary><p>${esc(x.a)}</p></details>`)}</div></div></section>` : ''}
+
+  ${(X.related || []).length ? `<section class="sec"><div class="wrap">
+    <div class="sec-h"><h2>برامج ذات صلة</h2></div>
+    <div class="rel-grid">${li(X.related, r => `<a class="prow" href="${r.kind === 'live' ? 'program.html' : 'course.html'}?c=${encodeURIComponent(r.slug)}"><span>${esc(r.title)}<small>${esc(r.subtitle || '')}</small></span><span class="pr">${r.price > 0 ? usd(r.price) : ''}</span></a>`)}</div></div></section>` : ''}
+
+  <section class="final dark"><div class="wrap">
+    <h2>${esc(s.cta || 'جاهز تبدأ؟')}</h2>
+    <p>استشارة مجانية قبل أي دفع.</p>
+    <div id="finalCta"></div>
+  </div></section>`;
+
+  const cvp = $('#cvplay');
+  if (cvp) cvp.onclick = () => {
+    const v = s.video, f = document.createElement('iframe');
+    f.src = 'https://player.vimeo.com/video/' + v.id + '?autoplay=1&dnt=1' + (v.h ? '&h=' + v.h : '');
+    f.allow = 'autoplay; fullscreen; picture-in-picture'; f.allowFullscreen = true; f.title = 'فيديو تعريفي: ' + c.title;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    cvp.closest('.vwrap').replaceChildren(f);
+  };
+  renderState(consult, ext, buyHref);
+}
+
+function renderState(consult, ext, buyHref) {
+  const c = D.course, o = D.order, full = !!(D.seats && D.seats.left <= 0), canBuy = c.price > 0 && !full;
+  if (full) { consult = 'assessment.html?w=1&t=' + encodeURIComponent(c.title); ext = ''; }
+  const consultBtn = (cls) => `<a class="btn ${cls}" href="${esc(consult)}" ${ext}>${full ? 'سجّل بقائمة الانتظار' : 'احجز استشارة مجانية'}</a>`;
+  let main, hero;
+  if (D.enrolled) {
+    main = '<p class="notice">أنت مسجّل بهالبرنامج. بنضيفك لقروب واتساب وبنرسل لك رابط زوم.</p><a class="btn btn-line btn-block" href="dashboard.html">كورساتي</a>';
+    hero = '<span class="notice" style="margin:0">أنت مسجّل بهالبرنامج</span>';
+  } else if (o && o.status === 'pending') {
+    main = '<p class="notice">طلبك قيد المراجعة. بعد الموافقة بنضيفك لقروب واتساب.</p>';
+    hero = '<span class="notice" style="margin:0">طلبك قيد المراجعة</span>';
+  } else {
+    const rej = o && o.status === 'rejected' ? `<p class="notice bad">تم رفض طلبك السابق${o.note ? ': ' + esc(o.note) : ''}. تقدر تحاول مرة ثانية.</p>` : '';
+    main = rej + (canBuy
+      ? `<a class="btn btn-coral btn-block" href="${buyHref}">سجّل الآن</a>` + consultBtn('btn-line btn-block')
+      : consultBtn('btn-coral btn-block'));
+    hero = canBuy ? `<a class="btn btn-coral" href="${buyHref}">سجّل الآن</a>` + consultBtn('btn-line') : consultBtn('btn-coral');
+  }
+  $('#state').innerHTML = main;
+  $('#heroCta').innerHTML = hero;
+  $('#finalCta').innerHTML = hero;
+  const st = $('#sticky');
+  if (!D.enrolled && !(o && o.status === 'pending')) {
+    st.classList.remove('hidden');
+    st.innerHTML = `<span class="price${canBuy ? '' : ' ask'}">${esc(priceText(c))}</span>` + (canBuy ? `<a class="btn btn-coral" href="${buyHref}">سجّل الآن</a>` : `<a class="btn btn-coral" href="${esc(consult)}" ${ext}>${full ? 'قائمة الانتظار' : 'استشارة مجانية'}</a>`);
+  } else st.classList.add('hidden');
+}
+load();
+</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>احجز تقييم مستوى مجاني | آفاق رقمية</title>
+<link rel="preload" href="fonts/tajawal-arabic-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="/favicon.png"><meta name="robots" content="noindex,nofollow"><meta name="robots" content="noindex,nofollow"><script src="/preview.js"></script></head>
+<body>
+<header class="top"><div class="wrap nav"><a href="index.html" class="brand"><img src="logo.png" alt="" width="44" height="44">آفاق رقمية</a><nav class="menu" aria-label="التنقل الرئيسي"><a href="index.html">الرئيسية</a><a href="courses.html">البرامج</a><a href="level-test.html">اختبر مستواك</a><a href="blog">المقالات</a><a href="instructor.html">المؤسس</a><a href="about.html">من نحن</a><a href="contact.html">تواصل معنا</a></nav></div></header>
+<main>
+  <section class="page-hero"><div class="wrap">
+    <h1>احجز تقييم مستوى مجاني</h1>
+    <p>بنقيّم المستوى وبنحدد الفئة العمرية، وبنحطّه بالكورس المناسب. بعدها بتقرر إذا بدك تسجّل.</p>
+    <p style="margin-top:8px"><a href="level-test.html" style="text-decoration:underline;font-weight:800">للكبار: جرّب اختبار المستوى المجاني (١٠ دقائق) أولاً</a></p>
+  </div></section>
+  <section class="sec" style="padding-top:24px"><div class="wrap">
+    <div class="asmt">
+      <form id="lf" class="cform" novalidate>
+        <label class="field">الاسم<input name="name" autocomplete="name" required maxlength="80"></label>
+        <label class="field">البريد الإلكتروني<input name="email" type="email" dir="ltr" inputmode="email" autocomplete="email" placeholder="name@example.com" required maxlength="120"></label>
+        <label class="field">رقم الواتساب (مع رمز الدولة)<input name="whatsapp" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="9627xxxxxxxx" required maxlength="30"></label>
+        <label class="field">عمر الطالب<input name="age" inputmode="numeric" maxlength="40" placeholder="مثال: ٩ سنوات"></label>
+        <label class="field">شو مهتم فيه؟<select name="interest" id="interest"><option value="">لسا ما قررت</option></select></label>
+        <label class="field">ملاحظة (اختياري)<textarea name="message" rows="3" maxlength="500"></textarea></label>
+        <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;inset-inline-start:-9999px;width:1px;height:1px;opacity:0">
+        <label class="check" style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" name="consent" id="consent" style="width:22px;height:22px;flex:none;margin-top:4px"><span>أوافق أن تتواصل معي آفاق رقمية على واتساب بخصوص طلبي. اطّلعت على <a href="privacy.html" target="_blank" rel="noopener" style="text-decoration:underline">سياسة الخصوصية</a>.</span></label>
+        <p class="err hidden" id="err" role="alert"></p>
+        <button class="btn btn-coral btn-block" id="send" type="submit">أرسل الطلب</button>
+        <p class="muted" style="text-align:center">بنتواصل معك على واتساب بخصوص طلبك، وبنحمي بياناتك حسب سياسة الخصوصية.</p>
+      </form>
+      <div id="done" class="notice hidden" role="status"></div>
+    </div>
+  </div></section>
+</main>
+<footer id="foot"><div class="wrap fgrid"><div><a href="index.html" class="brand">آفاق رقمية</a><p class="fabout">آفاق رقمية: برامج إنجليزي مباشرة بمجموعات صغيرة للأطفال والكبار، والمعلّم الرقمي، والتسويق الرقمي.</p></div>
+<div><h2 class="fh">البرامج</h2><a href="program.html?c=kids-foundation-a0">إنجليزي الأطفال: المستوى التأسيسي</a><a href="program.html?c=kids-level1-a0plus">إنجليزي الأطفال: المستوى الأول</a><a href="program.html?c=kids-level2-a1">إنجليزي الأطفال: المستوى الثاني</a><a href="program.html?c=kids-level3-a2">إنجليزي الأطفال: المستوى الثالث</a><a href="program.html?c=kids-conversation-club">إنجليزي الأطفال: نادي المحادثة</a><a href="program.html?c=adults-foundation">إنجليزي الكبار: كورس التأسيس</a><a href="program.html?c=adults-conversation">إنجليزي الكبار: كورس المحادثة</a><a href="program.html?c=digital-teacher">المعلّم الرقمي</a><a href="course.html?c=kids-stories">قصص آفاق رقمية المصورة للأطفال</a></div>
+<div><h2 class="fh">الموقع</h2><a href="index.html">الرئيسية</a><a href="courses.html">البرامج</a><a href="level-test.html">اختبر مستواك</a><a href="blog">المقالات</a><a href="instructor.html">المؤسس</a><a href="about.html">من نحن</a><a href="contact.html">تواصل معنا</a><a href="stories.html">قصص الأطفال المصورة</a><a href="resources">كتيبات مجانية</a><a href="assessment.html">احجز تقييم مستوى</a><a href="privacy.html">الخصوصية</a><a href="terms.html">الشروط والاسترجاع</a></div>
+<div><h2 class="fh">تواصل</h2><a href="https://wa.me/962796894302">واتساب</a><a href="https://instagram.com/academy_856">@academy_856</a></div></div></footer>
+<script src="app.js"></script>
+<script>
+const ME0 = initHeader();
+(async () => {
+  const sp = new URLSearchParams(location.search), t = sp.get('t') || '';
+  const waitlist = sp.get('w') === '1';
+  if (waitlist) { document.querySelector('h1').textContent = 'سجّل اهتمامك بالنسخة المسجّلة'; document.querySelector('.page-hero p').textContent = 'اترك بياناتك وبنخبرك أول ما تنزل النسخة المسجّلة.'; $('#send').textContent = 'سجّلني بقائمة الانتظار'; }
+  const [{ courses }, { categories }, { site }] = await Promise.all([api('/courses'), api('/categories'), api('/site')]);
+  const sel = $('#interest');
+  const by = Object.fromEntries(categories.map(c => [c.id, c]));
+  const groups = {};
+  courses.forEach(c => { const k = (by[by[c.category]?.parent]?.title) || (by[c.category]?.title) || 'برامج'; (groups[k] = groups[k] || []).push(c); });
+  Object.entries(groups).forEach(([g, list]) => {
+    const og = document.createElement('optgroup'); og.label = g;
+    list.forEach(c => { const o = document.createElement('option'); o.value = c.title; o.textContent = c.title; if (c.title === t) o.selected = true; og.append(o); });
+    sel.append(og);
+  });
+  const wa = String(site.contact?.whatsapp || '').replace(/\D/g, '');
+  // تعبئة تلقائية: من الحساب لو مسجّل دخول، وإلا من آخر مرة عبّى فيها على هالجهاز
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem('afaq-lead') || '{}'); } catch { /* ما في تخزين */ }
+  const me = await ME0;
+  const F = $('#lf');
+  const fill = (k, v) => { if (v && F[k] && !F[k].value) F[k].value = v; };
+  fill('name', (me && me.name) || saved.name); fill('email', (me && me.email) || saved.email); fill('whatsapp', saved.whatsapp);
+  $('#lf').onsubmit = async e => {
+    e.preventDefault();
+    const err = $('#err'), btn = $('#send'), f = Object.fromEntries(new FormData(e.target));
+    err.classList.add('hidden');
+    if (!$('#consent').checked) { err.textContent = 'لازم توافق على التواصل معك لنكمل الطلب'; err.classList.remove('hidden'); $('#consent').focus(); return; }
+    btn.disabled = true;
+    try {
+      await api('/leads', { method: 'POST', body: { ...f, consent: true, utm: utmString(), source: waitlist ? 'waitlist' : '' } });
+      try { localStorage.setItem('afaq-lead', JSON.stringify({ name: f.name, email: f.email, whatsapp: f.whatsapp })); } catch { /* تجاهل */ }
+      if (window.fbq) fbq('track', 'Lead');
+      $('#lf').classList.add('hidden');
+      const d = $('#done'); d.classList.remove('hidden');
+      d.setAttribute('tabindex', '-1'); d.focus();
+      d.innerHTML = `<b>وصلنا طلبك، شكراً ${esc(f.name)}.</b><br>رح نتواصل معك على واتساب خلال ٢٤ ساعة لتحديد موعد التقييم.`
+        + (wa ? `<p style="margin-top:14px"><a class="btn btn-line" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent('أهلاً، أنا ' + f.name + '. حجزت تقييم مستوى من الموقع' + (f.interest ? ' (' + f.interest + ')' : ''))}">أو راسلنا مباشرة على واتساب</a></p>` : '');
+    } catch (x) { err.textContent = x.message; err.classList.remove('hidden'); btn.disabled = false; const bad = /بريد/.test(x.message) ? F.email : /واتساب/.test(x.message) ? F.whatsapp : /اسمك/.test(x.message) ? F.name : null; if (bad) { bad.setAttribute('aria-invalid', 'true'); bad.focus(); } }
+  };
+})();
+</script>
+</body>
+</html>

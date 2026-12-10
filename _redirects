@@ -1,0 +1,9 @@
+/auth.html /preview-notice.html 200
+/admin.html /preview-notice.html 200
+/dashboard.html /preview-notice.html 200
+/checkout.html /preview-notice.html 200
+/learn.html /preview-notice.html 200
+/certificate.html /preview-notice.html 200
+/course.html /courses.html 301
+/download/* /preview-notice.html 200
+/sitemap.xml /preview-notice.html 200

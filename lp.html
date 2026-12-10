@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>آفاق رقمية</title>
+<link rel="preload" href="fonts/tajawal-arabic-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<style>
+.lp-top{background:var(--panel);border-bottom:1px solid var(--line)}
+.lp-top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.lp-top .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px}
+.lp-hero{padding:28px 0 36px}
+.lp-hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:start}
+.lp-hero h1{font-size:clamp(28px,5vw,44px);margin-bottom:10px}
+.lp-hero .sum{color:var(--muted);font-size:20px;margin-bottom:16px}
+.lp-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.lp-chips span{background:var(--mint);color:var(--teal-ink);font-weight:800;font-size:15px;padding:4px 14px;border-radius:99px}
+.lp-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);padding:22px;box-shadow:var(--shadow)}
+.lp-card h2{font-size:22px;margin-bottom:4px}
+.lp-card .price{font-weight:900;font-size:30px;color:var(--teal-ink)}
+.lp-card .cform{margin-top:12px}
+.lp-seats{font-weight:800;color:var(--teal-ink);margin:2px 0 6px}
+.lp-seats.low{color:var(--coral)}
+.lp-sec{padding:34px 0}
+.lp-sec h2{font-size:28px;margin-bottom:16px}
+.lp-angles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.lp-angles article{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);padding:18px}
+.lp-angles h3{font-size:19px;margin-bottom:4px}
+.lp-angles p{color:var(--muted);font-size:17px;line-height:1.7}
+.lp-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;list-style:none}
+.lp-steps li{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);padding:18px}
+.lp-steps b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--coral);color:#fff;margin-bottom:8px}
+.lp-foot{padding:26px 0 90px;color:var(--muted);font-size:15px;text-align:center}
+.lp-foot a{text-decoration:underline;margin:0 8px}
+.lp-sticky{position:fixed;inset-inline:0;bottom:0;background:var(--panel);border-top:1px solid var(--line);padding:10px 16px;display:none;z-index:20}
+@media(max-width:860px){
+  .lp-hero .wrap{grid-template-columns:1fr;gap:20px}
+  .lp-sticky{display:block}
+  .learn{grid-template-columns:1fr}
+}
+</style>
+<link rel="icon" type="image/png" href="/favicon.png"><meta name="robots" content="noindex,nofollow"><meta name="robots" content="noindex,nofollow"><script src="/preview.js"></script></head>
+<body>
+<header class="lp-top"><div class="wrap"><a class="brand" href="index.html"><img src="logo.png" alt="" width="40" height="40">آفاق رقمية</a><a class="btn btn-line btn-sm" id="topwa" target="_blank" rel="noopener" href="#">واتساب</a></div></header>
+<main id="main"><div class="wrap"><p class="crumbs">نجهّز الصفحة…</p></div></main>
+<div class="lp-sticky hidden" id="sticky"><a class="btn btn-coral btn-block" href="#form">احجز مكانك الآن</a></div>
+
+<footer id="foot"><div class="wrap fgrid"><div><a href="index.html" class="brand">آفاق رقمية</a><p class="fabout">آفاق رقمية: برامج إنجليزي مباشرة بمجموعات صغيرة للأطفال والكبار، والمعلّم الرقمي، والتسويق الرقمي.</p></div>
+<div><h2 class="fh">البرامج</h2><a href="program.html?c=kids-foundation-a0">إنجليزي الأطفال: المستوى التأسيسي</a><a href="program.html?c=kids-level1-a0plus">إنجليزي الأطفال: المستوى الأول</a><a href="program.html?c=kids-level2-a1">إنجليزي الأطفال: المستوى الثاني</a><a href="program.html?c=kids-level3-a2">إنجليزي الأطفال: المستوى الثالث</a><a href="program.html?c=kids-conversation-club">إنجليزي الأطفال: نادي المحادثة</a><a href="program.html?c=adults-foundation">إنجليزي الكبار: كورس التأسيس</a><a href="program.html?c=adults-conversation">إنجليزي الكبار: كورس المحادثة</a><a href="program.html?c=digital-teacher">المعلّم الرقمي</a><a href="course.html?c=kids-stories">قصص آفاق رقمية المصورة للأطفال</a></div>
+<div><h2 class="fh">الموقع</h2><a href="index.html">الرئيسية</a><a href="courses.html">البرامج</a><a href="level-test.html">اختبر مستواك</a><a href="blog">المقالات</a><a href="instructor.html">المؤسس</a><a href="about.html">من نحن</a><a href="contact.html">تواصل معنا</a><a href="stories.html">قصص الأطفال المصورة</a><a href="resources">كتيبات مجانية</a><a href="assessment.html">احجز تقييم مستوى</a><a href="privacy.html">الخصوصية</a><a href="terms.html">الشروط والاسترجاع</a></div>
+<div><h2 class="fh">تواصل</h2><a href="https://wa.me/962796894302">واتساب</a><a href="https://instagram.com/academy_856">@academy_856</a></div></div></footer>
+<script src="app.js"></script>
+<script>
+(async () => {
+  const sp = new URLSearchParams(location.search), slug = sp.get('c');
+  const main = $('#main'), li = (a, f) => (a || []).map(f).join('');
+  if (!slug) { location.replace('courses.html'); return; }
+  let D, site = {};
+  try { [D, site] = [await api('/courses/' + encodeURIComponent(slug)), (await api('/site')).site]; }
+  catch { location.replace('courses.html'); return; }
+  loadPixel(site);
+  const c = D.course, s = D.sales || {}, L = s.live || {};
+  if (c.kind !== 'live') { location.replace('course.html?c=' + encodeURIComponent(c.slug)); return; }
+  document.title = c.title + ' | آفاق رقمية';
+  const wa = String((site.contact || {}).whatsapp || '').replace(/\D/g, '');
+  if (wa) $('#topwa').href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent('أهلاً، بدي أسأل عن ' + c.title);
+  else $('#topwa').remove();
+
+  const full = !!(D.seats && D.seats.left <= 0);
+  const kids = /kids/.test(c.slug) || /سنة|سنوات/.test(L.age || '');
+  const chips = [L.age || '', L.perWeek ? (L.perWeek === 2 ? 'حصتين بالأسبوع' : AR(L.perWeek) + ' حصص بالأسبوع') : '', L.sessionMinutes ? AR(L.sessionMinutes) + ' دقيقة للحصة' : '',
+    L.group ? 'مجموعات من ' + L.group : '', L.monthly ? 'دورة جديدة كل شهر' : ''].filter(Boolean);
+  const btnLabel = full ? 'سجّلني بقائمة الانتظار' : L.monthly ? 'احجز مكانك' : 'احجز تقييم المستوى المجاني';
+  const seats = D.seats && !full ? `<p class="lp-seats${D.seats.left <= 3 ? ' low' : ''}">${D.seats.left <= 3 ? 'آخر ' + AR(D.seats.left) + (D.seats.left === 1 ? ' مقعد' : D.seats.left === 2 ? ' مقعدين' : ' مقاعد') : D.seats.left >= D.seats.cap ? 'حدّ المجموعة ' + AR(D.seats.cap) + ' طلاب، مقاعد محدودة' : AR(D.seats.left) + ' مقاعد متاحة من ' + AR(D.seats.cap)} بالدفعة القادمة</p>` : '';
+  const steps = L.monthly
+    ? ['اترك بياناتك', 'نتواصل معك على واتساب بالتفاصيل', 'تسجّل وتبدأ بالدورة القادمة']
+    : ['اترك بياناتك', 'نقيّم المستوى مجاناً ونحدد المجموعة', 'تسجّل وتبدأ مع الدفعة القادمة'];
+
+  main.innerHTML = `
+  <section class="lp-hero"><div class="wrap">
+    <div>
+      <p class="badge" style="display:inline-block;margin-bottom:8px">${esc(c.title)}</p>
+      <h1>${esc(s.hook || c.title)}</h1>
+      <p class="sum">${esc(s.sub || c.summary)}</p>
+      <div class="lp-chips">${li(chips, x => `<span>${esc(x)}</span>`)}</div>
+      ${site.rating ? `<p style="margin-top:12px">${starsHtml(site.rating, site.ratingCount)}</p>` : ''}
+      <div class="trust" style="margin-top:14px"><span class="who">${(site.instructor || {}).name ? `<span class="avatar-sm${avatarCls(site.instructor)}" style="${avatarStyle(site.instructor)}">${esc(avatarText(site.instructor))}</span>` : ''}<span>${(site.instructor || {}).name ? 'آفاق رقمية · مؤسسها <b>' + esc(shortName(site.instructor.name)) + '</b>' : 'آفاق رقمية'}</span></span>
+        <ul>${li([L.group ? 'مجموعات من ' + L.group : '', L.recorded ? 'الحصص بتنسجّل' : '', kids || /^adults/.test(c.slug) ? 'تقييم مستوى مجاني' : '', 'استرجاع خلال ٢٤ ساعة'].filter(Boolean), x => `<li>${esc(x)}</li>`)}</ul></div>
+    </div>
+    <div class="lp-card" id="form">
+      <span class="price">${esc(priceText(c))}</span>
+      ${seats}
+      ${full ? '<p class="notice bad"><b>اكتملت مقاعد الدفعة القادمة.</b> سجّل اهتمامك وبنخبرك بالدفعة اللي بعدها.</p>' : ''}
+      <form class="cform" id="lf" novalidate>
+        <label class="field">الاسم<input name="name" autocomplete="name" required maxlength="80"></label>
+        <label class="field">رقم الواتساب (مع رمز الدولة)<input name="whatsapp" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="9627xxxxxxxx" required maxlength="30"></label>
+        <label class="field">البريد الإلكتروني<input name="email" type="email" dir="ltr" inputmode="email" autocomplete="email" placeholder="name@example.com" required maxlength="120"></label>
+        ${kids ? '<label class="field">عمر الطالب<input name="age" inputmode="numeric" maxlength="40" placeholder="مثال: ٩ سنوات"></label>' : ''}
+        <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;inset-inline-start:-9999px;width:1px;height:1px;opacity:0">
+        <label class="check" style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" name="consent" id="consent" style="width:22px;height:22px;flex:none;margin-top:4px"><span>أوافق أن تتواصل معي آفاق رقمية على واتساب بخصوص طلبي. اطّلعت على <a href="privacy.html" target="_blank" rel="noopener" style="text-decoration:underline">سياسة الخصوصية</a>.</span></label>
+        <p class="err hidden" id="err" role="alert"></p>
+        <button class="btn btn-coral btn-block" id="send" type="submit">${btnLabel}</button>
+        <p class="muted" style="text-align:center;font-size:15px">بنتواصل معك على واتساب بخصوص طلبك فقط.</p>
+      </form>
+      <div id="done" class="notice hidden" role="status"></div>
+    </div>
+  </div></section>
+
+  ${c.outcomes.length ? `<section class="lp-sec"><div class="wrap"><h2>شو رح تتعلّم؟</h2>
+    <ul class="learn" style="margin:0">${li(c.outcomes.slice(0, 6), o => `<li>${esc(o)}</li>`)}</ul></div></section>` : ''}
+
+  ${s.angles?.length ? `<section class="lp-sec"><div class="wrap"><h2>ليش آفاق رقمية؟</h2>
+    <div class="lp-angles">${li(s.angles.slice(0, 4), a => `<article><h3>${esc(a.t)}</h3><p>${esc(a.d)}</p></article>`)}</div></div></section>` : ''}
+
+  <section class="lp-sec"><div class="wrap"><h2>كيف تبدأ؟</h2>
+    <ol class="lp-steps">${li(steps, (t, i) => `<li><b>${AR(i + 1)}</b><p>${esc(t)}</p></li>`)}</ol></div></section>
+
+  ${s.faq?.length ? `<section class="lp-sec"><div class="wrap"><h2>أسئلة بتخطر ببالك</h2>
+    <div class="faq">${li(s.faq.slice(0, 4), x => `<details><summary>${esc(x.q)}</summary><p>${esc(x.a)}</p></details>`)}</div></div></section>` : ''}
+
+  <section class="lp-sec"><div class="wrap" style="text-align:center">
+    <a class="btn btn-coral" href="#form">${btnLabel}</a>
+    <p style="margin-top:12px"><a class="muted" style="text-decoration:underline" href="${esc(courseHref(c))}">تفاصيل البرنامج كاملة</a></p></div></section>
+
+  <footer class="lp-foot"><div class="wrap">آفاق رقمية · <a href="privacy.html">الخصوصية</a><a href="terms.html">الشروط والاسترجاع</a></div></footer>`;
+  $('#sticky').classList.remove('hidden');
+  if (window.fbq) fbq('track', 'ViewContent', { content_name: c.title });
+
+  const utm = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].map(k => sp.get(k) ? k.slice(4) + '=' + sp.get(k) : '').filter(Boolean).join(' | ').slice(0, 160);
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem('afaq-lead') || '{}'); } catch { /* ما في تخزين */ }
+  const F = $('#lf'); for (const k of ['name', 'email', 'whatsapp']) if (saved[k] && F[k]) F[k].value = saved[k];
+  F.onsubmit = async e => {
+    e.preventDefault();
+    const err = $('#err'), btn = $('#send'), f = Object.fromEntries(new FormData(F));
+    err.classList.add('hidden');
+    if (!$('#consent').checked) { err.textContent = 'لازم توافق على التواصل معك لنكمل الطلب'; err.classList.remove('hidden'); $('#consent').focus(); return; }
+    btn.disabled = true;
+    try {
+      await api('/leads', { method: 'POST', body: { ...f, consent: true, interest: c.title, source: full ? 'waitlist' : 'lp:' + c.slug, utm: utm || utmString() } });
+      try { localStorage.setItem('afaq-lead', JSON.stringify({ name: f.name, email: f.email, whatsapp: f.whatsapp })); } catch { /* تجاهل */ }
+      if (window.fbq) fbq('track', 'Lead', { content_name: c.title });
+      F.classList.add('hidden'); $('#sticky').classList.add('hidden');
+      const d = $('#done'); d.classList.remove('hidden');
+      d.setAttribute('tabindex', '-1'); d.focus();
+      d.innerHTML = `<b>وصلنا طلبك، شكراً ${esc(f.name)}.</b><br>رح نتواصل معك على واتساب خلال ٢٤ ساعة. وإذا بدك رد أسرع راسلنا الآن:`
+        + (wa ? `<p style="margin-top:14px"><a class="btn btn-coral" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent('أهلاً، أنا ' + f.name + '. تركت بياناتي لـ ' + c.title)}">أو راسلنا الآن على واتساب</a></p>` : '');
+    } catch (x) { err.textContent = x.message; err.classList.remove('hidden'); btn.disabled = false; const bad = /بريد/.test(x.message) ? F.email : /واتساب/.test(x.message) ? F.whatsapp : /اسمك/.test(x.message) ? F.name : null; if (bad) { bad.setAttribute('aria-invalid', 'true'); bad.focus(); } }
+  };
+})();
+</script>
+</body>
+</html>

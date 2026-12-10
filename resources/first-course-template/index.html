@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<base href="/">
+<title>قالب عرض الكورس الأول: من الفكرة لأول مبيعة | كتيب مجاني | آفاق رقمية</title>
+<meta name="description" content="قالب جاهز يرتّب لك فكرة الكورس وجمهوره ومحتواه وسعره."><meta property="og:type" content="website"><meta property="og:locale" content="ar_AR"><meta property="og:site_name" content="آفاق رقمية"><meta property="og:title" content="قالب عرض الكورس الأول: من الفكرة لأول مبيعة | كتيب مجاني | آفاق رقمية"><meta property="og:description" content="قالب جاهز يرتّب لك فكرة الكورس وجمهوره ومحتواه وسعره.">
+<link rel="preload" href="fonts/tajawal-arabic-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<meta name="robots" content="noindex,nofollow"><script src="/preview.js"></script></head>
+<body>
+<header class="top"></header>
+<main><article class="wrap art">
+  <p class="crumbs"><a href="index.html">الرئيسية</a> / <a href="resources">الكتيبات المجانية</a></p>
+  <h1>قالب عرض الكورس الأول: من الفكرة لأول مبيعة</h1>
+  <p class="muted ameta">المعلّم الرقمي · ملف PDF مجاني</p>
+  <img class="bcover" src="media/8e39a1b50a70294464a4a08769e27b61.jpg" alt="قالب عرض الكورس الأول: من الفكرة لأول مبيعة" width="1200" height="630">
+  <p class="lead-p">قالب جاهز يرتّب لك فكرة الكورس وجمهوره ومحتواه وسعره.</p>
+  <div class="prose"><h2 id="s1">شو جوّا الكتيب؟</h2>
+<ul><li>اختيار الفكرة: ٥ أسئلة للتعبئة</li><li>تحديد الجمهور بجملة واحدة</li><li>هيكل الكورس: وحدات ودروس</li><li>شكل الدرس الواحد (٥ دقائق: هدف، شرح، مثال، تمرين)</li><li>طرق حساب السعر</li><li>قائمة التجهيز قبل الإطلاق</li></ul></div>
+  <section class="getbox" aria-label="تحميل الكتيب">
+    <h2>حمّل الكتيب مجاناً</h2>
+    <form id="gf" novalidate>
+      <label class="field">الاسم<input name="name" autocomplete="name" required maxlength="80"></label>
+      <label class="field">البريد الإلكتروني<input name="email" type="email" dir="ltr" autocomplete="email" required maxlength="120"></label>
+      <label class="field">رقم الواتساب (اختياري)<input name="whatsapp" type="tel" dir="ltr" autocomplete="tel" maxlength="30" placeholder="9627xxxxxxxx"></label>
+      <label class="check"><input type="checkbox" name="consent" required> أوافق أن تتواصل معي آفاق رقمية بخصوص برامجها. وبقدر أتوقف بأي وقت.</label>
+      <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;inset-inline-start:-9999px;width:1px;height:1px;opacity:0">
+      <p class="err hidden" id="gerr" role="alert"></p>
+      <button class="btn btn-coral btn-block" id="gsend" type="submit">أرسل لي الكتيب</button>
+    </form>
+    <div id="gdone" class="hidden" role="status"><h3>تفضّل، كتيبك جاهز</h3><p><a class="btn btn-coral" id="glink" href="#">حمّل الملف (PDF)</a></p>
+      <p class="muted">بعد القراءة، شوف البرنامج المناسب أو احجز تقييم مجاني.</p>
+      <p><a class="btn btn-line" href="program.html?c=digital-teacher">شوف البرنامج</a> <a class="btn btn-line" href="assessment.html">احجز تقييم مجاني</a></p></div>
+  </section>
+</article>
+<script>
+document.getElementById('gf').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = Object.fromEntries(new FormData(e.target)), err = document.getElementById('gerr'), btn = document.getElementById('gsend');
+  f.consent = e.target.consent.checked; err.classList.add('hidden'); btn.disabled = true;
+  try {
+    const r = await fetch('/api/booklets/first-course-template/get', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(f) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || 'صار خطأ، جرّب مرة ثانية');
+    if (window.fbq) fbq('track', 'Lead');
+    document.getElementById('glink').href = j.url; e.target.classList.add('hidden'); document.getElementById('gdone').classList.remove('hidden');
+  } catch (x) { err.textContent = x.message; err.classList.remove('hidden'); btn.disabled = false; }
+});
+</script></main>
+<script src="app.js"></script>
+<script>initHeader();</script>
+</body>
+</html>

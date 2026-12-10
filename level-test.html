@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اختبار مستوى مجاني بالإنجليزية | آفاق رقمية</title>
+<link rel="preload" href="fonts/tajawal-arabic-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<style>
+.lt{max-width:760px;margin:0 auto}
+.lt-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);padding:26px;box-shadow:var(--shadow)}
+.lt h1{font-size:clamp(28px,5vw,40px);margin-bottom:8px}
+.lt-bar{height:10px;background:var(--raise);border-radius:99px;overflow:hidden;margin:6px 0 18px}
+.lt-bar i{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+.lt-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-weight:700;font-size:16px}
+.lt-q{font-size:clamp(22px,4vw,28px);font-weight:900;margin:12px 0 18px;direction:ltr;text-align:left;line-height:1.5}
+.lt-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lt-opt{direction:ltr;text-align:left;border:2px solid rgba(11,16,32,.45);background:var(--ink);border-radius:var(--r-sm);padding:14px 16px;font:inherit;font-weight:700;font-size:19px;cursor:pointer;min-height:56px}
+.lt-opt:hover,.lt-opt:focus-visible{border-color:var(--teal-ink);background:var(--mint);outline:none}
+.lt-passage{direction:ltr;text-align:left;background:var(--ink);border-radius:var(--r-sm);padding:18px;font-size:19px;line-height:1.9;margin:12px 0 18px}
+.lt-video{position:relative;aspect-ratio:16/9;border-radius:var(--r-sm);overflow:hidden;background:#000;margin:12px 0}
+.lt-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.lt-score{font-size:56px;font-weight:900;color:var(--teal-ink);line-height:1.1}
+.lt-skill{display:grid;grid-template-columns:90px 1fr 56px;gap:10px;align-items:center;margin:8px 0;font-weight:700}
+.lt-skill .tr{height:12px;background:var(--raise);border-radius:99px;overflow:hidden}
+.lt-skill .tr i{display:block;height:100%;background:var(--coral);border-radius:99px}
+.lt-rec{background:var(--mint);border-radius:var(--r-md);padding:18px;margin:18px 0}
+@media(max-width:640px){.lt-opts{grid-template-columns:1fr}.lt-card{padding:18px}}
+@media(prefers-reduced-motion:reduce){.lt-bar i{transition:none}}
+</style>
+<link rel="icon" type="image/png" href="/favicon.png"><meta name="description" content="اختبر مستواك بالإنجليزية مجاناً في ١٠ دقائق: ٣٠ سؤالاً في القواعد والمفردات والقراءة والاستماع، ونتيجة فورية وتوصية بالبرنامج المناسب."><meta property="og:type" content="website"><meta property="og:locale" content="ar_AR"><meta property="og:site_name" content="آفاق رقمية"><meta property="og:title" content="اختبار مستوى مجاني بالإنجليزية | آفاق رقمية"><meta property="og:description" content="اختبر مستواك بالإنجليزية مجاناً في ١٠ دقائق: ٣٠ سؤالاً في القواعد والمفردات والقراءة والاستماع، ونتيجة فورية وتوصية بالبرنامج المناسب."><meta name="robots" content="noindex,nofollow"><script src="/preview.js"></script></head>
+<body>
+<header class="top"><div class="wrap nav"><a href="index.html" class="brand"><img src="logo.png" alt="" width="44" height="44">آفاق رقمية</a><nav class="menu" aria-label="التنقل الرئيسي"><a href="index.html">الرئيسية</a><a href="courses.html">البرامج</a><a href="level-test.html">اختبر مستواك</a><a href="blog">المقالات</a><a href="instructor.html">المؤسس</a><a href="about.html">من نحن</a><a href="contact.html">تواصل معنا</a></nav></div></header>
+<main>
+  <section class="sec" style="padding-top:28px"><div class="wrap lt">
+    <div id="s-intro" class="lt-card">
+      <h1>اختبر مستواك بالإنجليزية مجاناً</h1>
+      <p class="muted" style="font-size:19px;margin-bottom:16px">٣٠ سؤالاً في القواعد والمفردات والقراءة والاستماع، حوالي ١٠ دقائق، والنتيجة فورية. هذا اختبار تقريبي يوجّهك للبرنامج الأنسب، والتقييم الدقيق بنعمله معك بعدها مجاناً.</p>
+      <form id="f-intro" novalidate>
+        <label class="field">اسمك<input id="name" autocomplete="name" maxlength="80" required></label>
+        <p class="err hidden" id="e-intro" role="alert"></p>
+        <button class="btn btn-coral btn-block" type="submit">ابدأ الاختبار</button>
+      </form>
+      <p class="muted" style="margin-top:14px;font-size:16px">للأطفال (٦ إلى ١٣ سنة)؟ <a href="assessment.html" style="text-decoration:underline">احجز تقييماً مجانياً مع مدرّب</a>.</p>
+    </div>
+
+    <div id="s-quiz" class="lt-card hidden" aria-live="polite">
+      <div class="lt-meta"><span id="q-cat"></span><span id="q-count"></span></div>
+      <div class="lt-bar" role="progressbar" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0" id="bar"><i></i></div>
+      <div class="lt-q" id="q-text" tabindex="-1"></div>
+      <div class="lt-opts" id="q-opts" role="group" aria-label="الخيارات"></div>
+    </div>
+
+    <div id="s-ctx" class="lt-card hidden">
+      <h2 id="ctx-title"></h2>
+      <div id="ctx-body"></div>
+      <button class="btn btn-coral btn-block" id="ctx-next" type="button">فهمت، نكمل بالأسئلة</button>
+    </div>
+
+    <div id="s-res" class="lt-card hidden">
+      <p class="muted" id="r-name"></p>
+      <div class="lt-score"><span id="r-score"></span> <small style="font-size:24px;font-weight:700">من ٣٠</small></div>
+      <h2 id="r-level" tabindex="-1" style="margin:4px 0 8px"></h2>
+      <p id="r-insight" style="font-size:19px"></p>
+      <div id="r-skills" style="margin-top:14px"></div>
+      <div class="lt-rec" id="r-rec"></div>
+      <form id="f-lead" novalidate>
+        <h3 style="margin-bottom:8px">احفظ نتيجتك واحجز استشارة مجانية</h3>
+        <label class="field">رقم الواتساب (مع رمز الدولة)<input name="whatsapp" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="9627xxxxxxxx" required maxlength="30"></label>
+        <label class="field">البريد الإلكتروني<input name="email" type="email" dir="ltr" inputmode="email" autocomplete="email" placeholder="name@example.com" required maxlength="120"></label>
+        <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;inset-inline-start:-9999px;width:1px;height:1px;opacity:0">
+        <label class="check" style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" id="consent" style="width:22px;height:22px;flex:none;margin-top:4px"><span>أوافق أن تتواصل معي آفاق رقمية على واتساب بخصوص نتيجتي. اطّلعت على <a href="privacy.html" target="_blank" rel="noopener" style="text-decoration:underline">سياسة الخصوصية</a>.</span></label>
+        <p class="err hidden" id="e-lead" role="alert"></p>
+        <button class="btn btn-coral btn-block" id="send" type="submit">أرسل نتيجتي واحجز استشارتي</button>
+      </form>
+      <div id="done" class="notice hidden" role="status" tabindex="-1"></div>
+      <p style="margin-top:14px"><button class="btn btn-line btn-sm" id="again" type="button">أعد الاختبار</button></p>
+    </div>
+  </div></section>
+</main>
+<footer id="foot"><div class="wrap fgrid"><div><a href="index.html" class="brand">آفاق رقمية</a><p class="fabout">آفاق رقمية: برامج إنجليزي مباشرة بمجموعات صغيرة للأطفال والكبار، والمعلّم الرقمي، والتسويق الرقمي.</p></div>
+<div><h2 class="fh">البرامج</h2><a href="program.html?c=kids-foundation-a0">إنجليزي الأطفال: المستوى التأسيسي</a><a href="program.html?c=kids-level1-a0plus">إنجليزي الأطفال: المستوى الأول</a><a href="program.html?c=kids-level2-a1">إنجليزي الأطفال: المستوى الثاني</a><a href="program.html?c=kids-level3-a2">إنجليزي الأطفال: المستوى الثالث</a><a href="program.html?c=kids-conversation-club">إنجليزي الأطفال: نادي المحادثة</a><a href="program.html?c=adults-foundation">إنجليزي الكبار: كورس التأسيس</a><a href="program.html?c=adults-conversation">إنجليزي الكبار: كورس المحادثة</a><a href="program.html?c=digital-teacher">المعلّم الرقمي</a><a href="course.html?c=kids-stories">قصص آفاق رقمية المصورة للأطفال</a></div>
+<div><h2 class="fh">الموقع</h2><a href="index.html">الرئيسية</a><a href="courses.html">البرامج</a><a href="level-test.html">اختبر مستواك</a><a href="blog">المقالات</a><a href="instructor.html">المؤسس</a><a href="about.html">من نحن</a><a href="contact.html">تواصل معنا</a><a href="stories.html">قصص الأطفال المصورة</a><a href="resources">كتيبات مجانية</a><a href="assessment.html">احجز تقييم مستوى</a><a href="privacy.html">الخصوصية</a><a href="terms.html">الشروط والاسترجاع</a></div>
+<div><h2 class="fh">تواصل</h2><a href="https://wa.me/962796894302">واتساب</a><a href="https://instagram.com/academy_856">@academy_856</a></div></div></footer>
+<script src="app.js"></script>
+<script>
+initHeader();
+if (window.fbq) fbq('track', 'ViewContent', { content_name: 'level-test' });
+const Q = [
+  ['grammar', 'I ___ a student of English.', ['are', 'is', 'am', 'aren’t'], 'am'],
+  ['grammar', 'She ___ Japanese. She’s from Tokyo.', ['is from', 'is', 'isn’t', 'are from'], 'is'],
+  ['grammar', 'When ___ have lunch?', ['is he', 'he’s', 'do he', 'does he'], 'does he'],
+  ['grammar', '___ a sofa in the living room.', ['It’s', 'There are', 'There’s', 'There have'], 'There’s'],
+  ['grammar', 'My name is Lina. Choose the correct verb:', ['am', 'is', 'are', 'be'], 'is'],
+  ['grammar', 'She ____ English every day.', ['study', 'studies', 'studying', 'studied'], 'studies'],
+  ['grammar', 'Where ___ you live?', ['do', 'does', 'are', 'is'], 'do'],
+  ['grammar', 'I didn’t ____ yesterday.', ['went', 'go', 'gone', 'going'], 'go'],
+  ['grammar', 'They ____ TV when I called.', ['watch', 'watched', 'were watching', 'are watching'], 'were watching'],
+  ['grammar', 'If it rains, we ___ at home.', ['stay', 'will stay', 'stayed', 'are staying'], 'will stay'],
+  ['vocab', 'What does “job” mean?', ['School', 'Work', 'Food', 'House'], 'Work'],
+  ['vocab', 'The opposite of “confident” is:', ['Happy', 'Shy', 'Strong', 'Ready'], 'Shy'],
+  ['vocab', 'I study English at ____.', ['hospital', 'school', 'market', 'restaurant'], 'school'],
+  ['vocab', 'I am interested ___ English.', ['on', 'at', 'in', 'with'], 'in'],
+  ['vocab', 'Making mistakes is:', ['Bad', 'Normal', 'Useless', 'Wrong'], 'Normal'],
+  ['vocab', 'Can I ___ your pen, please?', ['borrow', 'lend', 'give', 'take'], 'borrow'],
+  ['vocab', 'She is very ___ and always says hello.', ['friendly', 'angry', 'sad', 'busy'], 'friendly'],
+  ['vocab', 'I’m looking ___ my keys.', ['for', 'at', 'after', 'on'], 'for'],
+  ['vocab', 'He’s the ___ student in class.', ['better', 'best', 'goodest', 'more good'], 'best'],
+  ['vocab', 'We need to ___ a decision.', ['do', 'make', 'have', 'get'], 'make'],
+  ['reading', 'Where does Lina live?', ['London', 'Jordan', 'Amman', 'Dubai'], 'Jordan'],
+  ['reading', 'Why does Lina study English?', ['Travel only', 'Future', 'Friends', 'Easy'], 'Future'],
+  ['reading', 'Lina watches ___ in English:', ['Movies', 'Videos and podcasts', 'News', 'Games'], 'Videos and podcasts'],
+  ['reading', 'At first, Lina felt:', ['Confident', 'Shy', 'Angry', 'Happy'], 'Shy'],
+  ['reading', 'Lina believes learning takes:', ['One week', 'Time and patience', 'No effort', 'Money'], 'Time and patience'],
+  ['listening', 'Why is the speaker learning English?', ['Travel', 'Job', 'School', 'Fun'], 'Job'],
+  ['listening', 'He practices:', ['Rarely', 'Sometimes', 'Every day', 'Never'], 'Every day'],
+  ['listening', 'He practices by:', ['Reading', 'Watching videos', 'Writing', 'Singing'], 'Watching videos'],
+  ['listening', 'Now he feels more:', ['Nervous', 'Comfortable', 'Confused', 'Tired'], 'Comfortable'],
+  ['listening', 'The video is about:', ['Cooking', 'Learning English', 'Sports', 'History'], 'Learning English'],
+];
+const CAT = { grammar: 'القواعد', vocab: 'المفردات', reading: 'القراءة', listening: 'الاستماع' }, MAX = { grammar: 10, vocab: 10, reading: 5, listening: 5 };
+const PASSAGE = 'My name is Lina. I am 17 years old and I live in Jordan. I study English because it is important for my future. I want to work or study abroad one day. In my free time, I watch videos and listen to podcasts in English. At first, I felt shy when speaking, but with practice, I became more confident. I believe that learning a language takes time, patience, and regular practice.';
+const YT = '5gfomdPNiJ8';
+let i = 0, S, name = '', ctxDone = {}, SITE = {};
+const show = id => { ['s-intro', 's-quiz', 's-ctx', 's-res'].forEach(x => $('#' + x).classList.toggle('hidden', x !== id)); window.scrollTo({ top: 0 }); };
+const reset = () => { i = 0; S = { grammar: 0, vocab: 0, reading: 0, listening: 0 }; ctxDone = {}; };
+reset();
+api('/site').then(r => { SITE = r.site || {}; }).catch(() => {});
+
+$('#f-intro').onsubmit = e => {
+  e.preventDefault(); name = $('#name').value.trim();
+  if (name.length < 2) { const er = $('#e-intro'); er.textContent = 'اكتب اسمك لنبدأ'; er.classList.remove('hidden'); $('#name').setAttribute('aria-invalid', 'true'); $('#name').focus(); return; }
+  show('s-quiz'); render();
+};
+function context(kind) {
+  ctxDone[kind] = true; show('s-ctx');
+  if (kind === 'reading') { $('#ctx-title').textContent = 'القراءة: اقرأ النص ثم أجب'; $('#ctx-body').innerHTML = `<p class="lt-passage">${esc(PASSAGE)}</p>`; }
+  else { $('#ctx-title').textContent = 'الاستماع: شاهد الفيديو ثم أجب'; $('#ctx-body').innerHTML = `<div class="lt-video"><iframe title="فيديو الاستماع" src="https://www.youtube-nocookie.com/embed/${YT}?rel=0" allow="encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="muted"><a href="https://www.youtube.com/watch?v=${YT}" target="_blank" rel="noopener" style="text-decoration:underline">إذا ما اشتغل الفيديو، افتحه بنافذة جديدة</a></p>`; }
+  $('#ctx-next').focus();
+}
+$('#ctx-next').onclick = () => { $('#ctx-body').innerHTML = ''; show('s-quiz'); render(); };
+function render() {
+  const q = Q[i];
+  if (q[0] === 'reading' && !ctxDone.reading) return context('reading');
+  if (q[0] === 'listening' && !ctxDone.listening) return context('listening');
+  $('#q-cat').textContent = CAT[q[0]]; $('#q-count').textContent = 'سؤال ' + AR(i + 1) + ' من ٣٠';
+  const bar = $('#bar'); bar.setAttribute('aria-valuenow', i + 1); bar.firstElementChild.style.width = ((i + 1) / 30 * 100) + '%';
+  $('#q-text').textContent = q[1];
+  $('#q-opts').innerHTML = q[2].map(o => `<button type="button" class="lt-opt" data-o="${esc(o)}">${esc(o)}</button>`).join('');
+  $$('.lt-opt').forEach(b => b.onclick = () => { if (b.dataset.o === q[3]) S[q[0]]++; if (i < 29) { i++; render(); } else result(); });
+  $('#q-text').focus({ preventScroll: true });
+}
+function level(t) {
+  if (t <= 10) return { k: 'foundation', t: 'مستوى التأسيس (A1 تقريباً)', ins: 'معرفتك الحالية بحاجة لبناء الأساس خطوة بخطوة، وهذا طبيعي. نبدأ بالأساسيات بثقة ومجموعة صغيرة.', p: 'adults-foundation', why: 'كورس التأسيس على Cambridge Evolve 1 (مستوى A1)، ٣ أشهر وحصتان أسبوعياً.' };
+  if (t <= 20) return { k: 'elementary', t: 'مستوى الأساسيات المتقدمة (A2 تقريباً)', ins: 'تفهم الأساسيات نوعاً ما، والمهم الآن أن تتدرب على الكلام وتبني الطلاقة بمجموعة صغيرة.', p: 'adults-conversation', why: 'كورس المحادثة على Cambridge Evolve 2 (مستوى A2)، شهران وحصتان أسبوعياً.' };
+  if (t <= 26) return { k: 'intermediate', t: 'مستوى متوسط (B1 تقريباً)', ins: 'لغتك جيدة. الفرق غالباً بالتردد أثناء الكلام، والتدريب على المحادثة هو الأنفع لك.', p: 'adults-conversation', why: 'كورس المحادثة مناسب للتدريب على الكلام. وبنؤكد الدقة معك بتقييم مجاني قبل التسجيل.' };
+  return { k: 'advanced', t: 'مستوى متقدم', ins: 'نتيجتك مرتفعة. برامجنا الحالية للكبار على مستويي A1 وA2، فالأفضل نحكي معك ونقيّم احتياجك بدقة.', p: '', why: 'احجز تقييماً مجانياً ونحكي معك عن الأنسب لك.' };
+}
+let R = null;
+async function result() {
+  const t = S.grammar + S.vocab + S.reading + S.listening, L = level(t); R = { t, L };
+  show('s-res');
+  $('#r-name').textContent = name; $('#r-score').textContent = AR(t); $('#r-level').textContent = L.t; $('#r-insight').textContent = L.ins;
+  $('#r-skills').innerHTML = Object.keys(CAT).map(k => { const pct = Math.round(S[k] / MAX[k] * 100); return `<div class="lt-skill"><span>${CAT[k]}</span><span class="tr" aria-hidden="true"><i style="width:${pct}%"></i></span><bdi dir="ltr">${AR(S[k])}/${AR(MAX[k])}</bdi></div>`; }).join('');
+  let rec = `<b>التوصية المبدئية:</b> ${esc(L.why)}`;
+  if (L.p) { try { const d = await api('/courses/' + L.p); R.title = d.course.title; rec = `<b>التوصية المبدئية: ${esc(d.course.title)}</b><br>${esc(L.why)}<br><a class="btn btn-line btn-sm" style="margin-top:10px" href="${courseHref(d.course)}">تفاصيل البرنامج</a>`; } catch { /* نكمل بدون رابط */ } }
+  $('#r-rec').innerHTML = rec + '<p class="muted" style="margin-top:10px;font-size:15px">هذه نتيجة تقريبية من اختبار قصير، وليست شهادة. التقييم الدقيق مع المدرّب مجاني قبل التسجيل.</p>';
+  $('#r-level').focus({ preventScroll: true });
+  if (window.fbq) fbq('trackCustom', 'LevelTestCompleted', { score: t });
+}
+$('#f-lead').onsubmit = async e => {
+  e.preventDefault();
+  const f = Object.fromEntries(new FormData(e.target)), er = $('#e-lead'), btn = $('#send'); er.classList.add('hidden');
+  if (!$('#consent').checked) { er.textContent = 'لازم توافق على التواصل معك لنكمل'; er.classList.remove('hidden'); $('#consent').focus(); return; }
+  btn.disabled = true;
+  const msg = `اختبار المستوى: ${R.t}/30 | قواعد ${S.grammar}/10 | مفردات ${S.vocab}/10 | قراءة ${S.reading}/5 | استماع ${S.listening}/5 | ${R.L.t}`;
+  try {
+    await api('/leads', { method: 'POST', body: { name, whatsapp: f.whatsapp, email: f.email, website: f.website, consent: true, interest: R.title || 'اختبار المستوى', message: msg, source: 'level-test', utm: utmString() } });
+    try { localStorage.setItem('afaq-lead', JSON.stringify({ name, email: f.email, whatsapp: f.whatsapp })); } catch { /* تجاهل */ }
+    if (window.fbq) fbq('track', 'Lead', { content_name: 'level-test' });
+    e.target.classList.add('hidden');
+    const wa = String((SITE.contact || {}).whatsapp || '').replace(/\D/g, ''), d = $('#done'); d.classList.remove('hidden');
+    d.innerHTML = `<b>وصلتنا نتيجتك، شكراً ${esc(name)}.</b><br>رح نتواصل معك على واتساب خلال ٢٤ ساعة لنحجز لك تقييماً مجانياً.` + (wa ? `<p style="margin-top:14px"><a class="btn btn-coral" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent('أهلاً آفاق رقمية، أنا ' + name + '. ' + msg + '. بدي أحجز تقييمي المجاني.')}">أو راسلنا الآن على واتساب</a></p>` : '');
+    d.focus();
+  } catch (x) { er.textContent = x.message; er.classList.remove('hidden'); btn.disabled = false; const bad = /بريد/.test(x.message) ? e.target.email : /واتساب/.test(x.message) ? e.target.whatsapp : null; if (bad) { bad.setAttribute('aria-invalid', 'true'); bad.focus(); } }
+};
+$('#again').onclick = () => { reset(); $('#f-lead').classList.remove('hidden'); $('#send').disabled = false; $('#done').classList.add('hidden'); show('s-intro'); };
+</script>
+</body>
+</html>
