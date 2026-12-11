@@ -13,7 +13,7 @@
 <main id="main"><div class="wrap"><p class="crumbs">نجهّز الصفحة…</p></div></main>
 <div class="stickybuy hidden" id="sticky"></div>
 
-<footer id="foot"><div class="wrap fgrid"><div><a href="index.html" class="brand">آفاق رقمية</a><p class="fabout">آفاق رقمية: برامج إنجليزي مباشرة بمجموعات صغيرة للأطفال والكبار، والمعلّم الرقمي، والتسويق الرقمي.</p></div>
+<footer id="foot"><div class="wrap fgrid"><div><a href="index.html" class="brand">آفاق رقمية</a><p class="fabout">آفاق رقمية: برامج إنجليزي مباشرة بمجموعات صغيرة للأطفال والكبار.</p></div>
 <div><h2 class="fh">البرامج</h2><a href="program.html?c=kids-foundation-a0">إنجليزي الأطفال: المستوى التأسيسي</a><a href="program.html?c=kids-level1-a0plus">إنجليزي الأطفال: المستوى الأول</a><a href="program.html?c=kids-level2-a1">إنجليزي الأطفال: المستوى الثاني</a><a href="program.html?c=kids-level3-a2">إنجليزي الأطفال: المستوى الثالث</a><a href="program.html?c=kids-conversation-club">إنجليزي الأطفال: نادي المحادثة</a><a href="program.html?c=adults-foundation">إنجليزي الكبار: كورس التأسيس</a><a href="program.html?c=adults-conversation">إنجليزي الكبار: كورس المحادثة</a><a href="program.html?c=digital-teacher">المعلّم الرقمي</a><a href="stories.html">قصص آفاق رقمية المصورة للأطفال</a></div>
 <div><h2 class="fh">الموقع</h2><a href="index.html">الرئيسية</a><a href="courses.html">البرامج</a><a href="level-test.html">اختبر مستواك</a><a href="blog">المقالات</a><a href="about.html">من نحن</a><a href="contact.html">تواصل معنا</a><a href="stories.html">قصص الأطفال المصورة</a><a href="resources">كتيبات مجانية</a><a href="assessment.html">احجز تقييم مستوى</a><a href="privacy.html">الخصوصية</a><a href="terms.html">الشروط والاسترجاع</a></div>
 <div><h2 class="fh">تواصل</h2><a href="https://wa.me/962796894302">واتساب</a><a href="https://instagram.com/academy_856">@academy_856</a></div></div></footer>
@@ -30,7 +30,7 @@ async function load() {
   try { D = await api('/courses/' + encodeURIComponent(slug)); SITE = (await api('/site')).site; }
   catch (e) { main.innerHTML = `<div class="wrap"><p class="crumbs">${esc(e.message)} · <a href="courses.html">كل البرامج</a></p></div>`; return; }
   const c = D.course, s = D.sales || {}, L = s.live || {}, X = D.extra || {};
-  if (c.kind !== 'live') { location.replace('course.html?c=' + encodeURIComponent(c.slug)); return; }
+  if (c.kind !== 'live') { location.replace(c.category === 'stories' ? 'stories.html' : 'courses.html'); return; }
   if (!/\|/.test(document.title) || /^البرنامج/.test(document.title)) document.title = c.title + ' | آفاق رقمية';   // نبقي عنوان السيرفر (فيه العمر وكلمة أونلاين) إن وُجد
   if (window.fbq) fbq('track', 'ViewContent', { content_name: c.title, value: c.price, currency: 'USD' });
 
@@ -97,8 +97,8 @@ ${L.recordedSoon ? `<p class="notice"><b>النسخة المسجّلة قريب�
   </div></section>` : ''}
 
   ${X.how ? `<section class="sec"><div class="wrap"><div class="two-col" style="gap:34px">
-    <div><div class="sec-h"><h2>كيف تسير الحصص؟</h2></div><ul class="learn" style="margin:0;grid-template-columns:1fr">${li(X.how, o => `<li>${esc(o)}</li>`)}</ul></div>
-    <div><div class="sec-h"><h2>ما الذي تحتاجه لتبدأ؟</h2></div><ul class="learn" style="margin:0;grid-template-columns:1fr">${li(X.requirements, o => `<li>${esc(o)}</li>`)}</ul></div>
+    <div><div class="sec-h"><h2>كيف بتمشي الحصص؟</h2></div><ul class="learn" style="margin:0;grid-template-columns:1fr">${li(X.how, o => `<li>${esc(o)}</li>`)}</ul></div>
+    <div><div class="sec-h"><h2>شو بتحتاج لتبدأ؟</h2></div><ul class="learn" style="margin:0;grid-template-columns:1fr">${li(X.requirements, o => `<li>${esc(o)}</li>`)}</ul></div>
   </div></div></section>` : ''}
 
   ${groups.length ? `<section class="sec" id="plan"><div class="wrap">
@@ -113,9 +113,9 @@ ${L.recordedSoon ? `<p class="notice"><b>النسخة المسجّلة قريب�
   <section class="sec dark" id="how"><div class="wrap">
     <div class="sec-h"><h2>كيف تبدأ؟</h2></div>
     <ol class="steps">
-      <li class="step"><h3>استشارة وتقييم مستوى</h3><p>بنقيّم المستوى وبنحدد الفئة العمرية، وبنحطّك بالكورس المناسب.</p></li>
-      <li class="step"><h3>سجّل وادفع</h3><p>من المنصة بالطريقة المتاحة عندك، وارفع صورة الإيصال.</p></li>
-      <li class="step"><h3>نضيفك للقروب</h3><p>بعد مراجعة الإيصال بنضيفك لقروب واتساب وبنرسل لك رابط زوم.</p></li>
+      <li class="step"><h3>استشارة وتقييم مستوى</h3><p>بنفهم هدفك وبنقيّم مستواك، وبنرشّح لك الكورس والمجموعة المناسبة.</p></li>
+      <li class="step"><h3>سجّل</h3><p>عبّي فورم التسجيل أو راسلنا على واتساب، وبنأكد معك الموعد وطريقة الدفع.</p></li>
+      <li class="step"><h3>نضيفك للقروب</h3><p>بعد تأكيد التسجيل بنضيفك لقروب واتساب وبنرسل لك رابط زوم.</p></li>
       <li class="step"><h3>ابدأ أول جلسة</h3><p>حصص مباشرة بمجموعة صغيرة، وبتتابع تقدّمك معنا.</p></li>
     </ol>
   </div></section>
@@ -131,7 +131,7 @@ ${L.recordedSoon ? `<p class="notice"><b>النسخة المسجّلة قريب�
 
   ${(X.related || []).length ? `<section class="sec"><div class="wrap">
     <div class="sec-h"><h2>برامج ذات صلة</h2></div>
-    <div class="rel-grid">${li(X.related, r => `<a class="prow" href="${r.kind === 'live' ? 'program.html' : 'course.html'}?c=${encodeURIComponent(r.slug)}"><span>${esc(r.title)}<small>${esc(r.subtitle || '')}</small></span><span class="pr">${r.price > 0 ? usd(r.price) : ''}</span></a>`)}</div></div></section>` : ''}
+    <div class="rel-grid">${li(X.related, r => `<a class="prow" href="${r.kind === 'live' ? 'program.html' : 'courses.html'}?c=${encodeURIComponent(r.slug)}"><span>${esc(r.title)}<small>${esc(r.subtitle || '')}</small></span><span class="pr">${r.price > 0 ? usd(r.price) : ''}</span></a>`)}</div></div></section>` : ''}
 
   <section class="final dark"><div class="wrap">
     <h2>${esc(s.cta || 'جاهز تبدأ؟')}</h2>
@@ -156,7 +156,7 @@ function renderState(consult, ext, buyHref) {
   const consultBtn = (cls) => `<a class="btn ${cls}" href="${esc(consult)}" ${ext}>${full ? 'سجّل بقائمة الانتظار' : 'احجز استشارة مجانية'}</a>`;
   let main, hero;
   if (D.enrolled) {
-    main = '<p class="notice">أنت مسجّل بهالبرنامج. بنضيفك لقروب واتساب وبنرسل لك رابط زوم.</p><a class="btn btn-line btn-block" href="dashboard.html">كورساتي</a>';
+    main = '<p class="notice">أنت مسجّل بهالبرنامج. بنضيفك لقروب واتساب وبنرسل لك رابط زوم.</p>';
     hero = '<span class="notice" style="margin:0">أنت مسجّل بهالبرنامج</span>';
   } else if (o && o.status === 'pending') {
     main = '<p class="notice">طلبك قيد المراجعة. بعد الموافقة بنضيفك لقروب واتساب.</p>';

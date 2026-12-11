@@ -35,7 +35,7 @@ async function api(path, { method = 'GET', body } = {}) {
 })();
 const utmString = () => { try { return localStorage.getItem('afaq-utm') || ''; } catch { return ''; } };
 // رابط داخلي آمن فقط (يمنع التحويل لمواقع خارجية)
-const safeNext = n => (n && /^[a-z0-9\-_.]+\.html(\?[^\s#]*)?$/i.test(n) ? n : 'dashboard.html');
+const safeNext = n => (n && /^[a-z0-9\-_.]+\.html(\?[^\s#]*)?$/i.test(n) ? n : 'index.html');
 
 const NAV = [
   ['index.html', 'الرئيسية'], ['courses.html', 'البرامج'], ['level-test.html', 'اختبر مستواك'], ['blog', 'المقالات'],
@@ -56,9 +56,9 @@ function setAvatar(el, ins) {
 const bylineHtml = ins => `<div class="byline"><span class="avatar-sm${avatarCls(ins)}" style="${avatarStyle(ins)}">${esc(avatarText(ins))}</span><span>مع ${esc(shortName(ins.name))}<small>${esc(ins.title || '')}</small></span></div>`;
 // كل دفعة بتبدأ أول كل شهر: التاريخ القادم بيتحسب من تاريخ اليوم
 const nextCohort = () => { const n = new Date(); return String(new Intl.DateTimeFormat('ar', { day: 'numeric', month: 'long' }).format(new Date(n.getFullYear(), n.getMonth() + 1, 1))).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]); };
-const courseHref = c => (c.subscription || c.category === 'stories') ? 'stories.html' : (c.kind === 'live' ? 'program.html' : 'course.html') + '?c=' + encodeURIComponent(c.slug);
+const courseHref = c => (c.subscription || c.category === 'stories') ? 'stories.html' : (c.kind === 'live' ? 'program.html' : 'courses.html') + '?c=' + encodeURIComponent(c.slug);
 const catHref = c => c.id === 'stories' ? 'stories.html' : 'courses.html?cat=' + encodeURIComponent(c.id);
-const priceText = c => c.free ? 'مجاناً' : (c.price > 0 ? usd(c.price) + (c.subscription ? ' / شهرياً' : '') : 'السعر عند الاستشارة');
+const priceText = c => c.free ? 'مجاناً' : (c.price > 0 ? usd(c.price) : 'السعر عند الاستشارة');
 const consultHref = (site, title) => 'assessment.html' + (title ? '?t=' + encodeURIComponent(title) : '');
 const igUrl = h => 'https://instagram.com/' + String(h || '').replace(/^@/, '');
 
@@ -93,13 +93,13 @@ async function initHeader() {
     <a href="index.html" class="brand"><img src="logo.png" alt="" width="44" height="44">آفاق رقمية</a>
     <nav class="menu" id="menu" aria-label="التنقل الرئيسي">
       ${NAV.map(navItem).join('')}
-      ${ME && ME.role === 'admin' ? '<a class="only-m" href="admin.html">الإدارة</a>' : ''}
+      ${ME && ME.role === 'admin' ? '' : ''}
       ${ME ? '<a class="only-m" href="#" id="logout2">خروج</a>' : ''}
       <a class="btn btn-coral only-m" href="assessment.html">احجز تقييم مجاني</a>
     </nav>
     <span class="auth" id="auth-slot">${ME
-      ? `${ME.role === 'admin' ? '<a href="admin.html" class="btn btn-line btn-sm hide-m">الإدارة</a>' : ''}
-         <a href="dashboard.html" class="btn btn-line btn-sm">برامجي</a>
+      ? `${ME.role === 'admin' ? '' : ''}
+         
          <button class="btn btn-line btn-sm hide-m" id="logout" type="button">خروج</button>`
       : ''}</span>
     <button class="burger" id="burger" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
@@ -232,7 +232,7 @@ async function libLoad({ tab, kind, grid, count, builtins = [] }) {
   try { rows = ((await api('/library?tab=' + tab)).items) || []; } catch { rows = []; }
   const items = rows.map(o => libItem(o, kind)).filter(Boolean).concat(builtins.map(o => libItem(o, kind)).filter(Boolean));
   const G = $(grid), word = kind === 'story' ? ['قصة', 'قصص'] : ['كتيب', 'كتيبات'];
-  if (count) $(count).textContent = items.length ? `${AR(items.length)} ${items.length >= 3 && items.length <= 10 ? word[1] : word[0]} مجانية حالياً، وبنضيف باستمرار.` : '';
+  if (count) $(count).textContent = items.length ? `حالياً في ${items.length === 1 ? word[0] + (kind === 'story' ? ' وحدة' : ' واحد') : items.length === 2 ? (kind === 'story' ? 'قصتين' : 'كتيبين') : AR(items.length) + ' ' + (items.length <= 10 ? word[1] : word[0])} مجاناً، وبنضيف باستمرار.` : '';
   G.innerHTML = items.length ? items.map((s, i) => `<article class="scard">
     <div class="scover"><span>${esc(s.title)}</span>${s.cover ? `<img src="${esc(s.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</div>
     <div class="sbody">${s.label ? `<p class="muted">${esc(s.label)}</p>` : ''}<h3>${esc(s.title)}</h3>${s.description ? `<p>${esc(s.description)}</p>` : ''}

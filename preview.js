@@ -20,7 +20,7 @@
         if (!LEAD_WEBHOOK) return Promise.resolve(new Response('{"items":[]}', { headers: { 'Content-Type': 'application/json' } }));
         return f(LEAD_WEBHOOK + '?tab=' + tab).then(function(r){ return r.text(); }).then(function(t){ var j; try { j = JSON.parse(t); } catch (e) { j = { items: [] }; } return new Response(JSON.stringify(j), { headers: { 'Content-Type': 'application/json' } }); }, function(){ return new Response('{"items":[]}', { headers: { 'Content-Type': 'application/json' } }); });
       }
-      if ((o.method || 'GET').toUpperCase() !== 'GET') return Promise.resolve(new Response(JSON.stringify({ error: 'هذه نسخة معاينة للمراجعة: الإرسال والدفع وتسجيل الدخول معطّلة.' }), { status: 400, headers: { 'Content-Type': 'application/json' } }));
+      if ((o.method || 'GET').toUpperCase() !== 'GET') return Promise.resolve(new Response(JSON.stringify({ error: 'هالخدمة مو متاحة على الموقع. راسلنا على واتساب لو سمحت.' }), { status: 400, headers: { 'Content-Type': 'application/json' } }));
       return f(url.split('?')[0].replace(/\/$/, '') + '.json');
     }
     return f(u, o);
