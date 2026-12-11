@@ -795,3 +795,4 @@ body.has-player .wa-fab{display:none}
 }
 @media(min-width:1100px){.hdr-cta{padding:0 20px;font-size:inherit}}
 aside.cta-box.alt[aria-label="كتيب مجاني"]{display:none}
+.ltools input,.ltools select,.ptools input{scroll-margin-top:96px}
