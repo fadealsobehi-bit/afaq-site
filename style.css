@@ -766,3 +766,13 @@ body.has-player .story{padding-bottom:140px}
   .fwrap{max-width:520px;justify-self:end;width:100%}
 }
 @media(min-width:901px){.hl{white-space:normal;-webkit-box-decoration-break:clone;box-decoration-break:clone}}
+/* mobile menu: no jumping on touch, full-width rows (2026-12-11) */
+@media(max-width:900px){
+  .has-mega:hover .mega,.has-mega:focus-within .mega{display:block}
+  .menu{align-items:stretch;white-space:normal}
+  .menu a,.menu .has-mega>a{justify-content:flex-start;text-align:start;width:100%}
+  .menu .btn.only-m{justify-content:center;text-align:center}
+  .menu.open{overflow-x:hidden}
+}
+body.has-player .wa-fab{display:none}
+.story .notice .cta-row .btn{min-width:200px}
