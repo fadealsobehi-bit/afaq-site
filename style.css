@@ -762,7 +762,7 @@ body.has-player .story{padding-bottom:140px}
 /* hero headline fit on desktop (2026-12-11) */
 @media(min-width:901px){
   .hero-grid{grid-template-columns:1.3fr 1fr;gap:44px}
-  .hero h1{font-size:clamp(34px,3.6vw,54px)}
+  .hero h1{font-size:clamp(32px,3.1vw,40px)}
   .fwrap{max-width:520px;justify-self:end;width:100%}
 }
-@media(min-width:901px) and (max-width:1200px){.hl{white-space:normal;-webkit-box-decoration-break:clone;box-decoration-break:clone}}
+@media(min-width:901px){.hl{white-space:normal;-webkit-box-decoration-break:clone;box-decoration-break:clone}}
