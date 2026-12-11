@@ -781,8 +781,6 @@ body.has-player .wa-fab{display:none}
 @media(max-width:900px){
   .top:has(.menu.open){backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--ink)}
   .menu.open{position:fixed;top:var(--hdrH,65px);inset-inline:0;bottom:0;z-index:40;background:var(--ink);max-height:none;overflow-y:auto;overscroll-behavior:contain;padding:6px 22px calc(24px + env(safe-area-inset-bottom))}
-  html:has(.menu.open){overflow:hidden}
-  html:has(.menu.open) body{overflow-x:clip}
   body:has(.menu.open) .mbar,body:has(.menu.open) .wa-fab,body:has(.menu.open) .stickybuy,body:has(.menu.open) .lp-sticky{display:none!important}
   body:has(.stickybuy:not(.hidden)) .wa-fab{display:none}
 }

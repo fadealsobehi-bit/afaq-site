@@ -106,17 +106,12 @@ async function initHeader() {
     <button class="burger" id="burger" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
   </div>`;
   const menu = $('#menu'), burger = $('#burger');
-  let menuY = 0, menuT = 0, openY = 0;
-  const closeMenu = (keep) => { if (!menu.classList.contains('open')) return; menu.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); if (keep !== true && Math.abs(scrollY - openY) > 2) scrollTo(0, openY); };
-  burger.onclick = () => { if (menu.classList.contains('open')) return closeMenu(); document.documentElement.style.setProperty('--hdrH', Math.round($('.top').getBoundingClientRect().bottom) + 'px'); openY = scrollY; menu.classList.add('open'); burger.setAttribute('aria-expanded', 'true'); menuY = scrollY; menuT = Date.now(); };
+  let openY = 0;
+  const closeMenu = (keep) => { if (!menu.classList.contains('open')) return; menu.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); if (keep !== true && Math.abs(scrollY - openY) > 2) scrollTo({ top: openY, behavior: 'instant' }); };
+  burger.onclick = () => { if (menu.classList.contains('open')) return closeMenu(); document.documentElement.style.setProperty('--hdrH', Math.round($('.top').getBoundingClientRect().bottom) + 'px'); openY = scrollY; menu.classList.add('open'); burger.setAttribute('aria-expanded', 'true'); };
   menu.addEventListener('click', e => { if (e.target.closest('a')) closeMenu(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
   document.addEventListener('click', e => { if (!e.target.closest('.top')) closeMenu(); });
-  window.addEventListener('scroll', () => {
-    if (!menu.classList.contains('open')) return;
-    if (Date.now() - menuT < 500) { menuY = scrollY; return; }
-    if (Math.abs(scrollY - menuY) > 60) closeMenu(true);
-  }, { passive: true });
   const doLogout = async e => { if (e) e.preventDefault(); await api('/logout', { method: 'POST' }); location.href = 'index.html'; };
   const lo = $('#logout'); if (lo) lo.onclick = doLogout;
   const lo2 = $('#logout2'); if (lo2) lo2.onclick = doLogout;
