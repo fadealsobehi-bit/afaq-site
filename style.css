@@ -759,3 +759,10 @@ body.has-player .story{padding-bottom:140px}
   .scover.noimg{aspect-ratio:auto;min-height:72px;padding:10px}
   body:has(#lf) .wa-fab,body:has(#f-lead) .wa-fab{display:none}
 }
+/* hero headline fit on desktop (2026-12-11) */
+@media(min-width:901px){
+  .hero-grid{grid-template-columns:1.3fr 1fr;gap:44px}
+  .hero h1{font-size:clamp(34px,3.6vw,54px)}
+  .fwrap{max-width:520px;justify-self:end;width:100%}
+}
+@media(min-width:901px) and (max-width:1200px){.hl{white-space:normal;-webkit-box-decoration-break:clone;box-decoration-break:clone}}
