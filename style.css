@@ -33,6 +33,7 @@ button,input,textarea,select{font-family:inherit}
 :focus-visible{outline:3px solid var(--teal-ink);outline-offset:3px;border-radius:6px}
 .wrap{max-width:1160px;margin:0 auto;padding-inline:22px}
 .hidden{display:none!important}
+[hidden]{display:none!important}
 
 /* أزرار */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 28px;border-radius:999px;border:0;font-weight:800;font-size:18px;cursor:pointer;transition:transform .18s var(--ease),box-shadow .18s var(--ease),background .18s,border-color .18s}
@@ -482,7 +483,7 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 .cta-box.alt p{color:var(--muted)}
 
 /* عدّاد المقاعد */
-.seats{margin:12px 0 0;font-weight:800;font-size:16px;color:var(--teal-dark,#1f8a8c)}
+.seats{margin:12px 0 0;font-weight:800;font-size:16px;color:var(--teal-ink)}
 .seats.low{color:var(--coral,#E0304F)}
 
 /* ===== إصلاحات من الفحص: الشريط العلوي، الإتاحة، التباين ===== */
@@ -711,7 +712,7 @@ body.has-player .story{padding-bottom:140px}
 .nextsteps li{counter-increment:n;display:flex;gap:12px;align-items:flex-start;font-weight:700;line-height:1.7}
 .nextsteps li::before{content:counter(n,arabic-indic);flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--teal);color:var(--teal-deep);font-weight:900}
 .nextsteps .wa-alt{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:16px}
-.nextsteps .wa-alt a{color:var(--wa);font-weight:800;text-decoration:underline}
+.nextsteps .wa-alt a{color:#116B33;font-weight:800;text-decoration:underline}
 @media(max-width:900px){.asmt{grid-template-columns:1fr}.nextsteps{position:static;order:-1;padding:20px}.asmt .cform,.asmt #done{padding:22px}}
 
 /* قارئ القصة */
@@ -739,3 +740,4 @@ body.has-player .story{padding-bottom:140px}
   .cp h1{font-size:clamp(30px,8.4vw,38px)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:420px){.pnow small{display:none}}
