@@ -65,7 +65,7 @@ const count = n => n === 1 ? 'برنامج واحد' : n === 2 ? 'برنامجا
         ${catIcon(c.id, n)}<${hl}>${esc(c.title)}</${hl}><p>${esc(c.desc)}</p>
         ${c.parent ? '' : trainer(c)}
         ${sub.length > 1 ? `<span class="chips">${sub.map(k => `<span class="badge">${esc(k.title)}</span>`).join('')}</span>` : ''}
-        ${c.courses ? `<span class="btn btn-line btn-sm">${count(c.courses)}</span>` : '<span class="badge">قريباً</span>'}
+        ${c.id === 'stories' ? '<span class="btn btn-line btn-sm">قصص مجانية</span>' : c.courses ? `<span class="btn btn-line btn-sm">${count(c.courses)}</span>` : '<span class="badge">قريباً</span>'}
       </a>`;
     };
     const empty = '<div class="empty"><h3>قريباً</h3><p>تابعنا ليوصلك الإعلان.</p></div>';

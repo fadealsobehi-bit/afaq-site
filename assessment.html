@@ -38,7 +38,7 @@
   <section class="sec" style="padding-top:24px"><div class="wrap">
     <div class="asmt">
       <div>
-      <form id="lf" class="cform" novalidate>
+      <form id="lf" class="cform" novalidate onsubmit="return false">
         <label class="field">الاسم<input name="name" autocomplete="name" required maxlength="80"></label>
         <label class="field">البريد الإلكتروني<input name="email" type="email" dir="ltr" inputmode="email" autocomplete="email" placeholder="name@example.com" required maxlength="120"></label>
         <label class="field">رقم الواتساب (مع رمز الدولة)<input name="whatsapp" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="9627xxxxxxxx" required maxlength="30"></label>
@@ -84,7 +84,7 @@ const ME0 = initHeader();
   const sel = $('#interest');
   const by = Object.fromEntries(categories.map(c => [c.id, c]));
   const groups = {};
-  courses.forEach(c => { const k = (by[by[c.category]?.parent]?.title) || (by[c.category]?.title) || 'برامج'; (groups[k] = groups[k] || []).push(c); });
+  courses.filter(c => c.category !== 'stories' && !c.subscription).forEach(c => { const k = (by[by[c.category]?.parent]?.title) || (by[c.category]?.title) || 'برامج'; (groups[k] = groups[k] || []).push(c); });
   Object.entries(groups).forEach(([g, list]) => {
     const og = document.createElement('optgroup'); og.label = g;
     list.forEach(c => { const o = document.createElement('option'); o.value = c.title; o.textContent = c.title; if (c.title === t) o.selected = true; og.append(o); });

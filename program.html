@@ -45,7 +45,7 @@ async function load() {
   const main = $('#main');
   if (!slug) { main.innerHTML = '<div class="wrap"><p class="crumbs"><a href="courses.html">اختر برنامجاً من القائمة</a></p></div>'; return; }
   try { D = await api('/courses/' + encodeURIComponent(slug)); SITE = (await api('/site')).site; }
-  catch (e) { main.innerHTML = `<div class="wrap"><p class="crumbs">${esc(e.message)} · <a href="courses.html">كل البرامج</a></p></div>`; return; }
+  catch (e) { main.innerHTML = `<div class="wrap"><div class="empty"><h3>${e.status === 404 ? 'هالبرنامج مش موجود' : esc(e.message)}</h3><p><a class="btn btn-coral" href="courses.html">شوف كل البرامج</a></p></div></div>`; return; }
   const c = D.course, s = D.sales || {}, L = s.live || {}, X = D.extra || {};
   if (c.kind !== 'live') { location.replace(c.category === 'stories' ? 'stories.html' : 'courses.html'); return; }
   if (!/\|/.test(document.title) || /^البرنامج/.test(document.title)) document.title = c.title + ' | آفاق رقمية';   // نبقي عنوان السيرفر (فيه العمر وكلمة أونلاين) إن وُجد
@@ -85,7 +85,7 @@ async function load() {
   ? `<p class="notice bad"><b>اكتملت مقاعد الدفعة القادمة.</b> <a href="assessment.html?w=1&t=${encodeURIComponent(c.title)}">سجّل اهتمامك للدفعة اللي بعدها</a></p>`
   : `<p class="seats${D.seats.left <= 3 ? ' low' : ''}">${D.seats.left <= 3 ? 'آخر ' + AR(D.seats.left) + (D.seats.left === 1 ? ' مقعد' : D.seats.left === 2 ? ' مقعدين' : ' مقاعد') : D.seats.left >= D.seats.cap ? 'حدّ المجموعة ' + AR(D.seats.cap) + ' طلاب، مقاعد محدودة' : 'المقاعد المتاحة: ' + AR(D.seats.left) + ' من ' + AR(D.seats.cap)} بالدفعة القادمة</p>`) : ''}
 ${L.recordedSoon ? `<p class="notice"><b>النسخة المسجّلة قريباً.</b> <a href="assessment.html?w=1&t=${encodeURIComponent(c.title)}">سجّل اهتمامك لنخبرك أول ما تنزل</a></p>` : ''}
-          <p class="safe">استشارة وتقييم مستوى مجاني قبل التسجيل</p>
+          <p class="safe">${c.category === 'digital' || /teacher/.test(c.slug) ? 'استشارة مجانية قبل التسجيل' : 'استشارة وتقييم مستوى مجاني قبل التسجيل'}</p>
         </div>
       </aside>
     </div>
@@ -148,7 +148,7 @@ ${L.recordedSoon ? `<p class="notice"><b>النسخة المسجّلة قريب�
 
   ${(X.related || []).length ? `<section class="sec"><div class="wrap">
     <div class="sec-h"><h2>برامج ذات صلة</h2></div>
-    <div class="rel-grid">${li(X.related, r => `<a class="prow" href="${r.kind === 'live' ? 'program.html' : 'courses.html'}?c=${encodeURIComponent(r.slug)}"><span>${esc(r.title)}<small>${esc(r.subtitle || '')}</small></span><span class="pr">${r.price > 0 ? usd(r.price) : ''}</span></a>`)}</div></div></section>` : ''}
+    <div class="rel-grid">${li(X.related, r => `<a class="prow" href="${esc(courseHref(r))}"><span>${esc(r.title)}<small>${esc(r.subtitle || '')}</small></span><span class="pr">${r.price > 0 ? usd(r.price) : ''}</span></a>`)}</div></div></section>` : ''}
 
   <section class="final dark"><div class="wrap">
     <h2>${esc(s.cta || 'جاهز تبدأ؟')}</h2>

@@ -750,3 +750,12 @@ body.has-player .story{padding-bottom:140px}
 .tbtn:hover{background:var(--text);color:var(--panel)}
 .tbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:900px){.tnav{display:none}}
+
+/* fixes 2026-12-11 */
+.page-hero .cta-row{margin-top:18px}
+.fgrid a[dir="ltr"]{text-align:right;unicode-bidi:plaintext}
+.scover.noimg{background:linear-gradient(135deg,#33B7BA,#06222A);font-size:18px}
+@media(max-width:640px){
+  .scover.noimg{aspect-ratio:auto;min-height:72px;padding:10px}
+  body:has(#lf) .wa-fab,body:has(#f-lead) .wa-fab{display:none}
+}

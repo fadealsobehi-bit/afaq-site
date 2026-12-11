@@ -56,7 +56,7 @@
     <div id="s-intro" class="lt-card">
       <h1>اختبر مستواك بالإنجليزية مجاناً</h1>
       <p class="muted" style="font-size:19px;margin-bottom:16px">٣٠ سؤالاً في القواعد والمفردات والقراءة والاستماع، حوالي ١٠ دقائق، والنتيجة فورية. هاد اختبار تقريبي بيوجّهك للبرنامج الأنسب، والتقييم الدقيق بنعمله معك بعدها مجاناً.</p>
-      <form id="f-intro" novalidate>
+      <form id="f-intro" novalidate onsubmit="return false">
         <label class="field">اسمك<input id="name" autocomplete="name" maxlength="80" required></label>
         <p class="err hidden" id="e-intro" role="alert"></p>
         <button class="btn btn-coral btn-block" type="submit">ابدأ الاختبار</button>
@@ -84,7 +84,7 @@
       <p id="r-insight" style="font-size:19px"></p>
       <div id="r-skills" style="margin-top:14px"></div>
       <div class="lt-rec" id="r-rec"></div>
-      <form id="f-lead" novalidate>
+      <form id="f-lead" novalidate onsubmit="return false">
         <h3 style="margin-bottom:8px">احفظ نتيجتك واحجز استشارة مجانية</h3>
         <label class="field">رقم الواتساب (مع رمز الدولة)<input name="whatsapp" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="9627xxxxxxxx" required maxlength="30"></label>
         <label class="field">البريد الإلكتروني<input name="email" type="email" dir="ltr" inputmode="email" autocomplete="email" placeholder="name@example.com" required maxlength="120"></label>
@@ -104,14 +104,13 @@
 <div><h2 class="fh">تواصل</h2><a href="https://wa.me/962796894302">واتساب</a><a href="https://instagram.com/academy_856">@academy_856</a></div></div></footer>
 <script src="app.js"></script>
 <script>
-initHeader();
-if (window.fbq) fbq('track', 'ViewContent', { content_name: 'level-test' });
+initHeader().then(() => { if (window.fbq) fbq('track', 'ViewContent', { content_name: 'level-test' }); });
 const Q = [
   ['grammar', 'I ___ a student of English.', ['are', 'is', 'am', 'aren’t'], 'am'],
   ['grammar', 'She ___ Japanese. She’s from Tokyo.', ['is from', 'is', 'isn’t', 'are from'], 'is'],
   ['grammar', 'When ___ have lunch?', ['is he', 'he’s', 'do he', 'does he'], 'does he'],
   ['grammar', '___ a sofa in the living room.', ['It’s', 'There are', 'There’s', 'There have'], 'There’s'],
-  ['grammar', 'My name is Lina. Choose the correct verb:', ['am', 'is', 'are', 'be'], 'is'],
+  ['grammar', 'My name ___ Lina.', ['am', 'is', 'are', 'be'], 'is'],
   ['grammar', 'She ____ English every day.', ['study', 'studies', 'studying', 'studied'], 'studies'],
   ['grammar', 'Where ___ you live?', ['do', 'does', 'are', 'is'], 'do'],
   ['grammar', 'I didn’t ____ yesterday.', ['went', 'go', 'gone', 'going'], 'go'],
@@ -121,7 +120,7 @@ const Q = [
   ['vocab', 'The opposite of “confident” is:', ['Happy', 'Shy', 'Strong', 'Ready'], 'Shy'],
   ['vocab', 'I study English at ____.', ['hospital', 'school', 'market', 'restaurant'], 'school'],
   ['vocab', 'I am interested ___ English.', ['on', 'at', 'in', 'with'], 'in'],
-  ['vocab', 'Making mistakes is:', ['Bad', 'Normal', 'Useless', 'Wrong'], 'Normal'],
+  ['vocab', 'I’m hungry. I want something to ___.', ['drink', 'eat', 'read', 'wear'], 'eat'],
   ['vocab', 'Can I ___ your pen, please?', ['borrow', 'lend', 'give', 'take'], 'borrow'],
   ['vocab', 'She is very ___ and always says hello.', ['friendly', 'angry', 'sad', 'busy'], 'friendly'],
   ['vocab', 'I’m looking ___ my keys.', ['for', 'at', 'after', 'on'], 'for'],

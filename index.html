@@ -189,7 +189,7 @@ initHeader();
     if (site.video && site.video.id) {
       const v = site.video; $('#intro').hidden = false;
       if (v.thumb) { const t = $('#vthumb'); t.src = v.thumb; t.hidden = false; }
-      if (v.duration) $('#vdur').textContent = ' · ' + AR(v.duration) + ' ثانية';
+      if (v.duration) $('#vdur').textContent = ' (' + AR(v.duration) + ' ثانية)';
       $('#vplay').onclick = () => {
         const f = document.createElement('iframe');
         f.src = 'https://player.vimeo.com/video/' + v.id + '?autoplay=1&dnt=1' + (v.h ? '&h=' + v.h : '');

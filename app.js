@@ -72,7 +72,7 @@ async function initHeader() {
   ME = meR.status === 'fulfilled' ? meR.value.user : null;
   const CATS = catR.status === 'fulfilled' ? catR.value.categories : [];
   const SITE0 = siteR.status === 'fulfilled' ? siteR.value.site : {};
-  const here = location.pathname.startsWith('/blog') ? 'blog/' : (location.pathname.split('/').pop() || 'index.html');
+  const here = location.pathname.startsWith('/blog') ? 'blog/' : location.pathname.startsWith('/resources') ? 'resources/' : (location.pathname.split('/').pop() || 'index.html');
 
   if (!document.querySelector('link[rel=icon]')) { const l = document.createElement('link'); l.rel = 'icon'; l.type = 'image/png'; l.href = 'favicon.png'; document.head.append(l); }
   const mega = () => {
@@ -80,13 +80,13 @@ async function initHeader() {
     if (!tops.length) return '';
     return `<div class="mega" role="group" aria-label="كل البرامج">${tops.map(t => {
       const subs = CATS.filter(c => c.parent === t.id);
-      return `<div class="mcol"><a class="mt" href="courses.html?cat=${esc(t.id)}">${esc(t.title)}</a>${subs.map(k => `<a href="courses.html?cat=${esc(k.id)}">${esc(k.title)}${k.courses ? '' : ' <em>قريباً</em>'}</a>`).join('')}</div>`;
+      return `<div class="mcol"><a class="mt" href="${esc(catHref(t))}">${esc(t.title)}</a>${subs.map(k => `<a href="${esc(catHref(k))}">${esc(k.title)}${k.courses ? '' : ' <em>قريباً</em>'}</a>`).join('')}</div>`;
     }).join('')}<a class="mall" href="courses.html">كل البرامج</a></div>`;
   };
   const navItem = ([h, t]) => h === 'courses.html'
     ? `<div class="has-mega"><a href="${h}" ${h === here ? 'aria-current="page"' : ''}>${t}</a>${mega()}</div>`
     : `<a href="${h}" ${h === here ? 'aria-current="page"' : ''}>${t}</a>`;
-  const mn0 = $('main'); if (mn0 && !$('.skip')) { if (!mn0.id) mn0.id = 'content'; mn0.setAttribute('tabindex', '-1'); const sk = document.createElement('a'); sk.className = 'skip'; sk.href = '#' + mn0.id; sk.textContent = 'تخطّي إلى المحتوى'; document.body.prepend(sk); }
+  const mn0 = $('main'); if (mn0 && !$('.skip')) { if (!mn0.id) mn0.id = 'content'; mn0.setAttribute('tabindex', '-1'); const sk = document.createElement('a'); sk.className = 'skip'; sk.href = location.pathname + '#' + mn0.id; sk.textContent = 'تخطّي إلى المحتوى'; document.body.prepend(sk); }
   let top = $('header.top');
   if (!top) { top = document.createElement('header'); top.className = 'top'; document.body.prepend(top); }
   top.innerHTML = `<div class="wrap nav">
@@ -302,13 +302,13 @@ async function libLoad({ tab, kind, grid, count, builtins = [], rows, coverFor, 
   draw(all);
   function draw(items) {
   const G = $(grid), word = kind === 'story' ? ['قصة', 'قصص'] : ['كتيب', 'كتيبات'];
-  if (count) $(count).textContent = items.length ? `حالياً في ${items.length === 1 ? word[0] + (kind === 'story' ? ' وحدة' : ' واحد') : items.length === 2 ? (kind === 'story' ? 'قصتين' : 'كتيبين') : AR(items.length) + ' ' + (items.length <= 10 ? word[1] : word[0])} مجاناً، وبنضيف باستمرار.` : '';
+  if (count) $(count).textContent = items.length && items.length < all.length ? `النتائج: ${AR(items.length)} ${items.length === 1 ? word[0] : items.length <= 10 ? word[1] : word[0]} من ${AR(all.length)}.` : items.length ? `حالياً في ${items.length === 1 ? word[0] + (kind === 'story' ? ' وحدة' : ' واحد') : items.length === 2 ? (kind === 'story' ? 'قصتين' : 'كتيبين') : AR(items.length) + ' ' + (items.length <= 10 ? word[1] : word[0])} مجاناً، وبنضيف باستمرار.` : '';
   G.innerHTML = items.length ? items.map((s, i) => `<article class="scard">
-    <div class="scover"><span>${esc(s.title)}</span>${s.cover ? `<img src="${esc(s.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</div>
+    <div class="scover${s.cover ? '' : ' noimg'}"><span>${esc(s.label || (kind === 'story' ? 'قصة مصورة' : 'كتيب'))}</span>${s.cover ? `<img src="${esc(s.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</div>
     <div class="sbody">${s.label ? `<p class="muted">${esc(s.label)}</p>` : ''}<h3>${esc(s.title)}</h3>${s.description ? `<p>${esc(s.description)}</p>` : ''}
       <button type="button" class="btn btn-coral btn-block" data-i="${i}">${kind === 'story' ? 'اقرأ القصة مجاناً' : 'افتح الكتيب مجاناً'}</button></div></article>`).join('')
     : all.length ? `<div class="empty"><h3>ما لقينا ${kind === 'story' ? 'قصة' : 'كتيب'} بهالبحث</h3><p>جرّب كلمة ثانية أو اختار الكل.</p></div>`
-    : `<div class="empty"><h3>${kind === 'story' ? 'القصص الأولى قريباً' : 'الكتيبات قريباً'}</h3><p>تابعنا على إنستغرام، وبنعلن أول ما تنزل.</p></div>`;
+    : `<div class="empty"><h3>${kind === 'story' ? 'القصص الأولى قريباً' : 'الكتيبات قريباً'}</h3><p>${kind === 'story' ? 'تابعنا على إنستغرام، وبنعلن أول ما تنزل.' : 'لحد ما تنزل، اقرأ قصصنا المصورة المجانية أو اختبر مستواك.'}</p>${kind === 'story' ? '' : '<p class="cta-row" style="justify-content:center"><a class="btn btn-coral" href="stories.html">القصص المصورة</a><a class="btn btn-line" href="level-test.html">اختبر مستواك</a></p>'}</div>`;
   $$('[data-i]', G).forEach(b => b.addEventListener('click', () => libOpen(items[+b.dataset.i])));
   }
   return all;
@@ -373,7 +373,7 @@ async function showStory(sel, { root, after }) {
     ${wl.length ? `<details class="kvocab"><summary><b>${AR(wl.length)}</b> كلمات مهمة بالقصة</summary><ul>${wl.map(w => `<li><button type="button" class="w kw" data-w="${esc(w)}" data-m="${esc(words[w])}" dir="ltr">${esc(w)}</button><span>${esc(words[w])}</span></li>`).join('')}</ul></details>` : ''}
     ${ps.length ? ps.map((p, i) => `<article class="spage" id="p${i}">
       <div class="stxt"><span class="pn">${AR(String(i + 1).padStart(2, '0'))}</span><p class="en" dir="ltr" lang="en">${storyText(p.text, words)}</p>${String(p.translation || '').trim() ? `<p class="tr hidden">${esc(p.translation)}</p>` : ''}${voice ? `<button type="button" class="btn btn-line btn-sm pplay" data-p="${i}">🔊 استمع لهالصفحة</button>` : ''}</div>
-      ${imgUrl(p.image) ? `<div class="spic"><img src="${esc(imgUrl(p.image))}" alt="" loading="${i ? 'lazy' : 'eager'}" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></div>` : ''}</article>`).join('')
+      ${imgUrl(p.image) ? `<div class="spic"><img src="${esc(imgUrl(p.image))}" alt="${esc('صورة من القصة، صفحة ' + AR(i + 1))}" loading="${i ? 'lazy' : 'eager'}" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></div>` : ''}</article>`).join('')
       : (it && it.read ? `<p><button type="button" class="btn btn-coral" id="openPdf">افتح القصة</button></p>` : '<p class="muted">صفحات القصة قريباً.</p>')}
     <div class="story-end"><a class="btn btn-line" href="stories.html">قصص ثانية</a>${it && it.dl ? `<a class="btn btn-line" href="${esc(it.dl)}" target="_blank" rel="noopener">تحميل PDF</a>` : ''}</div>
     ${typeof after === 'function' ? after(st) : (after || '')}
