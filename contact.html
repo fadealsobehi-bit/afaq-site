@@ -16,11 +16,11 @@
     <p>راسلنا على واتساب وبنجاوبك عن البرامج والمواعيد والتسجيل.</p>
   </div></section>
   <section class="sec" style="padding-top:24px"><div class="wrap">
-    <div class="cards3" id="cards"><article class="ccard"><h3>واتساب</h3><p>للأسئلة عن البرامج والمواعيد والتسجيل.</p><a class="btn btn-line" href="https://wa.me/962796894302">راسلنا</a></article><article class="ccard"><h3>إنستغرام</h3><p>لمتابعة جديدنا.</p><a class="btn btn-line" href="https://instagram.com/academy_856">@academy_856</a></article></div>
+    <div class="cards3" id="cards"><article class="ccard wa"><h3>واتساب</h3><p>للأسئلة عن البرامج والمواعيد والتسجيل.</p><a class="btn btn-wa" href="https://wa.me/962796894302">راسلنا على واتساب</a></article><article class="ccard"><h3>إنستغرام</h3><p>لمتابعة جديدنا.</p><a class="btn btn-line" href="https://instagram.com/academy_856">@academy_856</a></article></div>
   </div></section>
   <section class="sec"><div class="wrap"><div class="promise">
     <p>بتحب تشوف البرامج أول؟ كل برنامج عليه استشارة وتقييم مستوى مجاني قبل التسجيل.</p>
-    <a class="btn btn-coral" href="courses.html">شوف البرامج</a>
+    <a class="btn btn-line" href="courses.html">شوف البرامج</a>
   </div></div></section>
 </main>
 <footer id="foot"><div class="wrap fgrid"><div><a href="index.html" class="brand">آفاق رقمية</a><p class="fabout">آفاق رقمية: برامج إنجليزي مباشرة بمجموعات صغيرة للأطفال والكبار.</p></div>
@@ -32,10 +32,11 @@
 initHeader();
 (async () => {
   const { site } = await api('/site'), c = site.contact || {};
-  const card = (t, d, href, label) => `<article class="ccard"><h3>${t}</h3><p>${d}</p><a class="btn btn-line" ${href ? `href="${esc(href)}" target="_blank" rel="noopener"` : 'aria-disabled="true"'}>${label}</a></article>`;
+  // واتساب هو الطريق الأساسي للتواصل، فزرّه أوضح من الباقي
+  const card = (t, d, href, label, main) => `<article class="ccard${main ? ' wa' : ''}"><h3>${t}</h3><p>${d}</p><a class="btn ${main ? 'btn-wa' : 'btn-line'}" ${href ? `href="${esc(href)}" target="_blank" rel="noopener"` : 'aria-disabled="true"'}>${main && href ? WA_SVG : ''}${label}</a></article>`;
   const wa = String(c.whatsapp || '').replace(/[^\d]/g, '');
   $('#cards').innerHTML =
-    card('واتساب', 'للأسئلة عن البرامج والمواعيد والتسجيل.', wa ? 'https://wa.me/' + wa : '', c.whatsapp ? 'راسلنا' : 'قريباً') +
+    card('واتساب', 'للأسئلة عن البرامج والمواعيد والتسجيل.', wa ? 'https://wa.me/' + wa : '', c.whatsapp ? 'راسلنا على واتساب' : 'قريباً', true) +
     card('إنستغرام', 'لمتابعة جديدنا.', c.instagram ? igUrl(c.instagram) : '', c.instagram ? '<bdi dir="ltr">' + esc(c.instagram) + '</bdi>' : 'قريباً') +
     card('فيسبوك', 'صفحتنا الرسمية على فيسبوك.', c.facebook || '', c.facebook ? 'افتح الصفحة' : 'قريباً') +
     (c.email ? card('الإيميل', 'للاستفسارات الأخرى.', 'mailto:' + c.email, c.email) : '');

@@ -97,6 +97,7 @@ async function initHeader() {
       ${ME ? '<a class="only-m" href="#" id="logout2">خروج</a>' : ''}
       <a class="btn btn-coral only-m" href="assessment.html">احجز تقييم مجاني</a>
     </nav>
+    <a class="btn btn-coral btn-sm hdr-cta" href="assessment.html">احجز تقييم مجاني</a>
     <span class="auth" id="auth-slot">${ME
       ? `${ME.role === 'admin' ? '' : ''}
          
@@ -126,6 +127,19 @@ async function initHeader() {
     fab.addEventListener('click', () => { fab.href = 'https://wa.me/' + waD + '?text=' + encodeURIComponent('أهلاً آفاق رقمية، عندي سؤال عن: ' + document.title.split('|')[0].trim()); if (window.fbq) fbq('track', 'Contact'); });
     document.body.append(fab);
   }
+  // شريط سفلي على الموبايل: زر الحجز وزر واتساب، بيطلع بعد أول شاشة. مش على صفحات فيها فورم أو شريط خاص
+  const noBar = /^(assessment|level-test|program|lp)\.html$/.test(here) || (here === 'stories.html' && /[?&]s=/.test(location.search));
+  if (!noBar && !$('.mbar')) {
+    const bar = document.createElement('div'); bar.className = 'mbar'; bar.setAttribute('aria-hidden', 'true');
+    bar.innerHTML = `<a class="btn btn-coral" href="assessment.html" tabindex="-1">احجز تقييم مستوى مجاني</a>${waD ? `<a class="btn btn-wa" href="https://wa.me/${waD}" target="_blank" rel="noopener" tabindex="-1" aria-label="راسلنا على واتساب">${WA_SVG}<span>واتساب</span></a>` : ''}`;
+    const wb = bar.querySelector('.btn-wa');
+    if (wb) wb.addEventListener('click', () => { wb.href = 'https://wa.me/' + waD + '?text=' + encodeURIComponent('أهلاً آفاق رقمية، عندي سؤال عن: ' + document.title.split('|')[0].trim()); if (window.fbq) fbq('track', 'Contact'); });
+    document.body.append(bar); document.body.classList.add('has-mbar');
+    const mq = matchMedia('(max-width:900px)');
+    const sync = () => { const on = mq.matches && scrollY > Math.min(520, innerHeight * .7) && !document.body.classList.contains('has-player') && !document.querySelector('dialog[open]');
+      bar.classList.toggle('on', on); bar.setAttribute('aria-hidden', String(!on)); $$('a', bar).forEach(a => on ? a.removeAttribute('tabindex') : a.setAttribute('tabindex', '-1')); };
+    addEventListener('scroll', sync, { passive: true }); mq.addEventListener('change', sync); sync();
+  }
   $('#foot').innerHTML = `<div class="wrap fgrid">
     <div><a href="index.html" class="brand"><img src="logo.png" alt="" width="44" height="44">آفاق رقمية</a>
       <p class="fabout">آفاق رقمية: برامج إنجليزي مباشرة بمجموعات صغيرة للأطفال والكبار.</p></div>
@@ -144,6 +158,44 @@ function toast(msg, bad) {
   t.textContent = msg;
   document.body.append(t);
   setTimeout(() => t.remove(), 3500);
+}
+
+/* ---------- فحص الفورمات: رسالة واضحة تحت كل حقل، وأول حقل ناقص بياخد الفوكس ---------- */
+const EMAIL_OK = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v || '').trim());
+const PHONE_OK = v => String(v || '').replace(/\D/g, '').length >= 8;
+const FORM_MSG = {
+  name: 'اكتب الاسم لو سمحت.',
+  email: 'اكتب إيميل صحيح، مثل name@example.com',
+  whatsapp: 'اكتب رقم واتساب صحيح مع رمز الدولة، مثل 9627xxxxxxxx',
+  consent: 'لازم توافق على التواصل وسياسة الخصوصية لنكمل.',
+};
+let ferrN = 0;
+function fieldErr(el, msg) {
+  const box = el.closest('.field, .check') || el;
+  let e = box.nextElementSibling && box.nextElementSibling.classList.contains('ferr') ? box.nextElementSibling : null;
+  if (!msg) { el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); if (e) e.remove(); return; }
+  if (!e) { e = document.createElement('p'); e.className = 'ferr'; e.id = 'ferr' + (++ferrN); box.after(e); }
+  e.textContent = msg; el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', e.id);
+}
+const formEl = (F, k) => k === 'consent' ? F.querySelector('[name=consent], #consent') : F.elements[k];
+// need: أسماء الحقول المطلوبة بالترتيب، مثل ['name', 'email', 'whatsapp', 'consent']
+function checkForm(F, need) {
+  let first = null;
+  need.forEach(k => {
+    const el = formEl(F, k); if (!el) return;
+    const v = el.type === 'checkbox' ? el.checked : el.value.trim();
+    const bad = k === 'email' ? !EMAIL_OK(v) : k === 'whatsapp' ? !PHONE_OK(v) : k === 'name' ? String(v).length < 2 : !v;
+    fieldErr(el, bad ? FORM_MSG[k] : '');
+    if (bad && !first) first = el;
+  });
+  if (first) first.focus();
+  return !first;
+}
+// أول ما يصلّح الزائر الحقل، بتختفي رسالته
+function liveFix(F) {
+  if (F.dataset.live) return; F.dataset.live = '1';
+  const fix = e => { const el = e.target; if (el.getAttribute && el.getAttribute('aria-invalid') === 'true') { const k = el.name || (el.id === 'consent' ? 'consent' : ''); const v = el.type === 'checkbox' ? el.checked : el.value.trim(); if (k === 'email' ? EMAIL_OK(v) : k === 'whatsapp' ? PHONE_OK(v) : k === 'name' ? String(v).length >= 2 : !!v) fieldErr(el, ''); } };
+  F.addEventListener('input', fix); F.addEventListener('change', fix);
 }
 
 /* ---------- أيقونات الأقسام (SVG خطي، بدون إيموجي) ---------- */
@@ -186,10 +238,10 @@ function libDialogs() {
     <label class="field">البريد الإلكتروني<input name="email" type="email" dir="ltr" inputmode="email" autocomplete="email" placeholder="name@example.com" required maxlength="120"></label>
     <label class="field">رقم الواتساب (مع رمز الدولة)<input name="whatsapp" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="9627xxxxxxxx" required maxlength="30"></label>
     <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;inset-inline-start:-9999px;width:1px;height:1px;opacity:0">
-    <label class="check" style="display:flex;gap:10px;align-items:flex-start;font-weight:600"><input type="checkbox" name="consent" style="width:22px;height:22px;flex:none;margin-top:4px"><span>أوافق أن تتواصل معي آفاق رقمية على واتساب أو الإيميل. اطّلعت على <a href="privacy.html" target="_blank" rel="noopener" style="text-decoration:underline">سياسة الخصوصية</a>.</span></label>
+    <label class="check"><input type="checkbox" name="consent"><span>أوافق أن تتواصل معي آفاق رقمية على واتساب أو الإيميل. اطّلعت على <a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a>.</span></label>
     <p class="err hidden" role="alert" id="lgE"></p>
     <button class="btn btn-coral btn-block" type="submit" id="lgB">افتح مجاناً</button>
-    <p class="muted" style="text-align:center;font-size:15px">بتعبّي بياناتك مرة وحدة، وبعدها بتفتح كل القصص والكتيبات على هالجهاز.</p>
+    <p class="muted form-note">بتعبّي بياناتك مرة وحدة، وبعدها بتفتح كل القصص والكتيبات على هالجهاز.</p>
   </form></dialog>
   <dialog id="libReader" class="reader" aria-labelledby="lrT"><div class="rbar">
     <h3 id="lrT"></h3><div class="ract"><a class="btn btn-line btn-sm hidden" id="lrD" target="_blank" rel="noopener">تحميل PDF</a><button type="button" class="btn btn-line btn-sm" data-close>إغلاق ✕</button></div>
@@ -214,13 +266,12 @@ function libOpen(it) {
   $('#lgT').textContent = it.title;
   $('#lgS').textContent = story ? 'القصة مجانية. عبّي بياناتك وبتفتح معك فوراً.' : 'الكتيب مجاني. عبّي بياناتك وبيفتح معك فوراً.';
   $('#lgN').textContent = story ? 'اسم ولي الأمر' : 'الاسم';
-  $('#lgE').classList.add('hidden');
+  $('#lgE').classList.add('hidden'); liveFix(F);
   F.onsubmit = async e => {
     e.preventDefault();
     const f = Object.fromEntries(new FormData(F)), err = $('#lgE'), B = $('#lgB');
-    const bad = !f.name.trim() ? 'اكتب الاسم لو سمحت.' : !/^\S+@\S+\.\S+$/.test(f.email.trim()) ? 'اكتب إيميل صحيح لو سمحت.'
-      : String(f.whatsapp).replace(/\D/g, '').length < 8 ? 'اكتب رقم واتساب صحيح مع رمز الدولة.' : !f.consent ? 'لازم توافق على التواصل وسياسة الخصوصية لتكمل.' : '';
-    if (bad) { err.textContent = bad; err.classList.remove('hidden'); return; }
+    err.classList.add('hidden');
+    if (!checkForm(F, ['name', 'email', 'whatsapp', 'consent'])) return;
     B.disabled = true; B.textContent = 'لحظة…';
     try {
       await api('/leads', { method: 'POST', body: { name: f.name.trim(), email: f.email.trim(), whatsapp: f.whatsapp.trim(), website: f.website, interest: it.title, source: story ? 'قصة' : 'كتيب', utm: utmString() } });
@@ -364,7 +415,7 @@ async function showStory(sel, { root, after }) {
   function playPage(i, all) {
     P.run++; const run = P.run; clearInterval(P.timer); speechSynthesis.cancel(); clearHl();
     P.i = i; P.all = all; P.playing = true; P.gotB = false; ui();
-    $('#p' + i).scrollIntoView({ behavior: 'smooth', block: 'center' });
+    $('#p' + i).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
     const text = ps[i].text, u = utter(text, base * RATES[P.r]);
     u.onboundary = e => { if (run !== P.run || (e.name && e.name !== 'word')) return; P.gotB = true; clearInterval(P.timer); hlAt(i, e.charIndex); };
     u.onstart = () => {
