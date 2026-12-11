@@ -776,3 +776,22 @@ body.has-player .story{padding-bottom:140px}
 }
 body.has-player .wa-fab{display:none}
 .story .notice .cta-row .btn{min-width:200px}
+
+/* review fixes 2026-12-11: phone menu as opaque full-screen panel, spaced CTAs, desktop zoom widths */
+@media(max-width:900px){
+  .top:has(.menu.open){backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--ink)}
+  .menu.open{position:fixed;top:var(--hdrH,65px);inset-inline:0;bottom:0;z-index:40;background:var(--ink);max-height:none;overflow-y:auto;overscroll-behavior:contain;padding:6px 22px calc(24px + env(safe-area-inset-bottom))}
+  html:has(.menu.open),body:has(.menu.open){overflow:hidden}
+  body:has(.menu.open) .mbar,body:has(.menu.open) .wa-fab,body:has(.menu.open) .stickybuy,body:has(.menu.open) .lp-sticky{display:none!important}
+  body:has(.stickybuy:not(.hidden)) .wa-fab{display:none}
+}
+#state{display:flex;flex-direction:column;gap:12px}
+#finalCta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+#heroCta{gap:12px}
+@media(min-width:901px){
+  .hdr-cta{display:inline-flex;flex:none;white-space:nowrap;padding:0 14px;font-size:14px}
+  .b2{top:-6px;left:auto;right:8%}
+  .b2::after{right:24px}
+}
+@media(min-width:1100px){.hdr-cta{padding:0 20px;font-size:inherit}}
+aside.cta-box.alt[aria-label="كتيب مجاني"]{display:none}

@@ -103,7 +103,7 @@ ${L.recordedSoon ? `<p class="notice"><b>النسخة المسجّلة قريب�
     <div class="angles">${li(s.angles, (a, i) => `<article class="angle"><b>${AR(i + 1)}</b><div><h3>${esc(a.t)}</h3><p>${esc(a.d)}</p></div></article>`)}</div></div></section>` : ''}
 
   ${c.outcomes.length ? `<section class="sec"><div class="wrap">
-    <div class="sec-h"><h2>شو رح يتعلّم؟</h2></div>
+    <div class="sec-h"><h2>شو رح يتعلّم الطالب؟</h2></div>
     <ul class="learn" style="margin:0">${li(c.outcomes, o => `<li>${esc(o)}</li>`)}</ul></div></section>` : ''}
 
   ${(s.forWho?.length || s.notFor?.length || s.shift?.body) ? `<section class="sec"><div class="wrap">
