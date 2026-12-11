@@ -1,6 +1,6 @@
 (function(){
   // رابط Webhook من Make: الطلبات من فورمات الموقع بتوصل هون. لازم ينحط قبل ما الفورم يشتغل.
-  var LEAD_WEBHOOK = '';
+  var LEAD_WEBHOOK = 'https://script.google.com/macros/s/AKfycbxiaLSZF1kfaM3iuZDkou0YvXsvcoaLLK22Y8MLtBVdZQbzHMHljWfIxFnTascZ7iM_/exec';
   var f = window.fetch.bind(window);
   window.fetch = function(u, o) {
     o = o || {}; var url = typeof u === 'string' ? u : (u && u.url) || ''; url = url.replace(location.origin, '');
