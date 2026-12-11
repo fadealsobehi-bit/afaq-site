@@ -265,7 +265,7 @@ function libOpen(it) {
   const g = $('#libGate'), F = $('#lgF'), story = it.kind === 'story';
   $('#lgT').textContent = it.title;
   $('#lgS').textContent = story ? 'القصة مجانية. عبّي بياناتك وبتفتح معك فوراً.' : 'الكتيب مجاني. عبّي بياناتك وبيفتح معك فوراً.';
-  $('#lgN').textContent = story ? 'اسم ولي الأمر' : 'الاسم';
+  $('#lgN').textContent = story && !/^الكبار/.test(it.label || '') ? 'اسم ولي الأمر' : 'الاسم';
   $('#lgE').classList.add('hidden'); liveFix(F);
   F.onsubmit = async e => {
     e.preventDefault();
@@ -371,7 +371,7 @@ async function showStory(sel, { root, after }) {
       ${imgUrl(p.image) ? `<div class="spic"><img src="${esc(imgUrl(p.image))}" alt="" loading="${i ? 'lazy' : 'eager'}" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></div>` : ''}</article>`).join('')
       : (it && it.read ? `<p><button type="button" class="btn btn-coral" id="openPdf">افتح القصة</button></p>` : '<p class="muted">صفحات القصة قريباً.</p>')}
     <div class="story-end"><a class="btn btn-line" href="stories.html">قصص ثانية</a>${it && it.dl ? `<a class="btn btn-line" href="${esc(it.dl)}" target="_blank" rel="noopener">تحميل PDF</a>` : ''}</div>
-    ${after || ''}
+    ${typeof after === 'function' ? after(st) : (after || '')}
   </div><div class="wpop hidden" id="wpop" role="status"></div>
   ${voice ? `<div class="splayer hidden" id="player" dir="rtl">
     <div class="spbar"><i id="pfill"></i></div>
