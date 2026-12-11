@@ -315,7 +315,7 @@ for fp in sorted(glob.glob(os.path.join(ROOT, 'blog/*/index.html'))):
     meta = re.search(r'class="muted ameta">(.*?)</p>', body)
     cat_label, published = None, None
     if meta:
-        bits = [b.strip() for b in text(meta.group(1)).split('·')]
+        bits = [b.strip() for b in re.split(r'[·|]', text(meta.group(1)))]
         cat_label = bits[0]
         m = re.match(r'(\S+)\s+(\S+)\s+(\S+)', bits[1].translate(AR_DIGITS)) if len(bits) > 1 else None
         if m and m.group(2) in MONTHS:

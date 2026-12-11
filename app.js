@@ -107,11 +107,16 @@ async function initHeader() {
   </div>`;
   const menu = $('#menu'), burger = $('#burger');
   const closeMenu = () => { menu.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); };
-  burger.onclick = () => { const o = menu.classList.toggle('open'); burger.setAttribute('aria-expanded', o); };
+  let menuY = 0, menuT = 0;
+  burger.onclick = () => { const o = menu.classList.toggle('open'); burger.setAttribute('aria-expanded', o); menuY = scrollY; menuT = Date.now(); };
   menu.addEventListener('click', e => { if (e.target.closest('a')) closeMenu(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
   document.addEventListener('click', e => { if (!e.target.closest('.top')) closeMenu(); });
-  window.addEventListener('scroll', () => { if (menu.classList.contains('open')) closeMenu(); }, { passive: true });
+  window.addEventListener('scroll', () => {
+    if (!menu.classList.contains('open')) return;
+    if (Date.now() - menuT < 500) { menuY = scrollY; return; }
+    if (Math.abs(scrollY - menuY) > 60) closeMenu();
+  }, { passive: true });
   const doLogout = async e => { if (e) e.preventDefault(); await api('/logout', { method: 'POST' }); location.href = 'index.html'; };
   const lo = $('#logout'); if (lo) lo.onclick = doLogout;
   const lo2 = $('#logout2'); if (lo2) lo2.onclick = doLogout;
