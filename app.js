@@ -38,7 +38,7 @@ const utmString = () => { try { return localStorage.getItem('afaq-utm') || ''; }
 const safeNext = n => (n && /^[a-z0-9\-_.]+\.html(\?[^\s#]*)?$/i.test(n) ? n : 'index.html');
 
 const NAV = [
-  ['index.html', 'الرئيسية'], ['courses.html', 'البرامج'], ['level-test.html', 'اختبر مستواك'], ['blog', 'المقالات'],
+  ['index.html', 'الرئيسية'], ['courses.html', 'البرامج'], ['level-test.html', 'اختبر مستواك'], ['blog/', 'المقالات'],
   ['about.html', 'من نحن'], ['contact.html', 'تواصل معنا'],
 ];
 // الاسم المختصر: الأول + الأخير (فادي خالد الصبيحي -> فادي الصبيحي)
@@ -72,7 +72,7 @@ async function initHeader() {
   ME = meR.status === 'fulfilled' ? meR.value.user : null;
   const CATS = catR.status === 'fulfilled' ? catR.value.categories : [];
   const SITE0 = siteR.status === 'fulfilled' ? siteR.value.site : {};
-  const here = location.pathname.startsWith('/blog') ? 'blog' : (location.pathname.split('/').pop() || 'index.html');
+  const here = location.pathname.startsWith('/blog') ? 'blog/' : (location.pathname.split('/').pop() || 'index.html');
 
   if (!document.querySelector('link[rel=icon]')) { const l = document.createElement('link'); l.rel = 'icon'; l.type = 'image/png'; l.href = 'favicon.png'; document.head.append(l); }
   const mega = () => {
@@ -144,7 +144,7 @@ async function initHeader() {
     <div><a href="index.html" class="brand"><img src="logo.png" alt="" width="44" height="44">آفاق رقمية</a>
       <p class="fabout">آفاق رقمية: برامج إنجليزي مباشرة بمجموعات صغيرة للأطفال والكبار.</p></div>
     <div><h2 class="fh">الموقع</h2>${NAV.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}</div>
-    <div><h2 class="fh">معلومات</h2><a href="assessment.html">احجز تقييم مستوى مجاني</a><a href="stories.html">قصص الأطفال المصورة</a><a href="resources">كتيبات مجانية</a><a href="privacy.html">الخصوصية</a><a href="terms.html">الشروط</a></div>
+    <div><h2 class="fh">معلومات</h2><a href="assessment.html">احجز تقييم مستوى مجاني</a><a href="stories.html">قصص الأطفال المصورة</a><a href="resources/">كتيبات مجانية</a><a href="privacy.html">الخصوصية</a><a href="terms.html">الشروط</a></div>
     <div><h2 class="fh">تواصل</h2>${waD ? `<a href="https://wa.me/${waD}" rel="noopener" target="_blank">واتساب</a>` : ''}${ct.email ? `<a href="mailto:${esc(ct.email)}" dir="ltr">${esc(ct.email)}</a>` : ''}<a href="${esc(igUrl(ig))}" rel="noopener" target="_blank" dir="ltr">${esc(ig)}</a>${fb ? `<a href="${esc(fb)}" rel="noopener" target="_blank">فيسبوك</a>` : ''}</div>
   </div>
   <div class="wrap fcopy">© آفاق رقمية</div>`;
