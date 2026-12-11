@@ -144,7 +144,7 @@ async function initHeader() {
     <div><a href="index.html" class="brand"><img src="logo.png" alt="" width="44" height="44">آفاق رقمية</a>
       <p class="fabout">آفاق رقمية: برامج إنجليزي مباشرة بمجموعات صغيرة للأطفال والكبار.</p></div>
     <div><h2 class="fh">الموقع</h2>${NAV.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}</div>
-    <div><h2 class="fh">معلومات</h2><a href="assessment.html">احجز تقييم مستوى مجاني</a><a href="stories.html">قصص الأطفال المصورة</a><a href="resources/">كتيبات مجانية</a><a href="privacy.html">الخصوصية</a><a href="terms.html">الشروط</a></div>
+    <div><h2 class="fh">معلومات</h2><a href="assessment.html">احجز تقييم مستوى مجاني</a><a href="stories.html">القصص المصورة</a><a href="resources/">كتيبات مجانية</a><a href="privacy.html">الخصوصية</a><a href="terms.html">الشروط</a></div>
     <div><h2 class="fh">تواصل</h2>${waD ? `<a href="https://wa.me/${waD}" rel="noopener" target="_blank">واتساب</a>` : ''}${ct.email ? `<a href="mailto:${esc(ct.email)}" dir="ltr">${esc(ct.email)}</a>` : ''}<a href="${esc(igUrl(ig))}" rel="noopener" target="_blank" dir="ltr">${esc(ig)}</a>${fb ? `<a href="${esc(fb)}" rel="noopener" target="_blank">فيسبوك</a>` : ''}</div>
   </div>
   <div class="wrap fcopy">© آفاق رقمية</div>`;
