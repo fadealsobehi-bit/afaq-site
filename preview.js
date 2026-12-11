@@ -15,8 +15,13 @@
         return f(LEAD_WEBHOOK, { method: 'POST', mode: 'no-cors', body: b }).then(function(){ return new Response(JSON.stringify({ ok: true }), { status: 200, headers: { 'Content-Type': 'application/json' } }); }, function(){ return new Response(JSON.stringify({ error: 'تعذّر الإرسال. جرّب مرة ثانية أو راسلنا على واتساب.' }), { status: 400, headers: { 'Content-Type': 'application/json' } }); });
       }
       // القصص والكتيبات: بتنقرأ من تبويبات Stories و Booklets بنفس الشيت
+      if (url.split('?')[0] === '/api/tr') {
+        var w = decodeURIComponent((url.match(/[?&]w=([^&]*)/) || [])[1] || '').slice(0, 300);
+        if (!LEAD_WEBHOOK || !w) return Promise.resolve(new Response('{"ar":""}', { headers: { 'Content-Type': 'application/json' } }));
+        return f(LEAD_WEBHOOK + '?tr=' + encodeURIComponent(w)).then(function(r){ return r.text(); }).then(function(t){ var j; try { j = JSON.parse(t); } catch (e) { j = { ar: '' }; } return new Response(JSON.stringify({ ar: String(j.ar || '') }), { headers: { 'Content-Type': 'application/json' } }); }, function(){ return new Response('{"ar":""}', { headers: { 'Content-Type': 'application/json' } }); });
+      }
       if (url.split('?')[0] === '/api/library') {
-        var tab = (url.match(/[?&]tab=(\w+)/) || [])[1] === 'booklets' ? 'booklets' : 'stories';
+        var tab = ({ booklets: 'booklets', pages: 'pages' })[(url.match(/[?&]tab=(\w+)/) || [])[1]] || 'stories';
         if (!LEAD_WEBHOOK) return Promise.resolve(new Response('{"items":[]}', { headers: { 'Content-Type': 'application/json' } }));
         return f(LEAD_WEBHOOK + '?tab=' + tab).then(function(r){ return r.text(); }).then(function(t){ var j; try { j = JSON.parse(t); } catch (e) { j = { items: [] }; } return new Response(JSON.stringify(j), { headers: { 'Content-Type': 'application/json' } }); }, function(){ return new Response('{"items":[]}', { headers: { 'Content-Type': 'application/json' } }); });
       }

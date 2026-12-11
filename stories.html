@@ -13,7 +13,8 @@
 <header class="top"><div class="wrap nav"><a href="index.html" class="brand"><img src="logo.png" alt="" width="44" height="44">آفاق رقمية</a><nav class="menu" aria-label="التنقل الرئيسي"><a href="index.html">الرئيسية</a><a href="courses.html">البرامج</a><a href="level-test.html">اختبر مستواك</a><a href="blog">المقالات</a><a href="about.html">من نحن</a><a href="contact.html">تواصل معنا</a></nav></div></header>
 
 <main>
-<section class="page-hero"><div class="wrap">
+<div id="storyView"></div>
+<section class="page-hero" id="libHero"><div class="wrap">
   <p class="kick">مجاناً</p>
   <h1>قصص آفاق رقمية المصورة للأطفال</h1>
   <p>قصص قصيرة بالإنجليزي بصور ملوّنة، بتقرأها مع طفلك هون بالموقع أو بتحمّلها مجاناً.</p>
@@ -22,6 +23,7 @@
 
 <section class="sec" id="library"><div class="wrap">
   <div class="sec-h"><h2>مكتبة القصص</h2><p id="libsub">نجهّز القصص…</p></div>
+  <div class="ltools hidden" id="ltools"></div>
   <div class="sgrid" id="grid" aria-live="polite"></div>
 </div></section>
 
@@ -58,7 +60,18 @@
 <script src="app.js"></script>
 <script>
 initHeader();
-libLoad({ tab: 'stories', kind: 'story', grid: '#grid', count: '#libsub' });
+(async () => {
+  const sel = new URLSearchParams(location.search).get('s');
+  if (sel) {
+    $$('main > section').forEach(x => x.classList.add('hidden'));
+    const cta = '<div class="notice" style="text-align:center"><b>بدك طفلك يحكي إنجليزي بثقة؟</b><br>حصص مباشرة على زوم بمجموعات صغيرة، وبنبدأ بتقييم مستوى مجاني.<p style="margin-top:12px"><a class="btn btn-coral" href="assessment.html">احجز تقييم مستوى مجاني</a></p></div>';
+    return showStory(sel, { root: '#storyView', after: cta });
+  }
+  let pages = [];
+  try { pages = (await api('/library?tab=pages')).items || []; } catch { pages = []; }
+  const first = t => { const p = pages.filter(x => storySlug(x.story) === storySlug(t) && x.image).sort((a, b) => (+a.page || 0) - (+b.page || 0))[0]; return p ? imgUrl(p.image) : ''; };
+  libLoad({ tab: 'stories', kind: 'story', grid: '#grid', count: '#libsub', tools: '#ltools', coverFor: first });
+})();
 </script>
 </body>
 </html>

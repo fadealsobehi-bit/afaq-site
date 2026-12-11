@@ -163,15 +163,19 @@ const driveId = u => { const m = String(u || '').match(/\/d\/([\w-]{20,})|[?&]id
 const okLink = u => /^https:\/\/[^\s"'<>]+$/i.test(u) || /^[a-z0-9][\w\-\/.]*$/i.test(u);
 function libItem(o, kind) {
   const link = String(o.link || '').trim(), id = driveId(link), cv = String(o.cover || '').trim(), cid = driveId(cv);
-  if (!o.title || (!id && !okLink(link))) return null;
+  if (!o.title) return null;
+  // قصة مكتوبة بالشيت (صفحات وصور) بتنقرأ بصفحة خاصة فيها
+  if (!id && !okLink(link)) return kind === 'story' ? { title: String(o.title), label: String(o.label || ''), description: String(o.description || ''), kind, href: 'stories.html?s=' + encodeURIComponent(String(o.title)), cover: imgUrl(cv) } : null;
   return {
     title: String(o.title), label: String(o.label || ''), description: String(o.description || ''), kind,
     read: id ? `https://drive.google.com/file/d/${id}/preview` : link,
     dl: id ? `https://drive.google.com/uc?export=download&id=${id}` : '',
     cover: cid ? `https://drive.google.com/thumbnail?id=${cid}&sz=w800` : (cv && okLink(cv) ? cv : (id ? `https://drive.google.com/thumbnail?id=${id}&sz=w800` : '')),
     embed: !!id || !/^https?:/i.test(link),
+    href: kind === 'story' ? 'stories.html?s=' + encodeURIComponent(String(o.title)) : '',
   };
 }
+const imgUrl = u => { u = String(u || '').trim(); const i = driveId(u); return i ? `https://drive.google.com/thumbnail?id=${i}&sz=w1200` : (u && okLink(u) ? u : ''); };
 const knownLead = () => { try { const l = JSON.parse(localStorage.getItem('afaq-lead') || 'null'); return l && l.name && l.email && l.whatsapp ? l : null; } catch { return null; } };
 function libDialogs() {
   if ($('#libGate')) return;
@@ -194,6 +198,7 @@ function libDialogs() {
   $('#libReader').addEventListener('close', () => { $('#lrB').innerHTML = ''; });
 }
 function libRead(it) {
+  if (it.href) { location.href = it.href; return; }
   libDialogs();
   $('#lrT').textContent = it.title;
   const d = $('#lrD'); d.classList.toggle('hidden', !it.dl); if (it.dl) d.href = it.dl;
@@ -227,16 +232,166 @@ function libOpen(it) {
   };
   g.showModal();
 }
-async function libLoad({ tab, kind, grid, count, builtins = [] }) {
-  let rows = [];
-  try { rows = ((await api('/library?tab=' + tab)).items) || []; } catch { rows = []; }
-  const items = rows.map(o => libItem(o, kind)).filter(Boolean).concat(builtins.map(o => libItem(o, kind)).filter(Boolean));
+async function libLoad({ tab, kind, grid, count, builtins = [], rows, coverFor, tools }) {
+  if (!rows) { try { rows = ((await api('/library?tab=' + tab)).items) || []; } catch { rows = []; } }
+  const all = rows.map(o => libItem(o, kind)).filter(Boolean).concat(builtins.map(o => libItem(o, kind)).filter(Boolean));
+  if (coverFor) all.forEach(it => { if (!it.cover) it.cover = coverFor(it.title); });
+  if (tools && all.length > 3) {
+    const T = $(tools), labels = [...new Set(all.map(i => i.label).filter(Boolean))];
+    T.innerHTML = `${labels.length > 1 ? `<label class="ltool">المستوى أو العمر<select id="lvl"><option value="">الكل</option>${labels.map(l => `<option>${esc(l)}</option>`).join('')}</select></label>` : ''}<label class="ltool grow">دوّر على ${kind === 'story' ? 'قصة' : 'كتيب'}<input id="q" type="search" placeholder="اكتب اسم أو موضوع"></label>`;
+    T.classList.remove('hidden');
+    const run = () => { const q = ($('#q').value || '').trim().toLowerCase(), l = $('#lvl') ? $('#lvl').value : ''; draw(all.filter(i => (!l || i.label === l) && (!q || (i.title + ' ' + i.description + ' ' + i.label).toLowerCase().includes(q)))); };
+    $('#q').addEventListener('input', run); if ($('#lvl')) $('#lvl').addEventListener('change', run);
+  }
+  draw(all);
+  function draw(items) {
   const G = $(grid), word = kind === 'story' ? ['قصة', 'قصص'] : ['كتيب', 'كتيبات'];
   if (count) $(count).textContent = items.length ? `حالياً في ${items.length === 1 ? word[0] + (kind === 'story' ? ' وحدة' : ' واحد') : items.length === 2 ? (kind === 'story' ? 'قصتين' : 'كتيبين') : AR(items.length) + ' ' + (items.length <= 10 ? word[1] : word[0])} مجاناً، وبنضيف باستمرار.` : '';
   G.innerHTML = items.length ? items.map((s, i) => `<article class="scard">
     <div class="scover"><span>${esc(s.title)}</span>${s.cover ? `<img src="${esc(s.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</div>
     <div class="sbody">${s.label ? `<p class="muted">${esc(s.label)}</p>` : ''}<h3>${esc(s.title)}</h3>${s.description ? `<p>${esc(s.description)}</p>` : ''}
       <button type="button" class="btn btn-coral btn-block" data-i="${i}">${kind === 'story' ? 'اقرأ القصة مجاناً' : 'افتح الكتيب مجاناً'}</button></div></article>`).join('')
+    : all.length ? `<div class="empty"><h3>ما لقينا ${kind === 'story' ? 'قصة' : 'كتيب'} بهالبحث</h3><p>جرّب كلمة ثانية أو اختار الكل.</p></div>`
     : `<div class="empty"><h3>${kind === 'story' ? 'القصص الأولى قريباً' : 'الكتيبات قريباً'}</h3><p>تابعنا على إنستغرام، وبنعلن أول ما تنزل.</p></div>`;
   $$('[data-i]', G).forEach(b => b.addEventListener('click', () => libOpen(items[+b.dataset.i])));
+  }
+  return all;
+}
+
+
+/* عرض القصة: كل صفحة صورة ونص، مع مشغّل صوت يعلّم الكلمة وهي تنقرأ */
+const storySlug = t => String(t || '').trim().toLowerCase();
+function parseWords(w) {
+  const m = {};
+  String(w || '').split(/[;\n؛]+/).forEach(p => { const x = p.split(/\s*[=:]\s*|\s+-\s+/); if (x.length >= 2 && x[0].trim()) m[x[0].trim().toLowerCase()] = x.slice(1).join(' ').trim(); });
+  return m;
+}
+// كل كلمة زر، ومعها مكانها بالنص عشان نعلّمها وقت القراءة
+function storyText(t, words) {
+  let out = '', pos = 0;
+  String(t).split(/(\s+)/).forEach(tok => {
+    const at = pos; pos += tok.length;
+    if (!tok || /^\s+$/.test(tok)) { out += tok; return; }
+    const m = tok.match(/[A-Za-z][A-Za-z'’]*/);
+    if (!m) { out += esc(tok); return; }
+    const core = m[0], k = core.toLowerCase().replace(/’/g, "'"), mean = words[k] || words[k.replace(/'s$/, '')];
+    out += esc(tok.slice(0, m.index)) + `<button type="button" class="w${mean ? ' kw' : ''}" data-c="${at + m.index}" data-w="${esc(core)}"${mean ? ` data-m="${esc(mean)}"` : ''}>${esc(core)}</button>` + esc(tok.slice(m.index + core.length));
+  });
+  return out;
+}
+const trCache = (() => { try { return JSON.parse(localStorage.getItem('afaq-tr') || '{}'); } catch { return {}; } })();
+async function meaning(w) {
+  const k = String(w).toLowerCase();
+  if (trCache[k]) return trCache[k];
+  let ar = '';
+  try { ar = ((await api('/tr?w=' + encodeURIComponent(k))).ar || '').trim(); } catch { ar = ''; }
+  if (ar && ar.toLowerCase() !== k) { trCache[k] = ar; try { localStorage.setItem('afaq-tr', JSON.stringify(trCache)); } catch { /* ممتلئ */ } }
+  return ar && ar.toLowerCase() !== k ? ar : '';
+}
+const canSpeak = () => 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+const enVoice = () => { const v = speechSynthesis.getVoices(); return v.find(x => /^en[-_]US/i.test(x.lang) && /google|natural|samantha|aria|jenny/i.test(x.name)) || v.find(x => /^en[-_](US|GB)/i.test(x.lang)) || null; };
+if (canSpeak()) { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => {}; }
+function utter(text, rate) {
+  const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = rate; const v = enVoice(); if (v) u.voice = v; return u;
+}
+async function showStory(sel, { root, after }) {
+  const R = $(root);
+  let stories = [], pages = [];
+  try { [stories, pages] = await Promise.all([api('/library?tab=stories').then(j => j.items || []), api('/library?tab=pages').then(j => j.items || [])]); } catch { /* فاضي */ }
+  const st = stories.find(x => storySlug(x.title) === storySlug(sel));
+  if (!st) { R.innerHTML = `<div class="wrap empty"><h3>ما لقينا هالقصة</h3><p><a class="btn btn-coral" href="stories.html">شوف كل القصص</a></p></div>`; return; }
+  document.title = st.title + ' | قصص آفاق رقمية';
+  const ps = pages.filter(p => storySlug(p.story) === storySlug(st.title) && String(p.text || '').trim()).sort((a, b) => (+a.page || 0) - (+b.page || 0));
+  const words = parseWords(st.words), wl = Object.keys(words);
+  const it = libItem(st, 'story');
+  if (!knownLead()) {
+    R.innerHTML = `<div class="wrap story-lock"><h1>${esc(st.title)}</h1>${st.label ? `<p class="muted">${esc(st.label)}</p>` : ''}<p>القصة مجانية. عبّي بياناتك مرة وحدة وبتفتح معك فوراً.</p><button type="button" class="btn btn-coral" id="unlock">اقرأ القصة مجاناً</button></div>`;
+    $('#unlock').addEventListener('click', () => libOpen(it)); libOpen(it); return;
+  }
+  const hasTr = ps.some(p => String(p.translation || '').trim()), voice = canSpeak() && ps.length;
+  R.innerHTML = `<div class="wrap story">
+    <div class="story-hero"><div><h1 dir="ltr">${esc(st.title)}</h1><p class="chips">${st.label ? `<span>${esc(st.label)}</span>` : ''}${ps.length ? `<span>${AR(ps.length)} ${ps.length >= 3 && ps.length <= 10 ? 'صفحات' : 'صفحة'}</span>` : ''}</p></div>
+      <div class="story-tools">${voice ? '<button type="button" class="btn btn-coral" id="playAll">🎧 استمع للقصة كاملة</button>' : ''}
+        <p class="note">اضغط على أي كلمة لتسمع لفظها وتشوف معناها بالعربي.</p>
+        ${hasTr ? '<label class="trsw"><input type="checkbox" id="trOn"> اعرض الترجمة تحت كل صفحة</label>' : ''}</div></div>
+    ${wl.length ? `<details class="kvocab"><summary><b>${AR(wl.length)}</b> كلمات مهمة بالقصة</summary><ul>${wl.map(w => `<li><button type="button" class="w kw" data-w="${esc(w)}" data-m="${esc(words[w])}" dir="ltr">${esc(w)}</button><span>${esc(words[w])}</span></li>`).join('')}</ul></details>` : ''}
+    ${ps.length ? ps.map((p, i) => `<article class="spage" id="p${i}">
+      <div class="stxt"><span class="pn">${AR(String(i + 1).padStart(2, '0'))}</span><p class="en" dir="ltr" lang="en">${storyText(p.text, words)}</p>${String(p.translation || '').trim() ? `<p class="tr hidden">${esc(p.translation)}</p>` : ''}${voice ? `<button type="button" class="btn btn-line btn-sm pplay" data-p="${i}">🔊 استمع لهالصفحة</button>` : ''}</div>
+      ${imgUrl(p.image) ? `<div class="spic"><img src="${esc(imgUrl(p.image))}" alt="" loading="${i ? 'lazy' : 'eager'}" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></div>` : ''}</article>`).join('')
+      : (it && it.read ? `<p><button type="button" class="btn btn-coral" id="openPdf">افتح القصة</button></p>` : '<p class="muted">صفحات القصة قريباً.</p>')}
+    <div class="story-end"><a class="btn btn-line" href="stories.html">قصص ثانية</a>${it && it.dl ? `<a class="btn btn-line" href="${esc(it.dl)}" target="_blank" rel="noopener">تحميل PDF</a>` : ''}</div>
+    ${after || ''}
+  </div><div class="wpop hidden" id="wpop" role="status"></div>
+  ${voice ? `<div class="player hidden" id="player" dir="rtl">
+    <div class="pbar"><i id="pfill"></i></div>
+    <div class="prow">
+      <button type="button" class="pbtn" id="pClose" aria-label="إغلاق">✕</button>
+      <button type="button" class="pbtn" id="pRate" aria-label="السرعة">١×</button>
+      <button type="button" class="pbtn" id="pPrev" aria-label="الصفحة السابقة">⏮</button>
+      <button type="button" class="pbtn pmain" id="pPlay" aria-label="تشغيل">▶</button>
+      <button type="button" class="pbtn" id="pNext" aria-label="الصفحة التالية">⏭</button>
+      <div class="pnow"><small>يتم التشغيل 🎧</small><b dir="ltr">${esc(st.title)}</b><span id="pPos"></span></div>
+    </div></div>` : ''}`;
+  if ($('#openPdf')) $('#openPdf').addEventListener('click', () => { const x = Object.assign({}, it); delete x.href; libRead(x); });
+  if ($('#trOn')) $('#trOn').addEventListener('change', e => $$('.tr', R).forEach(t => t.classList.toggle('hidden', !e.target.checked)));
+  const pop = $('#wpop'); let popT;
+  // المعنى بيطلع جنب الكلمة: من قائمة الكلمات المهمة إن وجدت، وإلا ترجمة تلقائية
+  const place = b => { const r = b.getBoundingClientRect(), w = pop.offsetWidth; pop.style.left = Math.min(innerWidth - w - 8, Math.max(8, r.left + r.width / 2 - w / 2)) + 'px'; pop.style.top = (r.bottom + 8 + pop.offsetHeight > innerHeight - 10 ? r.top - pop.offsetHeight - 8 : r.bottom + 8) + 'px'; };
+  const fill = (b, m) => { pop.innerHTML = `<b dir="ltr">${esc(b.dataset.w)}</b><span>${m ? esc(m) : '…'}</span>`; pop.classList.remove('hidden'); place(b); };
+  const showMean = async b => {
+    clearTimeout(popT); fill(b, b.dataset.m);
+    if (!b.dataset.m) { const m = await meaning(b.dataset.w); if (pop.dataset.for !== b.dataset.c + b.dataset.w) return; if (m) fill(b, m); else pop.querySelector('span').textContent = 'المعنى مش متوفر هلأ'; }
+    popT = setTimeout(() => pop.classList.add('hidden'), 4500);
+  };
+  const tap = b => { pop.dataset.for = b.dataset.c + b.dataset.w; showMean(b); };
+  addEventListener('scroll', () => pop.classList.add('hidden'), { passive: true });
+  if (!voice) { R.addEventListener('click', e => { const b = e.target.closest('.w'); if (b) tap(b); }); return; }
+
+  // المشغّل
+  const RATES = [.75, 1, 1.25], base = .9;
+  const P = { i: 0, playing: false, all: false, r: 1, timer: null, gotB: false, run: 0 };
+  const btns = i => $$('#p' + i + ' .en .w', R);
+  const clearHl = () => $$('.w.say', R).forEach(x => x.classList.remove('say'));
+  const hlAt = (i, c) => { const bs = btns(i); let hit = null; for (const b of bs) { if (+b.dataset.c <= c) hit = b; else break; } clearHl(); if (hit) hit.classList.add('say'); };
+  const ui = () => {
+    $('#player').classList.remove('hidden'); document.body.classList.add('has-player');
+    $('#pPlay').textContent = P.playing ? '❚❚' : '▶'; $('#pPlay').setAttribute('aria-label', P.playing ? 'إيقاف مؤقت' : 'تشغيل');
+    $('#pPos').textContent = `صفحة ${AR(P.i + 1)} من ${AR(ps.length)}`;
+    $('#pfill').style.width = ((P.i + (P.playing ? .5 : 0)) / ps.length * 100) + '%';
+    $$('.spage', R).forEach((el, j) => el.classList.toggle('on', P.playing && j === P.i));
+  };
+  const stop = () => { P.run++; clearInterval(P.timer); speechSynthesis.cancel(); P.playing = false; clearHl(); ui(); };
+  function playPage(i, all) {
+    P.run++; const run = P.run; clearInterval(P.timer); speechSynthesis.cancel(); clearHl();
+    P.i = i; P.all = all; P.playing = true; P.gotB = false; ui();
+    $('#p' + i).scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const text = ps[i].text, u = utter(text, base * RATES[P.r]);
+    u.onboundary = e => { if (run !== P.run || (e.name && e.name !== 'word')) return; P.gotB = true; clearInterval(P.timer); hlAt(i, e.charIndex); };
+    u.onstart = () => {
+      // بعض المتصفحات ما بتبعث مكان الكلمة، فبنمشي على الكلمات بتقدير الوقت
+      setTimeout(() => {
+        if (run !== P.run || P.gotB) return;
+        const bs = btns(i); let k = 0, left = 0;
+        P.timer = setInterval(() => { if (run !== P.run) return clearInterval(P.timer); if (left-- > 0) return; if (k >= bs.length) return clearInterval(P.timer); clearHl(); bs[k].classList.add('say'); left = Math.max(2, Math.round((bs[k].dataset.w.length + 2) * .75 / RATES[P.r])); k++; }, 50);
+      }, 350);
+    };
+    u.onend = () => { if (run !== P.run) return; clearInterval(P.timer); clearHl(); if (P.all && i + 1 < ps.length) playPage(i + 1, true); else { P.playing = false; if (P.all) P.i = 0; ui(); } };
+    u.onerror = u.onend;
+    speechSynthesis.speak(u);
+  }
+  $('#playAll').addEventListener('click', () => playPage(0, true));
+  $$('.pplay', R).forEach(b => b.addEventListener('click', () => playPage(+b.dataset.p, false)));
+  $('#pPlay').addEventListener('click', () => P.playing ? stop() : playPage(P.i, true));
+  $('#pPrev').addEventListener('click', () => playPage(Math.max(0, P.i - 1), true));
+  $('#pNext').addEventListener('click', () => { if (P.i + 1 < ps.length) playPage(P.i + 1, true); });
+  $('#pRate').addEventListener('click', () => { P.r = (P.r + 1) % RATES.length; $('#pRate').textContent = ['٠٫٧٥×', '١×', '١٫٢٥×'][P.r]; if (P.playing) playPage(P.i, P.all); });
+  $('#pClose').addEventListener('click', () => { stop(); $('#player').classList.add('hidden'); document.body.classList.remove('has-player'); });
+  R.addEventListener('click', e => {
+    const b = e.target.closest('.w'); if (!b) return;
+    if (P.playing) stop();
+    clearHl(); b.classList.add('say'); const u = utter(b.dataset.w, base * RATES[P.r]); u.onend = () => b.classList.remove('say'); speechSynthesis.cancel(); speechSynthesis.speak(u);
+    tap(b);
+  });
+  addEventListener('pagehide', () => speechSynthesis.cancel());
+  if (window.fbq) fbq('track', 'ViewContent', { content_name: st.title, content_category: 'story' });
 }
