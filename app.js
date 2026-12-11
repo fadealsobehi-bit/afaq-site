@@ -322,9 +322,9 @@ async function showStory(sel, { root, after }) {
     <div class="story-end"><a class="btn btn-line" href="stories.html">قصص ثانية</a>${it && it.dl ? `<a class="btn btn-line" href="${esc(it.dl)}" target="_blank" rel="noopener">تحميل PDF</a>` : ''}</div>
     ${after || ''}
   </div><div class="wpop hidden" id="wpop" role="status"></div>
-  ${voice ? `<div class="player hidden" id="player" dir="rtl">
-    <div class="pbar"><i id="pfill"></i></div>
-    <div class="prow">
+  ${voice ? `<div class="splayer hidden" id="player" dir="rtl">
+    <div class="spbar"><i id="pfill"></i></div>
+    <div class="sprow">
       <button type="button" class="pbtn" id="pClose" aria-label="إغلاق">✕</button>
       <button type="button" class="pbtn" id="pRate" aria-label="السرعة">١×</button>
       <button type="button" class="pbtn" id="pPrev" aria-label="الصفحة السابقة">⏮</button>
