@@ -78,7 +78,8 @@
 
 <section class="sec" id="reviews">
   <div class="wrap">
-    <div class="sec-h"><h2>شو بيقولوا طلابنا وأهاليهم</h2><p>رسائل حقيقية من واتساب. اضغط على أي رسالة لتكبيرها.</p></div>
+    <div class="sec-h tsec-h"><div><h2>شو بيقولوا طلابنا وأهاليهم</h2><p>رسائل حقيقية من واتساب. اضغط على أي رسالة لتكبيرها.</p></div>
+      <div class="tnav"><button type="button" class="tbtn" id="tprev" aria-label="الرسائل السابقة" aria-controls="tcar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button type="button" class="tbtn" id="tnext" aria-label="الرسائل التالية" aria-controls="tcar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button></div></div>
   </div>
   <div class="tcar" id="tcar" role="group" aria-label="آراء الطلاب والأهالي"></div>
   <dialog id="tbox" aria-label="رأي مكبّر"><button type="button" class="x" id="tclose">إغلاق ✕</button><img id="timg" alt=""></dialog>
@@ -157,6 +158,10 @@ initHeader();
   $$('.tcard').forEach(b => b.onclick = () => { $('#timg').src = 'testimonials/t' + b.dataset.i + '.webp'; $('#timg').alt = b.getAttribute('aria-label'); box.showModal(); });
   $('#tclose').onclick = () => box.close();
   box.addEventListener('click', e => { if (e.target === box) box.close(); });
+  // أزرار التمرير للكمبيوتر (على الموبايل بيسحب بإصبعه). بالعربي "التالي" على اليسار
+  const car = $('#tcar'), step = () => Math.max(260, car.clientWidth * .8), sm = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  $('#tnext').onclick = () => car.scrollBy({ left: -step(), behavior: sm });
+  $('#tprev').onclick = () => car.scrollBy({ left: step(), behavior: sm });
 })();
 (async () => {
   try {

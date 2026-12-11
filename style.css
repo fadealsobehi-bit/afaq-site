@@ -741,3 +741,12 @@ body.has-player .story{padding-bottom:140px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(max-width:420px){.pnow small{display:none}}
+
+/* آراء الطلاب: أزرار تمرير على الكمبيوتر */
+.tsec-h{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;max-width:none}
+.tsec-h>div:first-child{max-width:38em}
+.tnav{display:flex;gap:10px;flex:none}
+.tbtn{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:2px solid var(--text);background:var(--panel);color:var(--text);cursor:pointer;transition:background .15s,color .15s}
+.tbtn:hover{background:var(--text);color:var(--panel)}
+.tbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:900px){.tnav{display:none}}
