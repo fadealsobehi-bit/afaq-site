@@ -56,9 +56,9 @@ function setAvatar(el, ins) {
 const bylineHtml = ins => `<div class="byline"><span class="avatar-sm${avatarCls(ins)}" style="${avatarStyle(ins)}">${esc(avatarText(ins))}</span><span>مع ${esc(shortName(ins.name))}<small>${esc(ins.title || '')}</small></span></div>`;
 // كل دفعة بتبدأ أول كل شهر: التاريخ القادم بيتحسب من تاريخ اليوم
 const nextCohort = () => { const n = new Date(); return String(new Intl.DateTimeFormat('ar', { day: 'numeric', month: 'long' }).format(new Date(n.getFullYear(), n.getMonth() + 1, 1))).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]); };
-const courseHref = c => c.subscription ? 'stories.html' : (c.kind === 'live' ? 'program.html' : 'course.html') + '?c=' + encodeURIComponent(c.slug);
+const courseHref = c => (c.subscription || c.category === 'stories') ? 'stories.html' : (c.kind === 'live' ? 'program.html' : 'course.html') + '?c=' + encodeURIComponent(c.slug);
 const catHref = c => c.id === 'stories' ? 'stories.html' : 'courses.html?cat=' + encodeURIComponent(c.id);
-const priceText = c => (c.price > 0 ? usd(c.price) + (c.subscription ? ' / شهرياً' : '') : 'السعر عند الاستشارة');
+const priceText = c => c.free ? 'مجاناً' : (c.price > 0 ? usd(c.price) + (c.subscription ? ' / شهرياً' : '') : 'السعر عند الاستشارة');
 const consultHref = (site, title) => 'assessment.html' + (title ? '?t=' + encodeURIComponent(title) : '');
 const igUrl = h => 'https://instagram.com/' + String(h || '').replace(/^@/, '');
 
@@ -156,3 +156,87 @@ const ICON_PATHS = {
   stories: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
 };
 const catIcon = (id, n) => `<span class="ico t${(n || 0) % 4}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON_PATHS[id] || ICON_PATHS.english}</svg></span>`;
+
+
+/* مكتبة مجانية (قصص وكتيبات): القائمة بتنقرأ من شيت Google، وكل ملف بيفتح بعد فورم بيانات بيتعبّى مرة وحدة على الجهاز */
+const driveId = u => { const m = String(u || '').match(/\/d\/([\w-]{20,})|[?&]id=([\w-]{20,})/); return m ? (m[1] || m[2]) : ''; };
+const okLink = u => /^https:\/\/[^\s"'<>]+$/i.test(u) || /^[a-z0-9][\w\-\/.]*$/i.test(u);
+function libItem(o, kind) {
+  const link = String(o.link || '').trim(), id = driveId(link), cv = String(o.cover || '').trim(), cid = driveId(cv);
+  if (!o.title || (!id && !okLink(link))) return null;
+  return {
+    title: String(o.title), label: String(o.label || ''), description: String(o.description || ''), kind,
+    read: id ? `https://drive.google.com/file/d/${id}/preview` : link,
+    dl: id ? `https://drive.google.com/uc?export=download&id=${id}` : '',
+    cover: cid ? `https://drive.google.com/thumbnail?id=${cid}&sz=w800` : (cv && okLink(cv) ? cv : (id ? `https://drive.google.com/thumbnail?id=${id}&sz=w800` : '')),
+    embed: !!id || !/^https?:/i.test(link),
+  };
+}
+const knownLead = () => { try { const l = JSON.parse(localStorage.getItem('afaq-lead') || 'null'); return l && l.name && l.email && l.whatsapp ? l : null; } catch { return null; } };
+function libDialogs() {
+  if ($('#libGate')) return;
+  document.body.insertAdjacentHTML('beforeend', `<dialog id="libGate" aria-labelledby="lgT"><form class="dlg cform" id="lgF" novalidate>
+    <button type="button" class="x" data-close>إغلاق ✕</button>
+    <h3 id="lgT"></h3><p class="muted" id="lgS"></p>
+    <label class="field"><span id="lgN">الاسم</span><input name="name" autocomplete="name" required maxlength="80"></label>
+    <label class="field">البريد الإلكتروني<input name="email" type="email" dir="ltr" inputmode="email" autocomplete="email" placeholder="name@example.com" required maxlength="120"></label>
+    <label class="field">رقم الواتساب (مع رمز الدولة)<input name="whatsapp" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="9627xxxxxxxx" required maxlength="30"></label>
+    <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;inset-inline-start:-9999px;width:1px;height:1px;opacity:0">
+    <label class="check" style="display:flex;gap:10px;align-items:flex-start;font-weight:600"><input type="checkbox" name="consent" style="width:22px;height:22px;flex:none;margin-top:4px"><span>أوافق أن تتواصل معي آفاق رقمية على واتساب أو الإيميل. اطّلعت على <a href="privacy.html" target="_blank" rel="noopener" style="text-decoration:underline">سياسة الخصوصية</a>.</span></label>
+    <p class="err hidden" role="alert" id="lgE"></p>
+    <button class="btn btn-coral btn-block" type="submit" id="lgB">افتح مجاناً</button>
+    <p class="muted" style="text-align:center;font-size:15px">بتعبّي بياناتك مرة وحدة، وبعدها بتفتح كل القصص والكتيبات على هالجهاز.</p>
+  </form></dialog>
+  <dialog id="libReader" class="reader" aria-labelledby="lrT"><div class="rbar">
+    <h3 id="lrT"></h3><div class="ract"><a class="btn btn-line btn-sm hidden" id="lrD" target="_blank" rel="noopener">تحميل PDF</a><button type="button" class="btn btn-line btn-sm" data-close>إغلاق ✕</button></div>
+  </div><div class="rbody" id="lrB"></div></dialog>`);
+  $$('#libGate [data-close], #libReader [data-close]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
+  $('#libReader').addEventListener('close', () => { $('#lrB').innerHTML = ''; });
+}
+function libRead(it) {
+  libDialogs();
+  $('#lrT').textContent = it.title;
+  const d = $('#lrD'); d.classList.toggle('hidden', !it.dl); if (it.dl) d.href = it.dl;
+  $('#lrB').innerHTML = it.embed
+    ? `<iframe src="${esc(it.read)}" title="${esc(it.title)}" allow="autoplay" loading="lazy"></iframe>`
+    : `<div class="rlink"><p>${it.kind === 'story' ? 'القصة' : 'الكتيب'} بيفتح بصفحة جديدة.</p><a class="btn btn-coral" target="_blank" rel="noopener" href="${esc(it.read)}">افتح الآن</a></div>`;
+  $('#libReader').showModal();
+}
+function libOpen(it) {
+  if (knownLead()) return libRead(it);
+  libDialogs();
+  const g = $('#libGate'), F = $('#lgF'), story = it.kind === 'story';
+  $('#lgT').textContent = it.title;
+  $('#lgS').textContent = story ? 'القصة مجانية. عبّي بياناتك وبتفتح معك فوراً.' : 'الكتيب مجاني. عبّي بياناتك وبيفتح معك فوراً.';
+  $('#lgN').textContent = story ? 'اسم ولي الأمر' : 'الاسم';
+  $('#lgE').classList.add('hidden');
+  F.onsubmit = async e => {
+    e.preventDefault();
+    const f = Object.fromEntries(new FormData(F)), err = $('#lgE'), B = $('#lgB');
+    const bad = !f.name.trim() ? 'اكتب الاسم لو سمحت.' : !/^\S+@\S+\.\S+$/.test(f.email.trim()) ? 'اكتب إيميل صحيح لو سمحت.'
+      : String(f.whatsapp).replace(/\D/g, '').length < 8 ? 'اكتب رقم واتساب صحيح مع رمز الدولة.' : !f.consent ? 'لازم توافق على التواصل وسياسة الخصوصية لتكمل.' : '';
+    if (bad) { err.textContent = bad; err.classList.remove('hidden'); return; }
+    B.disabled = true; B.textContent = 'لحظة…';
+    try {
+      await api('/leads', { method: 'POST', body: { name: f.name.trim(), email: f.email.trim(), whatsapp: f.whatsapp.trim(), website: f.website, interest: it.title, source: story ? 'قصة' : 'كتيب', utm: utmString() } });
+      try { localStorage.setItem('afaq-lead', JSON.stringify({ name: f.name.trim(), email: f.email.trim(), whatsapp: f.whatsapp.trim() })); } catch { /* تجاهل */ }
+      if (window.fbq) fbq('track', 'Lead', { content_name: it.title, content_category: story ? 'story' : 'booklet' });
+      g.close(); libRead(it);
+    } catch (x) { err.textContent = x.message; err.classList.remove('hidden'); }
+    finally { B.disabled = false; B.textContent = 'افتح مجاناً'; }
+  };
+  g.showModal();
+}
+async function libLoad({ tab, kind, grid, count, builtins = [] }) {
+  let rows = [];
+  try { rows = ((await api('/library?tab=' + tab)).items) || []; } catch { rows = []; }
+  const items = rows.map(o => libItem(o, kind)).filter(Boolean).concat(builtins.map(o => libItem(o, kind)).filter(Boolean));
+  const G = $(grid), word = kind === 'story' ? ['قصة', 'قصص'] : ['كتيب', 'كتيبات'];
+  if (count) $(count).textContent = items.length ? `${AR(items.length)} ${items.length >= 3 && items.length <= 10 ? word[1] : word[0]} مجانية حالياً، وبنضيف باستمرار.` : '';
+  G.innerHTML = items.length ? items.map((s, i) => `<article class="scard">
+    <div class="scover"><span>${esc(s.title)}</span>${s.cover ? `<img src="${esc(s.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</div>
+    <div class="sbody">${s.label ? `<p class="muted">${esc(s.label)}</p>` : ''}<h3>${esc(s.title)}</h3>${s.description ? `<p>${esc(s.description)}</p>` : ''}
+      <button type="button" class="btn btn-coral btn-block" data-i="${i}">${kind === 'story' ? 'اقرأ القصة مجاناً' : 'افتح الكتيب مجاناً'}</button></div></article>`).join('')
+    : `<div class="empty"><h3>${kind === 'story' ? 'القصص الأولى قريباً' : 'الكتيبات قريباً'}</h3><p>تابعنا على إنستغرام، وبنعلن أول ما تنزل.</p></div>`;
+  $$('[data-i]', G).forEach(b => b.addEventListener('click', () => libOpen(items[+b.dataset.i])));
+}

@@ -743,3 +743,13 @@ body:has(.stickybuy:not(.hidden)) .wa-fab,body:has(.lp-sticky:not(.hidden)) .wa-
   .hero .lead{font-size:19px}
   .cta-row .btn{flex:1 1 100%;text-align:center}
 }
+
+/* قارئ القصص والكتيبات */
+dialog.reader{width:min(1100px,96vw);height:min(92vh,1000px);display:none;flex-direction:column;overflow:hidden}
+dialog.reader[open]{display:flex}
+.reader .rbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.reader .rbar h3{font-size:20px;margin:0}
+.reader .ract{display:flex;gap:8px}
+.reader .rbody{flex:1;min-height:0;background:var(--ink)}
+.reader iframe{width:100%;height:100%;border:0;display:block}
+.reader .rlink{display:grid;place-items:center;gap:14px;height:100%;padding:30px;text-align:center;font-weight:700}
