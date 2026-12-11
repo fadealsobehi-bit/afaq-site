@@ -97,12 +97,12 @@
         <label class="field">الاسم<input name="name" autocomplete="name" required maxlength="80"></label>
         <label class="field">رقم الواتساب (مع رمز الدولة)<input name="whatsapp" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="9627xxxxxxxx" required maxlength="30"></label>
         <label class="field">البريد الإلكتروني<input name="email" type="email" dir="ltr" inputmode="email" autocomplete="email" placeholder="name@example.com" required maxlength="120"></label>
-        ${kids ? '<label class="field">عمر الطالب<input name="age" inputmode="numeric" maxlength="40" placeholder="مثال: ٩ سنوات"></label>' : ''}
+        ${kids ? '<label class="field"><span>عمر الطالب <span class="opt">(اختياري)</span></span><input name="age" inputmode="numeric" maxlength="40" placeholder="مثال: ٩ سنوات"></label>' : ''}
         <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;inset-inline-start:-9999px;width:1px;height:1px;opacity:0">
-        <label class="check" style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" name="consent" id="consent" style="width:22px;height:22px;flex:none;margin-top:4px"><span>أوافق أن تتواصل معي آفاق رقمية على واتساب بخصوص طلبي. اطّلعت على <a href="privacy.html" target="_blank" rel="noopener" style="text-decoration:underline">سياسة الخصوصية</a>.</span></label>
+        <label class="check"><input type="checkbox" name="consent" id="consent"><span>أوافق أن تتواصل معي آفاق رقمية على واتساب بخصوص طلبي. اطّلعت على <a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a>.</span></label>
         <p class="err hidden" id="err" role="alert"></p>
         <button class="btn btn-coral btn-block" id="send" type="submit">${btnLabel}</button>
-        <p class="muted" style="text-align:center;font-size:15px">بنتواصل معك على واتساب بخصوص طلبك فقط.</p>
+        <p class="muted form-note">بنتواصل معك على واتساب بخصوص طلبك فقط.</p>
       </form>
       <div id="done" class="notice hidden" role="status"></div>
     </div>
@@ -130,12 +130,12 @@
 
   const utm = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].map(k => sp.get(k) ? k.slice(4) + '=' + sp.get(k) : '').filter(Boolean).join(' | ').slice(0, 160);
   let saved = {}; try { saved = JSON.parse(localStorage.getItem('afaq-lead') || '{}'); } catch { /* ما في تخزين */ }
-  const F = $('#lf'); for (const k of ['name', 'email', 'whatsapp']) if (saved[k] && F[k]) F[k].value = saved[k];
+  const F = $('#lf'); liveFix(F); for (const k of ['name', 'email', 'whatsapp']) if (saved[k] && F[k]) F[k].value = saved[k];
   F.onsubmit = async e => {
     e.preventDefault();
     const err = $('#err'), btn = $('#send'), f = Object.fromEntries(new FormData(F));
     err.classList.add('hidden');
-    if (!$('#consent').checked) { err.textContent = 'لازم توافق على التواصل معك لنكمل الطلب'; err.classList.remove('hidden'); $('#consent').focus(); return; }
+    if (!checkForm(F, ['name', 'whatsapp', 'email', 'consent'])) return;
     btn.disabled = true;
     try {
       await api('/leads', { method: 'POST', body: { ...f, consent: true, interest: c.title, source: full ? 'waitlist' : 'lp:' + c.slug, utm: utm || utmString() } });

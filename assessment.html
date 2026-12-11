@@ -18,20 +18,31 @@
   </div></section>
   <section class="sec" style="padding-top:24px"><div class="wrap">
     <div class="asmt">
+      <div>
       <form id="lf" class="cform" novalidate>
         <label class="field">الاسم<input name="name" autocomplete="name" required maxlength="80"></label>
         <label class="field">البريد الإلكتروني<input name="email" type="email" dir="ltr" inputmode="email" autocomplete="email" placeholder="name@example.com" required maxlength="120"></label>
         <label class="field">رقم الواتساب (مع رمز الدولة)<input name="whatsapp" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="9627xxxxxxxx" required maxlength="30"></label>
-        <label class="field">عمر الطالب<input name="age" inputmode="numeric" maxlength="40" placeholder="مثال: ٩ سنوات"></label>
-        <label class="field">شو مهتم فيه؟<select name="interest" id="interest"><option value="">لسا ما قررت</option></select></label>
-        <label class="field">ملاحظة (اختياري)<textarea name="message" rows="3" maxlength="500"></textarea></label>
+        <label class="field"><span>عمر الطالب <span class="opt">(اختياري)</span></span><input name="age" inputmode="numeric" maxlength="40" placeholder="مثال: ٩ سنوات"></label>
+        <label class="field"><span>شو مهتم فيه؟ <span class="opt">(اختياري)</span></span><select name="interest" id="interest"><option value="">لسا ما قررت</option></select></label>
+        <label class="field"><span>ملاحظة <span class="opt">(اختياري)</span></span><textarea name="message" rows="3" maxlength="500"></textarea></label>
         <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;inset-inline-start:-9999px;width:1px;height:1px;opacity:0">
-        <label class="check" style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" name="consent" id="consent" style="width:22px;height:22px;flex:none;margin-top:4px"><span>أوافق أن تتواصل معي آفاق رقمية على واتساب بخصوص طلبي. اطّلعت على <a href="privacy.html" target="_blank" rel="noopener" style="text-decoration:underline">سياسة الخصوصية</a>.</span></label>
+        <label class="check"><input type="checkbox" name="consent" id="consent"><span>أوافق أن تتواصل معي آفاق رقمية على واتساب بخصوص طلبي. اطّلعت على <a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a>.</span></label>
         <p class="err hidden" id="err" role="alert"></p>
         <button class="btn btn-coral btn-block" id="send" type="submit">أرسل الطلب</button>
-        <p class="muted" style="text-align:center">بنتواصل معك على واتساب بخصوص طلبك، وبنحمي بياناتك حسب سياسة الخصوصية.</p>
+        <p class="muted form-note">بنتواصل معك على واتساب بخصوص طلبك، وبنحمي بياناتك حسب سياسة الخصوصية.</p>
       </form>
       <div id="done" class="notice hidden" role="status"></div>
+      </div>
+      <aside class="nextsteps" id="nextsteps" aria-labelledby="nsT">
+        <h2 id="nsT">شو بصير بعد ما ترسل؟</h2>
+        <ol>
+          <li>بنتواصل معك على واتساب خلال ٢٤ ساعة.</li>
+          <li>بنقيّم المستوى وبنحدد الكورس والمجموعة المناسبة.</li>
+          <li>بعدها بتقرّر إذا بدك تسجّل.</li>
+        </ol>
+        <p class="wa-alt hidden" id="waAlt">بتفضّل تسأل أول؟ <a id="waAltA" target="_blank" rel="noopener" href="#">راسلنا على واتساب</a></p>
+      </aside>
     </div>
   </div></section>
 </main>
@@ -46,8 +57,11 @@ const ME0 = initHeader();
   const sp = new URLSearchParams(location.search), t = sp.get('t') || '';
   const waitlist = sp.get('w') === '1';
   if (sp.get('r') === '1') { document.querySelector('h1').textContent = 'سجّل' + (t ? ' بـ ' + t : ' ببرنامج'); document.querySelector('.page-hero p').textContent = 'عبّي بياناتك وبنتواصل معك على واتساب خلال ٢٤ ساعة لنأكد المستوى والموعد وطريقة الدفع.'; $('#send').textContent = 'أرسل طلب التسجيل'; }
+  if (waitlist) $('#nextsteps').classList.add('hidden');
   if (waitlist) { document.querySelector('h1').textContent = 'سجّل اهتمامك بالنسخة المسجّلة'; document.querySelector('.page-hero p').textContent = 'اترك بياناتك وبنخبرك أول ما تنزل النسخة المسجّلة.'; $('#send').textContent = 'سجّلني بقائمة الانتظار'; }
-  const [{ courses }, { categories }, { site }] = await Promise.all([api('/courses'), api('/categories'), api('/site')]);
+  // لو البيانات ما وصلت، الفورم لازم يضل شغّال
+  const [cR, kR, sR] = await Promise.allSettled([api('/courses'), api('/categories'), api('/site')]);
+  const courses = (cR.value && cR.value.courses) || [], categories = (kR.value && kR.value.categories) || [], site = (sR.value && sR.value.site) || {};
   const sel = $('#interest');
   const by = Object.fromEntries(categories.map(c => [c.id, c]));
   const groups = {};
@@ -58,28 +72,29 @@ const ME0 = initHeader();
     sel.append(og);
   });
   const wa = String(site.contact?.whatsapp || '').replace(/\D/g, '');
+  if (wa) { $('#waAltA').href = 'https://wa.me/' + wa; $('#waAlt').classList.remove('hidden'); }
   // تعبئة تلقائية: من الحساب لو مسجّل دخول، وإلا من آخر مرة عبّى فيها على هالجهاز
   let saved = {}; try { saved = JSON.parse(localStorage.getItem('afaq-lead') || '{}'); } catch { /* ما في تخزين */ }
   const me = await ME0;
-  const F = $('#lf');
+  const F = $('#lf'); liveFix(F);
   const fill = (k, v) => { if (v && F[k] && !F[k].value) F[k].value = v; };
   fill('name', (me && me.name) || saved.name); fill('email', (me && me.email) || saved.email); fill('whatsapp', saved.whatsapp);
   $('#lf').onsubmit = async e => {
     e.preventDefault();
     const err = $('#err'), btn = $('#send'), f = Object.fromEntries(new FormData(e.target));
     err.classList.add('hidden');
-    if (!$('#consent').checked) { err.textContent = 'لازم توافق على التواصل معك لنكمل الطلب'; err.classList.remove('hidden'); $('#consent').focus(); return; }
-    btn.disabled = true;
+    if (!checkForm(F, ['name', 'email', 'whatsapp', 'consent'])) return;
+    btn.disabled = true; const label = btn.textContent; btn.textContent = 'لحظة…';
     try {
       await api('/leads', { method: 'POST', body: { ...f, consent: true, utm: utmString(), source: sp.get('r') === '1' ? 'registration' : waitlist ? 'waitlist' : 'assessment' } });
       try { localStorage.setItem('afaq-lead', JSON.stringify({ name: f.name, email: f.email, whatsapp: f.whatsapp })); } catch { /* تجاهل */ }
       if (window.fbq) fbq('track', 'Lead');
-      $('#lf').classList.add('hidden');
+      $('#lf').classList.add('hidden'); $('#nextsteps').classList.add('hidden');
       const d = $('#done'); d.classList.remove('hidden');
       d.setAttribute('tabindex', '-1'); d.focus();
       d.innerHTML = `<b>وصلنا طلبك، شكراً ${esc(f.name)}.</b><br>${sp.get('r') === '1' ? 'رح نتواصل معك على واتساب خلال ٢٤ ساعة لنأكد المستوى والموعد.' : waitlist ? 'رح نخبرك على واتساب أول ما تنزل النسخة المسجّلة.' : 'رح نتواصل معك على واتساب خلال ٢٤ ساعة لتحديد موعد التقييم.'}`
         + (wa ? `<p style="margin-top:14px"><a class="btn btn-line" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent('أهلاً، أنا ' + f.name + (sp.get('r') === '1' ? '. أرسلت طلب تسجيل من الموقع' : waitlist ? '. سجّلت بقائمة الانتظار من الموقع' : '. حجزت تقييم مستوى من الموقع') + (f.interest ? ' (' + f.interest + ')' : ''))}">أو راسلنا مباشرة على واتساب</a></p>` : '');
-    } catch (x) { err.textContent = x.message; err.classList.remove('hidden'); btn.disabled = false; const bad = /بريد/.test(x.message) ? F.email : /واتساب/.test(x.message) ? F.whatsapp : /اسمك/.test(x.message) ? F.name : null; if (bad) { bad.setAttribute('aria-invalid', 'true'); bad.focus(); } }
+    } catch (x) { err.textContent = x.message; err.classList.remove('hidden'); btn.disabled = false; btn.textContent = label; const bad = /بريد/.test(x.message) ? F.email : /واتساب/.test(x.message) ? F.whatsapp : /اسمك/.test(x.message) ? F.name : null; if (bad) { bad.setAttribute('aria-invalid', 'true'); bad.focus(); } }
   };
 })();
 </script>

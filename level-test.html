@@ -70,7 +70,7 @@
         <label class="field">رقم الواتساب (مع رمز الدولة)<input name="whatsapp" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="9627xxxxxxxx" required maxlength="30"></label>
         <label class="field">البريد الإلكتروني<input name="email" type="email" dir="ltr" inputmode="email" autocomplete="email" placeholder="name@example.com" required maxlength="120"></label>
         <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;inset-inline-start:-9999px;width:1px;height:1px;opacity:0">
-        <label class="check" style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" id="consent" style="width:22px;height:22px;flex:none;margin-top:4px"><span>أوافق أن تتواصل معي آفاق رقمية على واتساب بخصوص نتيجتي. اطّلعت على <a href="privacy.html" target="_blank" rel="noopener" style="text-decoration:underline">سياسة الخصوصية</a>.</span></label>
+        <label class="check"><input type="checkbox" id="consent"><span>أوافق أن تتواصل معي آفاق رقمية على واتساب بخصوص نتيجتي. اطّلعت على <a href="privacy.html" target="_blank" rel="noopener" style="text-decoration:underline">سياسة الخصوصية</a>.</span></label>
         <p class="err hidden" id="e-lead" role="alert"></p>
         <button class="btn btn-coral btn-block" id="send" type="submit">أرسل نتيجتي واحجز استشارتي</button>
       </form>
@@ -169,10 +169,11 @@ async function result() {
   $('#r-level').focus({ preventScroll: true });
   if (window.fbq) fbq('trackCustom', 'LevelTestCompleted', { score: t });
 }
+liveFix($('#f-lead'));
 $('#f-lead').onsubmit = async e => {
   e.preventDefault();
   const f = Object.fromEntries(new FormData(e.target)), er = $('#e-lead'), btn = $('#send'); er.classList.add('hidden');
-  if (!$('#consent').checked) { er.textContent = 'لازم توافق على التواصل معك لنكمل'; er.classList.remove('hidden'); $('#consent').focus(); return; }
+  if (!checkForm(e.target, ['whatsapp', 'email', 'consent'])) return;
   btn.disabled = true;
   const msg = `اختبار المستوى: ${R.t}/30 | قواعد ${S.grammar}/10 | مفردات ${S.vocab}/10 | قراءة ${S.reading}/5 | استماع ${S.listening}/5 | ${R.L.t}`;
   try {
