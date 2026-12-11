@@ -2,6 +2,27 @@
   // رابط Webhook من Make: الطلبات من فورمات الموقع بتوصل هون. لازم ينحط قبل ما الفورم يشتغل.
   var LEAD_WEBHOOK = 'https://script.google.com/macros/s/AKfycbxiaLSZF1kfaM3iuZDkou0YvXsvcoaLLK22Y8MLtBVdZQbzHMHljWfIxFnTascZ7iM_/exec';
   var f = window.fetch.bind(window);
+  var afaqDataP = null;
+  function afaqData() {
+    if (!afaqDataP) afaqDataP = f('/data/stories.json').then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; });
+    return afaqDataP;
+  }
+  function afaqKey(t) { return String(t || '').trim().toLowerCase(); }
+  function afaqMerge(tab, rows, data) {
+    var base = (tab === 'pages' ? data.pages : data.stories) || [], idx = {}, used = {}, out = [];
+    var key = tab === 'pages' ? function(o){ return afaqKey(o.story) + '|' + String(o.page || '').trim(); } : function(o){ return afaqKey(o.title); };
+    var hidden = {};
+    rows.forEach(function(r){ var k = key(r); if (!k || k === '|') return; idx[k] = r; if (tab !== 'pages' && String(r.show || '').trim() === 'لا') hidden[k] = 1; });
+    base.forEach(function(b){
+      var k = key(b), r = idx[k], o = {};
+      if (hidden[k]) return;
+      Object.keys(b).forEach(function(x){ o[x] = b[x]; });
+      if (r) { used[k] = 1; Object.keys(r).forEach(function(x){ if (x !== 'title' && x !== 'story' && x !== 'page' && String(r[x] || '').trim()) o[x] = r[x]; }); }
+      out.push(o);
+    });
+    rows.forEach(function(r){ var k = key(r); if (k && k !== '|' && !used[k] && !hidden[k] && String(r.show || '').trim() !== 'لا') out.push(r); });
+    return out;
+  }
   window.fetch = function(u, o) {
     o = o || {}; var url = typeof u === 'string' ? u : (u && u.url) || ''; url = url.replace(location.origin, '');
     if (url.indexOf('/api/') === 0) {
@@ -22,8 +43,12 @@
       }
       if (url.split('?')[0] === '/api/library') {
         var tab = ({ booklets: 'booklets', pages: 'pages' })[(url.match(/[?&]tab=(\w+)/) || [])[1]] || 'stories';
-        if (!LEAD_WEBHOOK) return Promise.resolve(new Response('{"items":[]}', { headers: { 'Content-Type': 'application/json' } }));
-        return f(LEAD_WEBHOOK + '?tab=' + tab).then(function(r){ return r.text(); }).then(function(t){ var j; try { j = JSON.parse(t); } catch (e) { j = { items: [] }; } return new Response(JSON.stringify(j), { headers: { 'Content-Type': 'application/json' } }); }, function(){ return new Response('{"items":[]}', { headers: { 'Content-Type': 'application/json' } }); });
+        var sheet = LEAD_WEBHOOK ? f(LEAD_WEBHOOK + '?tab=' + tab).then(function(r){ return r.text(); }).then(function(t){ try { return JSON.parse(t).items || []; } catch (e) { return []; } }, function(){ return []; }) : Promise.resolve([]);
+        var send = function(items){ return new Response(JSON.stringify({ items: items }), { headers: { 'Content-Type': 'application/json' } }); };
+        var shown = function(o){ return String(o.show || '').trim() !== 'لا'; };
+        if (tab === 'booklets') return sheet.then(function(rows){ return send(rows.filter(shown)); });
+        // نصوص القصص من ملف الموقع data/stories.json، والصور (وأي قصة زيادة أو تعديل) من الشيت
+        return Promise.all([sheet, afaqData()]).then(function(v){ return send(afaqMerge(tab, v[0], v[1])); });
       }
       if ((o.method || 'GET').toUpperCase() !== 'GET') return Promise.resolve(new Response(JSON.stringify({ error: 'هالخدمة مو متاحة على الموقع. راسلنا على واتساب لو سمحت.' }), { status: 400, headers: { 'Content-Type': 'application/json' } }));
       return f(url.split('?')[0].replace(/\/$/, '') + '.json');
