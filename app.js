@@ -38,7 +38,7 @@ const utmString = () => { try { return localStorage.getItem('afaq-utm') || ''; }
 const safeNext = n => (n && /^[a-z0-9\-_.]+\.html(\?[^\s#]*)?$/i.test(n) ? n : 'dashboard.html');
 
 const NAV = [
-  ['index.html', 'الرئيسية'], ['courses.html', 'البرامج'], ['blog', 'المقالات'], ['instructor.html', 'المؤسس'],
+  ['index.html', 'الرئيسية'], ['courses.html', 'البرامج'], ['level-test.html', 'اختبر مستواك'], ['blog', 'المقالات'],
   ['about.html', 'من نحن'], ['contact.html', 'تواصل معنا'],
 ];
 // الاسم المختصر: الأول + الأخير (فادي خالد الصبيحي -> فادي الصبيحي)
@@ -57,7 +57,7 @@ const bylineHtml = ins => `<div class="byline"><span class="avatar-sm${avatarCls
 // كل دفعة بتبدأ أول كل شهر: التاريخ القادم بيتحسب من تاريخ اليوم
 const nextCohort = () => { const n = new Date(); return String(new Intl.DateTimeFormat('ar', { day: 'numeric', month: 'long' }).format(new Date(n.getFullYear(), n.getMonth() + 1, 1))).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]); };
 const courseHref = c => c.subscription ? 'stories.html' : (c.kind === 'live' ? 'program.html' : 'course.html') + '?c=' + encodeURIComponent(c.slug);
-const catHref = c => c.href ? c.href : c.id === 'stories' ? 'stories.html' : 'courses.html?cat=' + encodeURIComponent(c.id);
+const catHref = c => c.id === 'stories' ? 'stories.html' : 'courses.html?cat=' + encodeURIComponent(c.id);
 const priceText = c => (c.price > 0 ? usd(c.price) + (c.subscription ? ' / شهرياً' : '') : 'السعر عند الاستشارة');
 const consultHref = (site, title) => 'assessment.html' + (title ? '?t=' + encodeURIComponent(title) : '');
 const igUrl = h => 'https://instagram.com/' + String(h || '').replace(/^@/, '');
@@ -101,7 +101,7 @@ async function initHeader() {
       ? `${ME.role === 'admin' ? '<a href="admin.html" class="btn btn-line btn-sm hide-m">الإدارة</a>' : ''}
          <a href="dashboard.html" class="btn btn-line btn-sm">برامجي</a>
          <button class="btn btn-line btn-sm hide-m" id="logout" type="button">خروج</button>`
-      : '<a href="auth.html" class="btn btn-line btn-sm">دخول</a>'}</span>
+      : ''}</span>
     <button class="burger" id="burger" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
   </div>`;
   const menu = $('#menu'), burger = $('#burger');
@@ -128,11 +128,10 @@ async function initHeader() {
   }
   $('#foot').innerHTML = `<div class="wrap fgrid">
     <div><a href="index.html" class="brand"><img src="logo.png" alt="" width="44" height="44">آفاق رقمية</a>
-      <p class="fabout">آفاق رقمية: كورسات عملية بالتسويق الرقمي والمشاريع الصغيرة، وبرنامج المعلّم الرقمي.</p></div>
+      <p class="fabout">آفاق رقمية: برامج إنجليزي مباشرة بمجموعات صغيرة للأطفال والكبار.</p></div>
     <div><h2 class="fh">الموقع</h2>${NAV.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}</div>
-    <div><h2 class="fh">معلومات</h2><a href="assessment.html">احجز استشارة مجانية</a><a href="resources">كتيبات مجانية</a><a href="privacy.html">الخصوصية</a><a href="terms.html">الشروط والاسترجاع</a></div>
-    <div><h2 class="fh">تواصل</h2>${waD ? `<a href="https://wa.me/${waD}" rel="noopener" target="_blank">واتساب</a>` : ''}${ct.email ? `<a href="mailto:${esc(ct.email)}" dir="ltr">${esc(ct.email)}</a>` : ''}<a href="${esc(igUrl(ig))}" rel="noopener" target="_blank" dir="ltr">${esc(ig)}</a>${fb ? `<a href="${esc(fb)}" rel="noopener" target="_blank">فيسبوك</a>` : ''}
-      <p class="fabout">طرق الدفع بتظهر بصفحة التسجيل.</p></div>
+    <div><h2 class="fh">معلومات</h2><a href="assessment.html">احجز تقييم مستوى مجاني</a><a href="stories.html">قصص الأطفال المصورة</a><a href="resources">كتيبات مجانية</a><a href="privacy.html">الخصوصية</a><a href="terms.html">الشروط والاسترجاع</a></div>
+    <div><h2 class="fh">تواصل</h2>${waD ? `<a href="https://wa.me/${waD}" rel="noopener" target="_blank">واتساب</a>` : ''}${ct.email ? `<a href="mailto:${esc(ct.email)}" dir="ltr">${esc(ct.email)}</a>` : ''}<a href="${esc(igUrl(ig))}" rel="noopener" target="_blank" dir="ltr">${esc(ig)}</a>${fb ? `<a href="${esc(fb)}" rel="noopener" target="_blank">فيسبوك</a>` : ''}</div>
   </div>
   <div class="wrap fcopy">© آفاق رقمية</div>`;
   return ME;
@@ -149,7 +148,6 @@ function toast(msg, bad) {
 
 /* ---------- أيقونات الأقسام (SVG خطي، بدون إيموجي) ---------- */
 const ICON_PATHS = {
-  marketing: '<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
   english: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
   kids: '<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>',
   teens: '<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>',
