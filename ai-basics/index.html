@@ -67,7 +67,7 @@ input,select,textarea{font-size:16px!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .g4.wk{grid-template-columns:repeat(5,minmax(0,1fr))}@media(max-width:600px){.g4.wk>:last-child:nth-child(odd){grid-column:span 2}}
 .aiq-c{animation:aiqb 1s steps(1) infinite}@keyframes aiqb{50%{opacity:0}}@media(prefers-reduced-motion:reduce){.aiq-c{animation:none}}
-</style>
+/*audit-1213*/a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #7C3AED;outline-offset:3px;border-radius:12px}h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}a,button,summary,select{touch-action:manipulation}html{-webkit-tap-highlight-color:rgba(124,58,237,.15)}.trust{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0;padding:0;list-style:none;font-size:15px;font-weight:700;color:#3B4466}.trust li{display:flex;align-items:center;gap:6px}.trust b{color:#0C7A7E}</style>
 
 </head>
 <body>
@@ -104,6 +104,7 @@ input,select,textarea{font-size:16px!important}
         <a class="btn" href="#pain" style="display: inline-flex; align-items: center; min-height: 58px; padding: 0 30px; border-radius: 999px; background: #0B1020; color: #FFFFFF; font-weight: 800; font-size: 18px; text-decoration: none">شوف إذا هاي مشكلتك ↓</a>
         <a class="btn" href="#reviews" style="display: inline-flex; align-items: center; min-height: 58px; padding: 0 26px; border-radius: 999px; border: 2px solid #0B1020; color: #0B1020; font-weight: 800; font-size: 18px; text-decoration: none">شو قالوا طلابنا</a>
       </div>
+      <ul class="trust" aria-label="عن الكورس"><li><b>✓</b>١٠ جلسات مباشرة</li><li><b>✓</b>من الصفر، بدون خبرة سابقة</li><li><b>✓</b>تطبيق بإيدك بكل جلسة</li><li><b>✓</b>٦٣٩ خرّيج من آفاق</li></ul>
     </div>
 
     <div>
@@ -365,7 +366,7 @@ input,select,textarea{font-size:16px!important}
     <div class="rv">
       <span style="display: inline-block; background: #EDE9FE; color: #5B21B6; font-weight: 800; font-size: 15px; padding: 4px 16px; border-radius: 999px; margin-bottom: 12px">السعر</span>
       <h2 class="h2" style="margin: 0 0 10px; font-size: 40px; font-weight: 900"><bdi>$99</bdi> بدل <s style="color: #8A93B8; font-weight: 700"><bdi>$250</bdi></s></h2>
-      <p style="margin: 0 0 18px; color: #566083">للكورس كامل، دفعة وحدة، وبتشمل الجلسات والتطبيق والمتابعة.</p>
+      <p style="margin: 0 0 18px; color: #566083">للكورس كامل، يعني أقل من <bdi>$10</bdi> للجلسة، وبتشمل الجلسات والتطبيق والمتابعة.</p>
       <div style="display: flex; flex-direction: column; gap: 10px; font-weight: 700">
         <span style="display: flex; gap: 10px"><b style="color: #0C7A7E">✓</b>١٠ جلسات مباشرة على <bdi>Google Meet</bdi> خلال خمس أسابيع</span>
         <span style="display: flex; gap: 10px"><b style="color: #0C7A7E">✓</b>تطبيق بإيدك بكل جلسة، مش بس شرح</span>
@@ -552,7 +553,7 @@ input,select,textarea{font-size:16px!important}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { week: 0, mode: 'boost', fit: 0, diag: 0, stickyOn: false, sent: false, formErr: '', soundOff: true, c1: 0, c2: 0, c3: 0, c4: 0 };
+    this.state = { week: 0, mode: 'boost', fit: 0, diag: 0, stickyOn: false, sent: false, formErr: '', soundOff: true, c1: 10, c2: 5, c3: 9, c4: 639 };
     this.factsRef = (el) => { this.factsEl = el; };
     this.formRef = (el) => { this.formEl = el; };
     this.vidRef = (el) => { this.vidEl = el; };
