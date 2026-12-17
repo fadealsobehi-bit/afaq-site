@@ -33,7 +33,7 @@
 
 <main>
 <section class="hero">
-  <div class="wrap hero-grid">
+  <div class="wrap hero-grid" style="grid-template-columns:1fr">
     <div>
       <p class="kick">آفاق رقمية · إنجليزي للأطفال والكبار</p>
       <h1>إنجليزي بمجموعات صغيرة،<br><span class="hl">وبتحكي من أول جلسة.</span></h1>
@@ -54,17 +54,6 @@
         <li><a href="level-test.html"><b>٣</b><span><strong>اختبار مستوى</strong><small>للكبار: ١٠ دقائق وبتعرف مستواك والكورس المناسب إلك</small></span></a></li>
       </ol>
     </div>
-
-    <div class="fwrap"><span class="bub b1" aria-hidden="true">Hello!</span><span class="bub b2" aria-hidden="true">How are you?</span><span class="bub b3" aria-hidden="true">أهلاً فيك</span>
-    <aside class="founder" aria-label="مؤسس آفاق رقمية">
-      <div class="fphoto avatar" id="fAv">؟</div>
-      <div class="fbody">
-        <p class="fkick">تعرّف على المؤسس</p>
-        <h2 id="fName"></h2>
-        <p class="stitle" id="fTitle"></p>
-        <div class="fstats"><span><b>٦٠٠+</b> طالب تخرّجوا</span><span><b>٢٠٢٤</b> تأسست</span></div>
-      </div>
-    </aside></div>
   </div>
 </section>
 
@@ -198,21 +187,17 @@ initHeader();
         $('.vwrap').replaceChildren(f);
       };
     }
-    // على الموبايل الفيديو بيطلع داخل الهيرو تحت الأزرار (قبل بطاقة المؤسس)، وعلى الشاشة الكبيرة بعد الهيرو
+    // على الموبايل الفيديو بيطلع داخل الهيرو تحت الأزرار ، وعلى الشاشة الكبيرة بعد الهيرو
     const mq = matchMedia('(max-width:900px)'), heroText = document.querySelector('.hero-grid > div'), intro = $('#intro');
     const place = () => mq.matches ? heroText.append(intro) : document.querySelector('.hero').after(intro);
     mq.addEventListener('change', place); place();
     const ins = site.instructor || {};
-    $('#fName').textContent = ins.name || '';
-    $('#fTitle').textContent = ins.title || '';
-    setAvatar($('#fAv'), { ...ins, photo: '' });
 
     const kidsOf = id => categories.filter(k => k.parent === id && k.courses);
     $('#catList').innerHTML = categories.filter(c => !c.parent && !['digital', 'stories'].includes(c.id)).map((c, n) => `
       <a class="catcard ${c.courses ? '' : 'soon'}" href="${catHref(c)}">
         ${catIcon(c.id, n)}
         <h3>${esc(c.title)}</h3><p>${esc(c.desc)}</p>
-        ${c.founder && ins.name ? bylineHtml({ ...ins, photo: '', title: 'المدرّب' }) : ''}
         ${kidsOf(c.id).length > 1 ? `<span class="chips">${kidsOf(c.id).map(k => `<span class="badge">${esc(k.title)}</span>`).join('')}</span>` : ''}
         ${c.courses ? `<span class="btn btn-line btn-sm">${c.courses === 1 ? 'برنامج واحد' : c.courses === 2 ? 'برنامجان' : AR(c.courses) + (c.courses <= 10 ? ' برامج' : ' برنامجاً')}</span>` : '<span class="badge">قريباً</span>'}
       </a>`).join('');
