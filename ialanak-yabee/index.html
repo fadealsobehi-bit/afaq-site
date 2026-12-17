@@ -613,13 +613,15 @@ class Component extends DCLogic {
         if (!d) return;
         const w = this.vidEl && this.vidEl.contentWindow;
         if (d.event === 'ready' && w) {
+          this.readyAt = Date.now();
           w.postMessage(JSON.stringify({ method: 'addEventListener', value: 'volumechange' }), 'https://player.vimeo.com');
           w.postMessage(JSON.stringify({ method: 'getMuted' }), 'https://player.vimeo.com');
           setTimeout(() => { if (w) w.postMessage(JSON.stringify({ method: 'getMuted' }), 'https://player.vimeo.com'); }, 1500);
+          setTimeout(() => { if (w) w.postMessage(JSON.stringify({ method: 'getMuted' }), 'https://player.vimeo.com'); }, 3000);
         }
         if (d.event === 'volumechange' && w) w.postMessage(JSON.stringify({ method: 'getMuted' }), 'https://player.vimeo.com');
         const muted = d.method === 'getMuted' ? d.value : undefined;
-        if (muted === false && !this.soundDone) { this.soundDone = true; this.setState({ soundOff: false }); }
+        if (muted === false && !this.soundDone && this.readyAt && Date.now() - this.readyAt > 2500) { this.soundDone = true; this.setState({ soundOff: false }); }
         if (muted === true && this.soundDone) { this.soundDone = false; this.setState({ soundOff: true }); }
       };
       window.addEventListener('message', this.onVimeo);
