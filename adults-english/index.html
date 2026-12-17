@@ -335,7 +335,7 @@ input,select,textarea{font-size:16px!important}
       <figure class="lift" style="break-inside: avoid; margin: 0 0 18px; background: #FFFFFF; border: 1px solid rgba(11,16,32,0.11); border-radius: 22px; padding: 10px; box-shadow: 0 18px 40px -28px rgba(11,16,32,0.45)"><img src="/adults-english/img/review2.jpg" alt="رسالة من طالبة: صرت أستفيد شوي شوي، مع إني كنت مش شاطرة بالإنجليزي بس الحمد لله صرت أعرف شوي" width="720" height="1280" loading="lazy" style="display: block; width: 100%; height: auto; border-radius: 14px"></figure>
       <figure class="lift" style="break-inside: avoid; margin: 0 0 18px; background: #FFFFFF; border: 1px solid rgba(11,16,32,0.11); border-radius: 22px; padding: 10px; box-shadow: 0 18px 40px -28px rgba(11,16,32,0.45)"><img src="/adults-english/img/review3.jpg" alt="رسالة من أم: بصراحة ما شاء الله عنها والحمد لله في استفادة، ولسا ما بعته بحب متابعة مس أروى معنا وتعبها، وما شاء الله عنها أسلوبها جدًا رائع" width="720" height="1280" loading="lazy" style="display: block; width: 100%; height: auto; border-radius: 14px"></figure>
     </div>
-    <div class="rv" style="text-align: center; margin-top: 28px"><a class="btn btn-c" href="#book" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 30px; border-radius: 999px; background: #15803D; color: #FFFFFF; font-weight: 800; font-size: 18px; text-decoration: none">بدي أعرف مستواي</a></div>
+    <div class="rv" style="text-align: center; margin-top: 28px"><a class="btn btn-c" href="/level-test.html" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 30px; border-radius: 999px; background: #15803D; color: #FFFFFF; font-weight: 800; font-size: 18px; text-decoration: none">بدي أعرف مستواي</a></div>
   </div>
 </section>
 
@@ -370,8 +370,12 @@ input,select,textarea{font-size:16px!important}
       </div>
     </div>
     <div id="book" style="background: #FFFFFF; border-radius: 28px; padding: 30px; border: 1px solid rgba(11,16,32,0.11); box-shadow: 0 24px 50px -26px rgba(11,16,32,0.4)">
-      <h3 style="margin: 0 0 4px; font-size: 26px; font-weight: 900">احجز تقييم مستواك</h3>
-      <p style="margin: 0 0 18px; color: #566083; font-size: 15px">احجز تقييم المستوى، وما بتدفع إلا بعد ما تعرف مستواك وموعدك. منحكيك على واتساب ومنرتّب معك البرنامج اللي بيناسبك.</p>
+      <h3 style="margin: 0 0 4px; font-size: 26px; font-weight: 900">حدّد مستواك بنفسك هلق</h3>
+      <p style="margin: 0 0 16px; color: #566083; font-size: 15px">اختبار أونلاين: ٣٠ سؤال بالقواعد والمفردات والقراءة، ومقطع فيديو للاستماع. بياخد حوالي ١٠ دقائق، وبتطلعلك النتيجة فورًا مع البرنامج اللي بيناسب مستواك.</p>
+      <a class="btn btn-c" href="/level-test.html" style="display: flex; align-items: center; justify-content: center; min-height: 58px; border-radius: 999px; background: #15803D; color: #FFFFFF; font-weight: 800; font-size: 19px; text-decoration: none">ابدأ اختبار المستوى</a>
+      <p style="margin: 10px 0 0; text-align: center; font-size: 13px; color: #566083">وما بتدفع إلا بعد ما تعرف مستواك وموعدك.</p>
+      <div style="display: flex; align-items: center; gap: 12px; margin: 24px 0 16px; color: #566083; font-size: 14px; font-weight: 700"><span style="flex: 1; height: 1px; background: rgba(11,16,32,0.14)"></span>بتفضّل نحكيك نحنا؟<span style="flex: 1; height: 1px; background: rgba(11,16,32,0.14)"></span></div>
+      <p style="margin: 0 0 14px; color: #566083; font-size: 15px">اترك اسمك ورقمك، ومنرتّب معك تقييم المستوى والبرنامج اللي بيناسبك على واتساب.</p>
       <form ref="{{ formRef }}" onSubmit="{{ onFormSubmit }}" novalidate style="display: flex; flex-direction: column; gap: 14px">
         <label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 16px">اسمك<input name="name" autocomplete="name" placeholder="مثلًا: أحمد" style="min-height: 52px; border: 1.5px solid rgba(11,16,32,0.2); border-radius: 14px; padding: 0 14px; font: inherit; font-size: 16px"></label>
         <label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 16px">رقم الواتساب مع رمز الدولة<input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="+963 9xx xxx xxx" style="min-height: 52px; border: 1.5px solid rgba(11,16,32,0.2); border-radius: 14px; padding: 0 14px; font: inherit; font-size: 16px; direction: ltr; text-align: right"></label>
@@ -381,7 +385,7 @@ input,select,textarea{font-size:16px!important}
         </div>
         <sc-if value="{{ formErr }}"><p role="alert" id="ferr" style="margin: 0; color: #B91C1C; font-weight: 700; font-size: 15px">{{ formErr }}</p></sc-if>
         <sc-if value="{{ sent }}"><p role="status" style="margin: 0; background: #D8F1EF; color: #0A6A6E; font-weight: 800; border-radius: 14px; padding: 12px 14px">خطوة أخيرة: ابعت الرسالة اللي فتحتلك على واتساب، وهيك بيوصلنا طلبك.<a href="{{ waHref }}" target="{{ waTarget }}" rel="noopener" style="display: block; margin-top: 8px; color: #0A6A6E; font-weight: 900">ما فتح واتساب؟ اضغط هون وابعت الطلب</a></p></sc-if>
-        <button type="submit" class="btn btn-c" style="min-height: 56px; border: 0; border-radius: 999px; background: #15803D; color: #FFFFFF; font: inherit; font-weight: 800; font-size: 19px; cursor: pointer">احجز تقييم المستوى</button>
+        <button type="submit" class="btn btn-c" style="min-height: 56px; border: 0; border-radius: 999px; background: #15803D; color: #FFFFFF; font: inherit; font-weight: 800; font-size: 19px; cursor: pointer">احجز تقييم مع مدرّب</button>
         <p style="margin: -2px 0 0; text-align: center; font-size: 13px; color: #566083">رقمك بس لنحكيك عن البرنامج، وما منشاركه مع حدا.</p>
         <a class="btn" href="{{ waHref }}" target="{{ waTarget }}" rel="noopener" style="display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; border-radius: 999px; background: #FFFFFF; border: 2px solid #15803D; color: #15803D; font-weight: 800; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>أو احكينا على واتساب مباشرة</a>
       </form>
@@ -414,7 +418,7 @@ input,select,textarea{font-size:16px!important}
     <h2 class="h2" style="margin: 0 auto 12px; font-size: 44px; font-weight: 900; max-width: 20ch; line-height: 1.35">الإنجليزي اللي جوّاك، خلّيه <span style="color: #86EFAC">يطلع</span></h2>
     <p style="margin: 0 auto 26px; color: #A8B0D3; max-width: 56ch">تقييم مستوى، وبعدها ١٥ حصة مباشرة خلال شهرين، ساعة ونص للحصة، بمجموعة صغيرة. البرنامج بـ <bdi>$150</bdi> من خارج الأردن، وبـ ٩٠ دينار بالأردن، ومن سوريا بتدفع بشام كاش أو بحوالة من أي صراف.</p>
     <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap">
-      <a class="btn btn-c" href="#book" style="display: inline-flex; align-items: center; min-height: 58px; padding: 0 32px; border-radius: 999px; background: #15803D; color: #FFFFFF; font-weight: 800; font-size: 19px; text-decoration: none">احجز تقييم مستواك هلق</a>
+      <a class="btn btn-c" href="/level-test.html" style="display: inline-flex; align-items: center; min-height: 58px; padding: 0 32px; border-radius: 999px; background: #15803D; color: #FFFFFF; font-weight: 800; font-size: 19px; text-decoration: none">اختبر مستواك هلق</a>
       <a class="btn" href="{{ waHref }}" target="{{ waTarget }}" rel="noopener" style="display: inline-flex; align-items: center; min-height: 58px; padding: 0 28px; border-radius: 999px; border: 2px solid #F4F6FF; color: #F4F6FF; font-weight: 800; font-size: 18px; text-decoration: none">عندي سؤال</a>
     </div>
   </div>
@@ -423,7 +427,7 @@ input,select,textarea{font-size:16px!important}
 
 <sc-if value="{{ stickyOn }}" hint-placeholder-val="{{ true }}">
 <div class="sticky" style="position: fixed; inset-inline: 0; bottom: 0; z-index: 30; gap: 10px; align-items: center; padding: 10px 14px; background: rgba(11,16,32,0.96)">
-  <a href="#book" style="flex: 1; display: flex; align-items: center; justify-content: center; min-height: 50px; border-radius: 999px; background: #15803D; color: #FFFFFF; font-weight: 800; font-size: 16px; text-decoration: none">احجز تقييم مستواك</a>
+  <a href="/level-test.html" style="flex: 1; display: flex; align-items: center; justify-content: center; min-height: 50px; border-radius: 999px; background: #15803D; color: #FFFFFF; font-weight: 800; font-size: 16px; text-decoration: none">اختبر مستواك</a>
   <a href="{{ waHref }}" target="{{ waTarget }}" rel="noopener" aria-label="واتساب" style="flex: none; width: 50px; height: 50px; border-radius: 50%; background: #15803D; display: grid; place-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></a>
 </div>
 </sc-if>
@@ -615,6 +619,8 @@ class Component extends DCLogic {
     this.onWaClick = (e) => {
       const a = e && e.target && e.target.closest && e.target.closest('a[href^="https://wa.me/"]');
       if (a && typeof window.fbq === 'function') window.fbq('track', 'Contact', { content_name: 'إنجليزي الكبار' });
+      const t = e && e.target && e.target.closest && e.target.closest('a[href*="level-test.html"]');
+      if (t && typeof window.fbq === 'function') window.fbq('trackCustom', 'StartLevelTest', { content_name: 'إنجليزي الكبار' });
     };
   }
   componentDidMount() {
