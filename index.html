@@ -205,14 +205,14 @@ initHeader();
     const ins = site.instructor || {};
     $('#fName').textContent = ins.name || '';
     $('#fTitle').textContent = ins.title || '';
-    setAvatar($('#fAv'), ins);
+    setAvatar($('#fAv'), { ...ins, photo: '' });
 
     const kidsOf = id => categories.filter(k => k.parent === id && k.courses);
     $('#catList').innerHTML = categories.filter(c => !c.parent && !['digital', 'stories'].includes(c.id)).map((c, n) => `
       <a class="catcard ${c.courses ? '' : 'soon'}" href="${catHref(c)}">
         ${catIcon(c.id, n)}
         <h3>${esc(c.title)}</h3><p>${esc(c.desc)}</p>
-        ${c.founder && ins.name ? bylineHtml({ ...ins, title: 'المدرّب' }) : ''}
+        ${c.founder && ins.name ? bylineHtml({ ...ins, photo: '', title: 'المدرّب' }) : ''}
         ${kidsOf(c.id).length > 1 ? `<span class="chips">${kidsOf(c.id).map(k => `<span class="badge">${esc(k.title)}</span>`).join('')}</span>` : ''}
         ${c.courses ? `<span class="btn btn-line btn-sm">${c.courses === 1 ? 'برنامج واحد' : c.courses === 2 ? 'برنامجان' : AR(c.courses) + (c.courses <= 10 ? ' برامج' : ' برنامجاً')}</span>` : '<span class="badge">قريباً</span>'}
       </a>`).join('');
