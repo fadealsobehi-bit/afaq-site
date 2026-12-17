@@ -47,6 +47,7 @@ async function load() {
   try { D = await api('/courses/' + encodeURIComponent(slug)); SITE = (await api('/site')).site; }
   catch (e) { main.innerHTML = `<div class="wrap"><div class="empty"><h3>${e.status === 404 ? 'هالبرنامج مش موجود' : esc(e.message)}</h3><p><a class="btn btn-coral" href="courses.html">شوف كل البرامج</a></p></div></div>`; return; }
   const c = D.course, s = D.sales || {}, L = s.live || {}, X = D.extra || {};
+  const PF = c.slug === 'digital-teacher' ? 'جوجل ميت' : 'زوم';
   if (c.kind !== 'live') { location.replace(c.category === 'stories' ? 'stories.html' : 'courses.html'); return; }
   if (!/\|/.test(document.title) || /^البرنامج/.test(document.title)) document.title = c.title + ' | آفاق رقمية';   // نبقي عنوان السيرفر (فيه العمر وكلمة أونلاين) إن وُجد
   if (window.fbq) fbq('track', 'ViewContent', { content_name: c.title, value: c.price, currency: 'USD' });
@@ -81,7 +82,7 @@ async function load() {
         <div class="in">
           <span class="price${c.price > 0 ? '' : ' ask'}">${esc(priceText(c))}</span>${c.price > 0 ? `<small class="muted" style="display:block;margin-top:2px">للكورس كامل${L.duration ? ' · ' + esc(L.duration) : ''}</small>` : ''}
           <div id="state"></div>
-          <ul>${[L.monthly ? 'دورة جديدة كل شهر' : 'الدفعة القادمة: ' + nextCohort() + ' (كل دفعة أول كل شهر)', 'حصص مباشرة على زوم' + (L.perWeek ? ' (حصتين بالأسبوع)' : ''), L.monthly ? '' : 'مواعيد مرنة: بتتحدد بعد التقييم', L.recorded ? 'تسجيل كل حصة متاح لك' : '', 'قروب واتساب للمتابعة', L.noReports ? '' : 'متابعة وتقارير'].filter(Boolean).map(x => '<li>' + esc(x) + '</li>').join('')}</ul>${D.seats ? (D.seats.left <= 0
+          <ul>${[L.monthly ? 'دورة جديدة كل شهر' : 'الدفعة القادمة: ' + nextCohort() + ' (كل دفعة أول كل شهر)', 'حصص مباشرة على ' + PF + (L.perWeek ? ' (حصتين بالأسبوع)' : ''), L.monthly ? '' : 'مواعيد مرنة: بتتحدد بعد التقييم', L.recorded ? 'تسجيل كل حصة متاح لك' : '', 'قروب واتساب للمتابعة', L.noReports ? '' : 'متابعة وتقارير'].filter(Boolean).map(x => '<li>' + esc(x) + '</li>').join('')}</ul>${D.seats ? (D.seats.left <= 0
   ? `<p class="notice bad"><b>اكتملت مقاعد الدفعة القادمة.</b> <a href="assessment.html?w=1&t=${encodeURIComponent(c.title)}">سجّل اهتمامك للدفعة اللي بعدها</a></p>`
   : `<p class="seats${D.seats.left <= 3 ? ' low' : ''}">${D.seats.left <= 3 ? 'آخر ' + AR(D.seats.left) + (D.seats.left === 1 ? ' مقعد' : D.seats.left === 2 ? ' مقعدين' : ' مقاعد') : D.seats.left >= D.seats.cap ? 'حدّ المجموعة ' + AR(D.seats.cap) + ' طلاب، مقاعد محدودة' : 'المقاعد المتاحة: ' + AR(D.seats.left) + ' من ' + AR(D.seats.cap)} بالدفعة القادمة</p>`) : ''}
 ${L.recordedSoon ? `<p class="notice"><b>النسخة المسجّلة قريباً.</b> <a href="assessment.html?w=1&t=${encodeURIComponent(c.title)}">سجّل اهتمامك لنخبرك أول ما تنزل</a></p>` : ''}
@@ -132,7 +133,7 @@ ${L.recordedSoon ? `<p class="notice"><b>النسخة المسجّلة قريب�
     <ol class="steps">
       <li class="step"><h3>استشارة وتقييم مستوى</h3><p>بنفهم هدفك وبنقيّم مستواك، وبنرشّح لك الكورس والمجموعة المناسبة.</p></li>
       <li class="step"><h3>سجّل</h3><p>عبّي فورم التسجيل أو راسلنا على واتساب، وبنأكد معك الموعد وطريقة الدفع.</p></li>
-      <li class="step"><h3>نضيفك للقروب</h3><p>بعد تأكيد التسجيل بنضيفك لقروب واتساب وبنرسل لك رابط زوم.</p></li>
+      <li class="step"><h3>نضيفك للقروب</h3><p>بعد تأكيد التسجيل بنضيفك لقروب واتساب وبنرسل لك رابط ${PF}.</p></li>
       <li class="step"><h3>ابدأ أول جلسة</h3><p>حصص مباشرة بمجموعة صغيرة، وبتتابع تقدّمك معنا.</p></li>
     </ol>
   </div></section>
@@ -173,7 +174,7 @@ function renderState(consult, ext, buyHref) {
   const consultBtn = (cls) => `<a class="btn ${cls}" href="${esc(consult)}" ${ext}>${full ? 'سجّل بقائمة الانتظار' : 'احجز استشارة'}</a>`;
   let main, hero;
   if (D.enrolled) {
-    main = '<p class="notice">أنت مسجّل بهالبرنامج. بنضيفك لقروب واتساب وبنرسل لك رابط زوم.</p>';
+    main = '<p class="notice">أنت مسجّل بهالبرنامج. بنضيفك لقروب واتساب وبنرسل لك رابط ' + (D.course.slug === 'digital-teacher' ? 'جوجل ميت' : 'زوم') + '.</p>';
     hero = '<span class="notice" style="margin:0">أنت مسجّل بهالبرنامج</span>';
   } else if (o && o.status === 'pending') {
     main = '<p class="notice">طلبك قيد المراجعة. بعد الموافقة بنضيفك لقروب واتساب.</p>';
