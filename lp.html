@@ -71,11 +71,11 @@
   const kids = /kids/.test(c.slug) || /سنة|سنوات/.test(L.age || '');
   const chips = [L.age || '', L.perWeek ? (L.perWeek === 2 ? 'حصتين بالأسبوع' : AR(L.perWeek) + ' حصص بالأسبوع') : '', L.sessionMinutes ? AR(L.sessionMinutes) + ' دقيقة للحصة' : '',
     L.group ? 'مجموعات من ' + L.group : '', L.monthly ? 'دورة جديدة كل شهر' : ''].filter(Boolean);
-  const btnLabel = full ? 'سجّلني بقائمة الانتظار' : L.monthly ? 'احجز مكانك' : 'احجز تقييم المستوى المجاني';
+  const btnLabel = full ? 'سجّلني بقائمة الانتظار' : L.monthly ? 'احجز مكانك' : 'احجز تقييم المستوى';
   const seats = D.seats && !full ? `<p class="lp-seats${D.seats.left <= 3 ? ' low' : ''}">${D.seats.left <= 3 ? 'آخر ' + AR(D.seats.left) + (D.seats.left === 1 ? ' مقعد' : D.seats.left === 2 ? ' مقعدين' : ' مقاعد') : D.seats.left >= D.seats.cap ? 'حدّ المجموعة ' + AR(D.seats.cap) + ' طلاب، مقاعد محدودة' : AR(D.seats.left) + ' مقاعد متاحة من ' + AR(D.seats.cap)} بالدفعة القادمة</p>` : '';
   const steps = L.monthly
     ? ['اترك بياناتك', 'نتواصل معك على واتساب بالتفاصيل', 'تسجّل وتبدأ بالدورة القادمة']
-    : ['اترك بياناتك', 'نقيّم المستوى مجاناً ونحدد المجموعة', 'تسجّل وتبدأ مع الدفعة القادمة'];
+    : ['اترك بياناتك', 'نقيّم المستوى ونحدد المجموعة', 'تسجّل وتبدأ مع الدفعة القادمة'];
 
   main.innerHTML = `
   <section class="lp-hero"><div class="wrap">
@@ -86,7 +86,7 @@
       <div class="lp-chips">${li(chips, x => `<span>${esc(x)}</span>`)}</div>
       ${site.rating ? `<p style="margin-top:12px">${starsHtml(site.rating, site.ratingCount)}</p>` : ''}
       <div class="trust" style="margin-top:14px"><span class="who">${(site.instructor || {}).name ? `<span class="avatar-sm${avatarCls(site.instructor)}" style="${avatarStyle(site.instructor)}">${esc(avatarText(site.instructor))}</span>` : ''}<span>${(site.instructor || {}).name ? 'آفاق رقمية · مؤسسها <b>' + esc(shortName(site.instructor.name)) + '</b>' : 'آفاق رقمية'}</span></span>
-        <ul>${li([L.group ? 'مجموعات من ' + L.group : '', L.recorded ? 'الحصص بتتسجّل' : '', kids || /^adults/.test(c.slug) ? 'تقييم مستوى مجاني' : ''].filter(Boolean), x => `<li>${esc(x)}</li>`)}</ul></div>
+        <ul>${li([L.group ? 'مجموعات من ' + L.group : '', L.recorded ? 'الحصص بتتسجّل' : '', kids || /^adults/.test(c.slug) ? 'تقييم مستوى' : ''].filter(Boolean), x => `<li>${esc(x)}</li>`)}</ul></div>
     </div>
     <div class="lp-card" id="form">
       <span class="price">${esc(priceText(c))}</span>
