@@ -100,6 +100,19 @@ header{position:sticky;top:0;z-index:20;background:rgba(251,248,243,.92);-webkit
 .pains{display:grid;gap:12px}
 .pains div{display:flex;gap:12px;background:#141A33;border-radius:16px;padding:14px 18px}
 .pains span{color:#FF8FA3;font-weight:900;flex:none}
+.funnel{list-style:none;margin:0 auto;padding:0;display:flex;flex-direction:column;align-items:center;gap:8px;max-width:860px}
+.funnel li{display:flex;gap:14px;align-items:flex-start;border-radius:20px;padding:16px 20px;box-sizing:border-box}
+.funnel li p{margin:2px 0 4px;font-size:16.5px;line-height:1.7}
+.funnel li b{font-size:20px;font-weight:900}
+.funnel li small{font-size:14px;font-weight:700;opacity:.85}
+.funnel .fs{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:18px;background:rgba(255,255,255,.7);color:#0B1020}
+.funnel .f1{width:100%;background:#D8F1EF;color:#0B1020}
+.funnel .f2{width:93%;background:#BDE7E5;color:#0B1020}
+.funnel .f3{width:86%;background:#33B7BA;color:#0B1020}
+.funnel .f4{width:79%;background:#0C7A7E;color:#FFFFFF}
+.funnel .f5{width:72%;background:#0B1020;color:#F4F6FF}
+.funnel .f5 b{color:#F2B33D}
+@media (max-width:600px){.funnel li{padding:14px 16px;gap:12px}.funnel .f2{width:97%}.funnel .f3{width:94%}.funnel .f4{width:91%}.funnel .f5{width:88%}.funnel .fs{width:34px;height:34px;font-size:16px}}
 .steps3 .card{text-align:center}
 .steps3 .ic{margin:0 auto 10px;width:56px;height:56px;font-size:24px}
 .unit{background:#FFFFFF;border:1.5px solid rgba(11,16,32,.08);border-radius:18px;margin-bottom:10px;transition:border-color .2s}
@@ -162,10 +175,10 @@ footer a{color:#A8B0D3;display:inline-block;padding:12px 6px}
   <div class="blob" aria-hidden="true" style="width:240px;height:240px;background:#D8F1EF;bottom:-90px;right:40%"></div>
   <div class="wrap hg" style="position:relative">
     <div style="display:flex;flex-direction:column;gap:18px">
-      <span class="badge"><span class="dot"></span>ماستر كلاس مسجّل · لأصحاب المشاريع بسوريا والأردن</span>
+      <span class="badge"><span class="dot"></span>كورس عملي مكثف ومسجّل · لأصحاب المشاريع بسوريا والأردن</span>
       <h1 class="h1">الإعلانات الممولة <span class="hl">من الصفر</span></h1>
       <p style="margin:0;font-size:22px;font-weight:800;line-height:1.6">اعمل إعلانك على فيسبوك وإنستغرام بنفسك، وخلّيه يجيبلك زباين.</p>
-      <p class="lead" style="max-width:56ch">إذا كل اللي بتعرفه هو إنك تنزّل منشور أو تدفع لإنفلونسر، هالماستر كلاس بياخدك خطوة بخطوة من فهم زبونك لأول حملة إلك على ميتا. دروس قصيرة مسجّلة، بتتفرّج عليها بوقتك.</p>
+      <p class="lead" style="max-width:56ch">إذا كل اللي بتعرفه هو إنك تنزّل منشور أو تدفع لواحد من المشاهير، هالماستر كلاس العملي بياخدك خطوة بخطوة من أول ما يشوفك الزبون لحد ما يشتري منك. دروس قصيرة مسجّلة بتتفرّج عليها بوقتك، وبكل درس مهمة على مشروعك.</p>
       <div class="hb" style="display:flex;gap:12px;flex-wrap:wrap">
         <a class="btn b-navy" href="#what">شو يعني إعلان ممول؟ ↓</a>
         <a class="btn b-line" href="#curriculum">شوف المنهج</a>
@@ -186,12 +199,12 @@ footer a{color:#A8B0D3;display:inline-block;padding:12px 6px}
   <div class="wrap">
     <div class="center mx rv" style="margin-bottom:32px">
       <span class="tag t-amber">أول شي: شو يعني إعلان ممول؟</span>
-      <h2 class="h2">نزّلت منشور… ودفعت لإنفلونسر… وبعدين؟</h2>
+      <h2 class="h2">نزّلت منشور… ودفعت لواحد من المشاهير… وبعدين؟</h2>
       <p class="lead">بسوريا والأردن أغلب أصحاب المشاريع بيعرفوا طريقتين بس. خلّينا نقارنهم بالطريقة التالتة اللي هالماستر كلاس عنها.</p>
     </div>
     <div class="g3 cmp">
       <div class="card rv"><span class="pill" style="background:#F3F6F8;color:#566083">النشر العادي</span><h3 style="font-size:21px">منشور على صفحتك</h3><p class="lead" style="font-size:16.5px">بيوصل لجزء من متابعينك بس، وبيختفي بعد يوم أو يومين. ما بتقدر تختار مين يشوفه.</p></div>
-      <div class="card rv"><span class="pill" style="background:#F3F6F8;color:#566083">المؤثرين</span><h3 style="font-size:21px">إنفلونسر بيحكي عنك</h3><p class="lead" style="font-size:16.5px">بتدفع مرة، بيجيك شوية اهتمام وبيوقف. وما بتعرف مين شاف، ولا مين اشترى بسببه.</p></div>
+      <div class="card rv"><span class="pill" style="background:#F3F6F8;color:#566083">المشاهير</span><h3 style="font-size:21px">واحد من المشاهير بيحكي عنك</h3><p class="lead" style="font-size:16.5px">بتدفع مرة، بيجيك شوية اهتمام وبيوقف. وما بتعرف مين شاف، ولا مين اشترى بسببه.</p></div>
       <div class="card win rv"><span class="pill" style="background:#D8F1EF;color:#0A6A6E">الإعلان الممول</span><h3 style="font-size:21px">إنت بتختار وبتحسب</h3><p class="lead" style="font-size:16.5px">إنت بتحدد مين يشوف إعلانك وقديش بدك تصرف، وبتشوف بالأرقام قديش كلّفك كل زبون.</p></div>
     </div>
     <div class="def rv"><span class="ic" style="background:#F2B33D;color:#0B1020">؟</span><p style="margin:0"><b>الإعلان الممول ببساطة:</b> بتدفع لميتا لتعرض إعلانك على فيسبوك وإنستغرام لناس مش متابعينك، حسب منطقتهم وعمرهم واهتماماتهم. والميزانية إنت بتحددها، وبتوقفها وقت ما بدك.</p></div>
@@ -203,7 +216,7 @@ footer a{color:#A8B0D3;display:inline-block;padding:12px 6px}
     <div class="rv">
       <span class="tag t-dcoral">وإذا جرّبت لحالك</span>
       <h2 class="h2">غالبًا صار معك شي من هدول</h2>
-      <p class="lead" style="margin-bottom:22px">المشكلة مش إنك ما بتفهم بالتكنولوجيا. المشكلة إنك بلّشت بالأزرار قبل ما تعرف زبونك وعرضك، وبعدين ضعت بين الإعدادات.</p>
+      <p class="lead" style="margin-bottom:22px">المشكلة مش إنك ما بتفهم بالتكنولوجيا. المشكلة إنك عملت إعلان من غير خطة: مين زبونك، شو بدك تقلّه، ولوين بدك ياخده.</p>
       <a class="btn b-tline" href="#solution">كيف منحلّها؟ ↓</a>
     </div>
     <div class="pains rv">
@@ -218,11 +231,19 @@ footer a{color:#A8B0D3;display:inline-block;padding:12px 6px}
 
 <section id="solution" class="sec">
   <div class="wrap">
-    <div class="center mx rv" style="margin-bottom:32px">
+    <div class="center mx rv" style="margin-bottom:30px">
       <span class="tag t-teal">الحل</span>
-      <h2 class="h2">منبلّش بالتسويق، وبعدين منفوت على الأزرار</h2>
-      <p class="lead">أول شي منفهم شو يعني تسويق وكيف بيفكّر زبونك، وبعدين منفوت على مدير الإعلانات ومنبني الحملة سوا. والنظري ما بيجي لحاله، لأن كل درس مبني من تلات أجزاء:</p>
+      <h2 class="h2">كورس عملي مكثف، ماشي مع زبونك من فوق لتحت</h2>
+      <p class="lead">الماستر كلاس مبني على قمع تسويقي. منبلّش من أول ما يشوفك الزبون، ومنمشي معه مرحلة مرحلة لحد ما يشتري، وبكل مرحلة بتعمل الخطوة على مشروعك.</p>
     </div>
+    <ol class="funnel" aria-label="مراحل القمع التسويقي بالكورس">
+      <li class="f1 rv"><span class="fs" aria-hidden="true">١</span><div><b>يشوفك</b><p>بتعرف مين زبونك، وشو عرضك، وشو المحتوى اللي بيوقّفه وهو عم يقلّب.</p><small>الوحدات ١ و٢</small></div></li>
+      <li class="f2 rv"><span class="fs" aria-hidden="true">٢</span><div><b>يهتم</b><p>بتكتب نص إعلان بيشد، وبتصمّم صورة أو فيديو قصير بكانفا وكاب كات.</p><small>الوحدات ٣ و١٠</small></div></li>
+      <li class="f3 rv"><span class="fs" aria-hidden="true">٣</span><div><b>يراسلك</b><p>بتجهّز حسابك والدفع، وبتعمل إعلان بمدير الإعلانات بيجيبلك رسايل واتساب أو فورم من الناس الصح.</p><small>الوحدات ٤ لـ ٩، و١١</small></div></li>
+      <li class="f4 rv"><span class="fs" aria-hidden="true">٤</span><div><b>يشتري</b><p>بترد بسرعة، وبتتابع المهتمين، وبتحكي معهم بأسلوب بيبيع.</p><small>الوحدة ٦</small></div></li>
+      <li class="f5 rv"><span class="fs" aria-hidden="true">٥</span><div><b>بتكبّر</b><p>بتقرا الأرقام، بتعرف وين المشكلة، وبتقرر إيمتى تزيد الميزانية وإيمتى توقف.</p><small>الوحدات ١٢ لـ ١٤</small></div></li>
+    </ol>
+    <h3 class="center rv" style="font-size:22px;margin:34px 0 18px">وكل درس عملي، ومبني من تلات أجزاء</h3>
     <div class="g3 steps3">
       <div class="card rv"><span class="ic" style="background:#D8F1EF;color:#0A6A6E">١</span><h3 style="font-size:21px">فكرة قصيرة</h3><p class="lead" style="font-size:16.5px">بكلام بسيط وبالعامية، بدون مصطلحات ما إلها داعي.</p></div>
       <div class="card rv"><span class="ic" style="background:#FFF1BF;color:#7A4E00">٢</span><h3 style="font-size:21px">مثال على محل ألبسة</h3><p class="lead" style="font-size:16.5px">منبني إعلان محل ألبسة قدّامك، من فهم زبونه لأول حملة إله.</p></div>
@@ -240,8 +261,8 @@ footer a{color:#A8B0D3;display:inline-block;padding:12px 6px}
       <p class="lead">دروس قصيرة ومرتّبة. افتح أي وحدة وشوف دروسها.</p>
     </div>
     <div class="cols">
-      <details class="unit"><summary><span class="un">١</span><span class="ut">ليش منبلّش بالتسويق قبل الأزرار</span><span class="uc">٢ درس</span><span class="pm" aria-hidden="true">+</span></summary><ol><li>الإعلان مش كبسة زر: ٤ مشاكل بتواجه صاحب المشروع</li><li>خريطة الكورس، واختيار المشروع اللي رح تطبّق عليه، وتنزيل دفتر العمل</li></ol></details>
-      <details class="unit"><summary><span class="un">٢</span><span class="ut">التسويق ببساطة</span><span class="uc">٥ دروس</span><span class="pm" aria-hidden="true">+</span></summary><ol><li>شو هو التسويق؟ وهل يعني إعلانات ممولة بس؟</li><li>النشر العادي والمؤثرين مقابل الإعلان الممول</li><li>اعرف زبونك: كيف بيفكّر وإيمتى بيفتح النت</li><li>عرضك ونقاط قوة مشروعك</li><li>رحلة الزبون: من أول ما يشوفك لحد ما يشتري</li></ol></details>
+      <details class="unit"><summary><span class="un">١</span><span class="ut">البداية: ليش الإعلان مش كبسة زر</span><span class="uc">٢ درس</span><span class="pm" aria-hidden="true">+</span></summary><ol><li>الإعلان مش كبسة زر: ٤ مشاكل بتواجه صاحب المشروع</li><li>خريطة الكورس، واختيار المشروع اللي رح تطبّق عليه، وتنزيل دفتر العمل</li></ol></details>
+      <details class="unit"><summary><span class="un">٢</span><span class="ut">التسويق ببساطة</span><span class="uc">٥ دروس</span><span class="pm" aria-hidden="true">+</span></summary><ol><li>شو هو التسويق؟ وهل يعني إعلانات ممولة بس؟</li><li>النشر العادي والمشاهير مقابل الإعلان الممول</li><li>اعرف زبونك: كيف بيفكّر وإيمتى بيفتح النت</li><li>عرضك ونقاط قوة مشروعك</li><li>رحلة الزبون: من أول ما يشوفك لحد ما يشتري</li></ol></details>
       <details class="unit"><summary><span class="un">٣</span><span class="ut">المحتوى اللي بيبيع</span><span class="uc">٤ دروس</span><span class="pm" aria-hidden="true">+</span></summary><ol><li>أنواع المحتوى: محتوى الزباين، محتواك إنت، ومحتوى الخبراء</li><li>أي محتوى بيناسب أي مرحلة من رحلة الزبون</li><li>النص الإعلاني: الجملة الأولى، القيمة، والدعوة للتواصل</li><li>جرّب أكتر من نص وأكتر من تصميم</li></ol></details>
       <details class="unit"><summary><span class="un">٤</span><span class="ut">تجهيز الأساس من الكمبيوتر</span><span class="uc">٥ دروس</span><span class="pm" aria-hidden="true">+</span></summary><ol><li>ليش منشتغل من الكمبيوتر مش من الموبايل</li><li>Meta Business Suite وربط صفحة فيسبوك وحساب إنستغرام</li><li>جهّز صفحتك وواتساب بزنس قبل أول إعلان</li><li>الحساب الإعلاني: العملة والمنطقة الزمنية واللغة</li><li>أمان الحساب: التحقق بخطوتين والصلاحيات</li></ol></details>
       <details class="unit"><summary><span class="un">٥</span><span class="ut">الدفع لميتا</span><span class="uc">٤ دروس</span><span class="pm" aria-hidden="true">+</span></summary><ol><li>طرق الدفع اللي بتقبلها ميتا حسب بلد الحساب وعملته</li><li>الدفع التلقائي ولا الرصيد المسبق</li><li>الدفع من سوريا: الحلول اللي جرّبناها ومخاطرها</li><li>الفواتير وحدّ الصرف، وشو تعمل إذا فشلت دفعة</li></ol></details>
@@ -370,7 +391,7 @@ footer a{color:#A8B0D3;display:inline-block;padding:12px 6px}
 <section id="faq" class="sec">
   <div class="wrap faq" style="max-width:860px">
     <h2 class="h2 center rv" style="margin-bottom:24px">أسئلة بتوصلنا كتير</h2>
-    <details open><summary><span>ما عندي أي خبرة، بقدر أتابع؟</span><span class="pm" aria-hidden="true">+</span></summary><p>إيه، الماستر كلاس معمول لهيك. منبلّش من شو يعني تسويق، ومنشرح كل زر قبل ما تكبسه، وكل درس فيه مثال ومهمة صغيرة.</p></details>
+    <details open><summary><span>ما عندي أي خبرة، بقدر أتابع؟</span><span class="pm" aria-hidden="true">+</span></summary><p>إيه، الماستر كلاس معمول لهيك. منبلّش من الصفر، ومنشرح كل خطوة قبل ما تعملها، وكل درس فيه مثال ومهمة صغيرة على مشروعك.</p></details>
     <details><summary><span>أنا بسوريا، بقدر أعلن على ميتا؟</span><span class="pm" aria-hidden="true">+</span></summary><p>في وحدة كاملة عن الدفع، فيها الحلول اللي جرّبناها من سوريا ومخاطرها. ما منوعدك إنها بتزبط مع الكل، بس منشرحلك الخيارات بوضوح لتختار الأنسب إلك.</p></details>
     <details><summary><span>قديش لازم تكون ميزانية الإعلانات؟</span><span class="pm" aria-hidden="true">+</span></summary><p>إنت بتحددها. منعلّمك تبلّش بميزانية صغيرة، وتحسب بالحاسبة قديش بتقدر تدفع على الزبون، وتكبّر بس لما الأرقام تقلّك.</p></details>
     <details><summary><span>كيف بدفع وكيف بفوت على الدروس؟</span><span class="pm" aria-hidden="true">+</span></summary><p>بتكبس «اشترك»، بتدفع ببطاقتك من صفحة الكورس، وبتفتحلك الدروس على المنصة. وإذا ما عندك بطاقة، راسلنا على واتساب ومنرتّب الدفع المحلي ومنضيفك.</p></details>
