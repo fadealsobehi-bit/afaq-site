@@ -131,6 +131,16 @@ details[open] .pm{transform:rotate(45deg)}
 .val .card{display:flex;gap:14px;align-items:flex-start}
 .price{background:#FFFFFF;border-radius:28px;padding:32px;border:1px solid rgba(11,16,32,.1);box-shadow:0 26px 54px -28px rgba(11,16,32,.45)}
 .amt{font-size:64px;font-weight:900;line-height:1;color:#0B1020}
+.fld{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:16px;margin-bottom:12px}
+.fld input,.fld select{min-height:52px;border:1.5px solid rgba(11,16,32,.2);border-radius:14px;padding:0 14px;font:inherit;font-size:16px;background:#FFFFFF;color:#0B1020;width:100%;box-sizing:border-box}
+.fld input[dir="ltr"]{direction:ltr;text-align:right}
+.fld input:focus,.fld select:focus{outline:3px solid #33B7BA;outline-offset:1px;border-color:#0C7A7E}
+.frow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:420px){.frow{grid-template-columns:minmax(0,1fr)}}
+[aria-invalid="true"]{border-color:#B91C3C!important}
+.ferr{margin:0 0 12px;color:#B91C3C;font-weight:700;font-size:15px}
+.fok{margin:0 0 12px;background:#D8F1EF;color:#0A6A6E;font-weight:800;border-radius:14px;padding:12px 14px}
+.fok a{display:block;margin-top:8px;color:#0A6A6E;font-weight:900}
 .note{background:#FFF8E1;border:1px solid #FBE3A1;border-radius:16px;padding:14px 16px;font-size:16px;color:#4A3A10}
 .small{font-size:14px;color:#566083}
 .rgrid{columns:2;column-gap:18px}
@@ -381,10 +391,23 @@ footer a{color:#A8B0D3;display:inline-block;padding:12px 6px}
     <div class="price rv">
       <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap"><span class="amt"><bdi>$49</bdi></span><span style="font-weight:800;color:#566083">دفعة وحدة، وصول مدى الحياة</span></div>
       <p style="display:inline-block;margin:14px 0 18px;padding:6px 14px;border-radius:999px;background:#FFE1E7;color:#B91C3C;font-weight:800;font-size:15px">يعني أقل من دولار على الدرس</p>
-      <a class="btn b-buy" data-buy href="#price" style="display:flex;width:100%;min-height:60px;font-size:19px">اشترك بالماستر كلاس</a>
-      <p class="small center" style="margin:10px 0 16px">بتدفع بفيزا أو ماستركارد أو <bdi>Apple Pay</bdi> أو <bdi>Google Pay</bdi>، وبتفتحلك الدروس على المنصة.</p>
-      <div class="note">ما عندك بطاقة؟ راسلنا على واتساب، منرتّب معك الدفع المحلي ومنضيفك على الماستر كلاس.</div>
-      <a class="btn b-wa" data-wa="بدي أشترك بماستر كلاس الإعلانات الممولة وأدفع بطريقة محلية" href="#price" target="_blank" rel="noopener" style="display:flex;width:100%;margin-top:12px">بدي أدفع بطريقة محلية</a>
+      <div id="book">
+        <h3 style="margin:0 0 4px;font-size:24px;font-weight:900">سجّل واحجز مكانك</h3>
+        <p class="small" style="margin:0 0 16px">بتاخد دقيقة، ومنحكيك على واتساب.</p>
+        <form id="bookForm" novalidate>
+          <label class="fld">اسمك<input name="name" autocomplete="name" placeholder="مثلًا: أحمد"></label>
+          <label class="fld">رقم الواتساب مع رمز الدولة<input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="+963 9xx xxx xxx"></label>
+          <div class="frow">
+            <label class="fld">وين مشروعك؟<select name="country"><option>سوريا</option><option>الأردن</option><option>دولة تانية</option></select></label>
+            <label class="fld">نوع مشروعك<select name="biz"><option>محل أو مطعم</option><option>متجر أونلاين</option><option>خدمة</option><option>لسا ما بلّشت</option></select></label>
+          </div>
+          <p id="formErr" class="ferr" role="alert" hidden></p>
+          <div id="formOk" class="fok" role="status" hidden>خطوة أخيرة: ابعت الرسالة اللي فتحتلك على واتساب، وهيك بيوصلنا طلبك.<a id="okWa" href="#book" target="_blank" rel="noopener">ما فتح واتساب؟ اضغط هون وابعت الطلب</a><a id="okPay" href="#book" target="_blank" rel="noopener" hidden>أو ادفع ببطاقتك هلّق وافتح الدروس</a></div>
+          <button type="submit" class="btn b-buy" style="width:100%;min-height:58px;font-size:19px;border:0;cursor:pointer;font-family:inherit">احجز مكاني بالماستر كلاس</button>
+          <p class="small center" style="margin:10px 0 0">ما بتدفع شي هلّق. منحكيك على واتساب ومنرتّب معك الدفع: ببطاقة (فيزا، ماستركارد، <bdi>Apple Pay</bdi>، <bdi>Google Pay</bdi>) أو بطريقة محلية. ورقمك ما منشاركه مع حدا.</p>
+        </form>
+        <a class="btn b-wa" data-wa="مرحبا، عندي سؤال عن ماستر كلاس الإعلانات الممولة من الصفر" href="#book" target="_blank" rel="noopener" style="display:flex;width:100%;margin-top:14px">أو احكينا على واتساب مباشرة</a>
+      </div>
     </div>
   </div>
 </section>
@@ -395,7 +418,7 @@ footer a{color:#A8B0D3;display:inline-block;padding:12px 6px}
     <details open><summary><span>ما عندي أي خبرة، بقدر أتابع؟</span><span class="pm" aria-hidden="true">+</span></summary><p>إيه، الماستر كلاس معمول لهيك. منبلّش من الصفر، ومنشرح كل خطوة قبل ما تعملها، وكل درس فيه مثال ومهمة صغيرة على مشروعك.</p></details>
     <details><summary><span>أنا بسوريا، بقدر أعلن على ميتا؟</span><span class="pm" aria-hidden="true">+</span></summary><p>في وحدة كاملة عن الدفع، فيها الحلول اللي جرّبناها من سوريا ومخاطرها. ما منوعدك إنها بتزبط مع الكل، بس منشرحلك الخيارات بوضوح لتختار الأنسب إلك.</p></details>
     <details><summary><span>قديش لازم تكون ميزانية الإعلانات؟</span><span class="pm" aria-hidden="true">+</span></summary><p>إنت بتحددها. منعلّمك تبلّش بميزانية صغيرة، وتحسب بالحاسبة قديش بتقدر تدفع على الزبون، وتكبّر بس لما الأرقام تقلّك.</p></details>
-    <details><summary><span>كيف بدفع وكيف بفوت على الدروس؟</span><span class="pm" aria-hidden="true">+</span></summary><p>بتكبس «اشترك»، بتدفع ببطاقتك من صفحة الكورس، وبتفتحلك الدروس على المنصة. وإذا ما عندك بطاقة، راسلنا على واتساب ومنرتّب الدفع المحلي ومنضيفك.</p></details>
+    <details><summary><span>كيف بدفع وكيف بفوت على الدروس؟</span><span class="pm" aria-hidden="true">+</span></summary><p>بتعبّي فورم «سجّل واحجز مكانك» بهالصفحة، ومنحكيك على واتساب. بتدفع ببطاقتك أو بطريقة محلية، وبعدها منفتحلك الدروس على المنصة.</p></details>
     <details><summary><span>بقدر أتفرّج من الموبايل؟</span><span class="pm" aria-hidden="true">+</span></summary><p>إيه، بتتفرّج من الموبايل أو الكمبيوتر. بس التطبيق على مدير الإعلانات أسهل من الكمبيوتر، ومنشرحلك ليش بالوحدة الرابعة.</p></details>
     <details><summary><span>إذا علقت بشي، مين بجاوبني؟</span><span class="pm" aria-hidden="true">+</span></summary><p>بتسأل بقروب الواتساب، وفي مجتمع آفاق منعمل جلسات مباشرة بين فترة وفترة.</p></details>
     <details><summary><span>ليش ما بتعلّم من يوتيوب؟</span><span class="pm" aria-hidden="true">+</span></summary><p>بيوتيوب بتلاقي معلومات متفرقة، كتير منها قديم أو مش لوضعنا بسوريا والأردن. هون الدروس مرتّبة من الصفر، بالعامية، على مثال واحد لآخره، ومعها أوراق عمل ومكان تسأل فيه.</p></details>
@@ -410,7 +433,7 @@ footer a{color:#A8B0D3;display:inline-block;padding:12px 6px}
     <h2 class="h2" style="font-size:clamp(28px,7.5vw,44px);max-width:20ch;margin-inline:auto">إعلانك الأول، اعمله وإنت <span style="color:#F2B33D">فاهم</span> شو عم تعمل</h2>
     <p class="lead mx" style="margin-bottom:26px">٥٣ درس قصير، من فهم زبونك لأول حملة على مشروعك. كلّه بـ <bdi>$49</bdi>، ووصول مدى الحياة.</p>
     <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-      <a class="btn b-buy" data-buy href="#price">اشترك بالماستر كلاس</a>
+      <a class="btn b-buy" href="#book">سجّل واحجز مكانك</a>
       <a class="btn b-dline" data-wa="مرحبا، عندي سؤال عن ماستر كلاس الإعلانات الممولة من الصفر" href="#faq" target="_blank" rel="noopener">عندي سؤال</a>
     </div>
     <p style="margin:30px 0 0;color:#A8B0D3;font-size:16px">وبعدين، إذا حبيت تكمّل مع مدرّب مباشرة: <a href="/ialanak-yabee/" style="color:#4FD0D3;font-weight:800">كورس «إعلانك يبيع» ←</a></p>
@@ -421,14 +444,14 @@ footer a{color:#A8B0D3;display:inline-block;padding:12px 6px}
 <footer>آفاق رقمية · <a href="/privacy.html">الخصوصية</a> · <a href="/terms.html">الشروط</a></footer>
 
 <div class="sticky" id="sticky" aria-hidden="true">
-  <a class="btn b-buy" data-buy href="#price" tabindex="-1">اشترك بالماستر كلاس</a>
+  <a class="btn b-buy" href="#book" tabindex="-1">سجّل واحجز مكانك</a>
   <a class="wa" data-wa="مرحبا، عندي سؤال عن ماستر كلاس الإعلانات الممولة من الصفر" href="#faq" target="_blank" rel="noopener" aria-label="واتساب" tabindex="-1"><svg width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></a>
 </div>
 
 <script>
 (function () {
   'use strict';
-  // رابط الكورس على نزملي: حطه هون بس، وكل أزرار الاشتراك بتمشي عليه. فاضي = الأزرار بتفتح واتساب.
+  // رابط الكورس على نزملي: لما تحطه هون، بعد التسجيل بيطلع زر «ادفع ببطاقتك هلّق». فاضي = التسجيل بيكمل على واتساب بس.
   var COURSE_URL = '';
   var WA = '962796894302';
   var PIXEL = '849546057833983';
@@ -437,11 +460,6 @@ footer a{color:#A8B0D3;display:inline-block;padding:12px 6px}
   var real = location.hostname && !/claude|anthropic|localhost|127\.0\.0\.1/i.test(location.hostname);
 
   function waLink(msg) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg); }
-  var buys = document.querySelectorAll('[data-buy]');
-  for (var i = 0; i < buys.length; i++) {
-    buys[i].href = COURSE_URL || waLink('مرحبا، بدي أشترك بـ' + NAME);
-    buys[i].target = '_blank'; buys[i].rel = 'noopener';
-  }
   var was = document.querySelectorAll('[data-wa]');
   for (var j = 0; j < was.length; j++) was[j].href = waLink(was[j].getAttribute('data-wa'));
 
@@ -459,11 +477,43 @@ footer a{color:#A8B0D3;display:inline-block;padding:12px 6px}
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a') : null;
     if (!a) return;
-    if (a.hasAttribute('data-buy')) {
-      if (COURSE_URL) track('InitiateCheckout', { value: PRICE, currency: 'USD' });
-      else track('Contact');
-    } else if (/^https:\/\/wa\.me\//.test(a.href)) track('Contact');
+    if (a.id === 'okPay') track('InitiateCheckout', { value: PRICE, currency: 'USD' });
+    else if (a.id === 'okWa') return;
+    else if (/^https:\/\/wa\.me\//.test(a.href)) track('Contact');
   }, true);
+
+
+  // فورم «سجّل واحجز مكانك»: بيحفظ بشيت آفاق (تبويب Leads)، بيسجّل Lead، وبيفتح واتساب برسالة جاهزة
+  var SHEET = 'https://script.google.com/macros/s/AKfycbxiaLSZF1kfaM3iuZDkou0YvXsvcoaLLK22Y8MLtBVdZQbzHMHljWfIxFnTascZ7iM_/exec';
+  var form = document.getElementById('bookForm'), errEl = document.getElementById('formErr'), okEl = document.getElementById('formOk'), sent = false;
+  if (form) form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (sent) return;
+    var v = function (n) { return ((form.elements[n] && form.elements[n].value) || '').trim(); };
+    var name = v('name'), phone = v('whatsapp');
+    ['name', 'whatsapp'].forEach(function (n) { form.elements[n].removeAttribute('aria-invalid'); });
+    if (!name || phone.replace(/\D/g, '').length < 8) {
+      var bad = form.elements[!name ? 'name' : 'whatsapp']; bad.setAttribute('aria-invalid', 'true'); bad.focus();
+      errEl.textContent = 'اكتب اسمك ورقم واتساب صحيح مع رمز الدولة.'; errEl.hidden = false; return;
+    }
+    errEl.hidden = true;
+    var msg = 'مرحبا، بدي أحجز مكاني بـ«' + NAME + '».\nالاسم: ' + name + '\nالواتساب: ' + phone + '\nالبلد: ' + v('country') + '\nنوع المشروع: ' + v('biz');
+    if (real && typeof fetch === 'function') {
+      var b = new URLSearchParams();
+      b.append('name', name.slice(0, 200)); b.append('whatsapp', phone.slice(0, 50));
+      b.append('interest', NAME); b.append('message', ('البلد: ' + v('country') + ' · نوع المشروع: ' + v('biz')).slice(0, 500));
+      b.append('source', 'lp-ads-from-zero'); b.append('utm', (location.search || '').slice(0, 500));
+      b.append('page', location.pathname); b.append('sent_at', new Date().toISOString());
+      fetch(SHEET, { method: 'POST', mode: 'no-cors', keepalive: true, body: b }).catch(function () {});
+    }
+    track('Lead', { value: PRICE, currency: 'USD' });
+    sent = true;
+    var link = waLink(msg);
+    document.getElementById('okWa').href = link;
+    if (COURSE_URL) { var pay = document.getElementById('okPay'); pay.href = COURSE_URL; pay.hidden = false; }
+    okEl.hidden = false;
+    window.open(link, '_blank', 'noopener');
+  });
 
   // ViewContent مرة وحدة لما قسم السعر يبين
   var priceSec = document.getElementById('price');
