@@ -218,6 +218,8 @@ function libItem(o, kind) {
   if (!o.title) return null;
   // قصة مكتوبة بالشيت (صفحات وصور) بتنقرأ بصفحة خاصة فيها
   if (!id && !okLink(link)) return kind === 'story' ? { title: String(o.title), label: String(o.label || ''), description: String(o.description || ''), kind, href: 'stories.html?s=' + encodeURIComponent(String(o.title)), cover: imgUrl(cv) } : null;
+  // ملف PDF مرفوع على الموقع نفسه: بيفتح بصفحة جديدة وفي زر تحميل
+  if (!id && /^[\w\-\/.]+\.pdf$/i.test(link)) return { title: String(o.title), label: String(o.label || ''), description: String(o.description || ''), kind, read: link, dl: link, cover: imgUrl(cv), embed: false, href: '' };
   return {
     title: String(o.title), label: String(o.label || ''), description: String(o.description || ''), kind,
     read: id ? `https://drive.google.com/file/d/${id}/preview` : link,
