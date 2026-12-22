@@ -356,7 +356,7 @@ async function showStory(sel, { root, after }) {
   const words = parseWords(st.words), wl = Object.keys(words);
   const it = libItem(st, 'story');
   if (!knownLead()) {
-    R.innerHTML = `<div class="wrap story-lock"><h1>${esc(st.title)}</h1>${st.label ? `<p class="muted">${esc(st.label)}</p>` : ''}<p>القصة مجانية. عبّي بياناتك مرة وحدة وبتفتح معك فوراً.</p><button type="button" class="btn btn-coral" id="unlock">اقرأ القصة مجاناً</button></div>`;
+    R.innerHTML = `<div class="wrap story-lock">${it && it.cover ? `<img class="scov-lock" src="${esc(it.cover)}" alt="" width="1200" height="900">` : ''}<h1>${esc(st.title)}</h1>${st.label ? `<p class="muted">${esc(st.label)}</p>` : ''}<p>القصة مجانية. عبّي بياناتك مرة وحدة وبتفتح معك فوراً.</p><button type="button" class="btn btn-coral" id="unlock">اقرأ القصة مجاناً</button></div>`;
     $('#unlock').addEventListener('click', () => libOpen(it)); libOpen(it); return;
   }
   const hasTr = ps.some(p => String(p.translation || '').trim()), voice = canSpeak() && ps.length;
@@ -365,6 +365,7 @@ async function showStory(sel, { root, after }) {
       <div class="story-tools">${voice ? '<button type="button" class="btn btn-coral" id="playAll">🎧 استمع للقصة كاملة</button>' : ''}
         <p class="note">اضغط على أي كلمة لتسمع لفظها وتشوف معناها بالعربي.</p>
         ${hasTr ? '<label class="trsw"><input type="checkbox" id="trOn"> اعرض الترجمة تحت كل صفحة</label>' : ''}</div></div>
+    ${it && it.cover && !ps.some(p => imgUrl(p.image)) ? `<div class="spic scov-top"><img src="${esc(it.cover)}" alt="${esc('صورة قصة ' + st.title)}" width="1200" height="900"></div>` : ''}
     ${wl.length ? `<details class="kvocab"><summary><b>${AR(wl.length)}</b> كلمات مهمة بالقصة</summary><ul>${wl.map(w => `<li><button type="button" class="w kw" data-w="${esc(w)}" data-m="${esc(words[w])}" dir="ltr">${esc(w)}</button><span>${esc(words[w])}</span></li>`).join('')}</ul></details>` : ''}
     ${ps.length ? ps.map((p, i) => `<article class="spage" id="p${i}">
       <div class="stxt"><span class="pn">${AR(String(i + 1).padStart(2, '0'))}</span><p class="en" dir="ltr" lang="en">${storyText(p.text, words)}</p>${String(p.translation || '').trim() ? `<p class="tr hidden">${esc(p.translation)}</p>` : ''}${voice ? `<button type="button" class="btn btn-line btn-sm pplay" data-p="${i}">🔊 استمع لهالصفحة</button>` : ''}</div>
