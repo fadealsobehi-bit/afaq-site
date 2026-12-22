@@ -366,7 +366,7 @@ input,select,textarea{font-size:16px!important}
   <div class="wrap sp" style="position: relative; align-items: start">
     <div class="rv">
       <span style="display: inline-block; background: #EDE9FE; color: #5B21B6; font-weight: 800; font-size: 15px; padding: 4px 16px; border-radius: 999px; margin-bottom: 12px">السعر</span>
-      <h2 class="h2" style="margin: 0 0 10px; font-size: 40px; font-weight: 900"><bdi>$99</bdi> بدل <s style="color: #8A93B8; font-weight: 700"><bdi>$199</bdi></s></h2>
+      <h2 class="h2" style="margin: 0 0 10px; font-size: 40px; font-weight: 900" data-usd="99"><bdi>$99</bdi> بدل <s style="color: #8A93B8; font-weight: 700"><bdi>$199</bdi></s></h2>
       <p style="margin: 0 0 18px; color: #566083">للكورس كامل، يعني أقل من <bdi>$10</bdi> للجلسة، وبتشمل الجلسات والتطبيق والمتابعة.</p>
       <div style="display: flex; flex-direction: column; gap: 10px; font-weight: 700">
         <span style="display: flex; gap: 10px"><b style="color: #0C7A7E">✓</b><span>١٠ جلسات مباشرة على <bdi>Google Meet</bdi> خلال خمس أسابيع</span></span>
@@ -733,6 +733,7 @@ mountDC(Component, document.getElementById('tpl'), document.getElementById('app'
 </script>
 <noscript><p style="padding:24px;text-align:center">فعّل JavaScript لتشوف الصفحة، أو راسلنا على واتساب: +962 79 689 4302</p></noscript>
 <script>(function(){var P=["اكتبلي بوست عن مطعمي بلهجة شامية", "اعملي صورة لفنجان قهوة على طاولة خشب", "رتّبلي عرض تقديمي عن مشروعي بخمس شرائح", "ساعدني أعمل لعبة بسيطة بتشتغل بالمتصفح"];var i=0,j=0,del=false;function tick(){var el=document.getElementById("aiq-t");if(!el){return setTimeout(tick,300);}var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;if(rm){el.textContent=P[0];return;}var s=P[i];if(!del){j++;el.textContent=s.slice(0,j);if(j>=s.length){del=true;return setTimeout(tick,1800);}return setTimeout(tick,55);}j--;el.textContent=s.slice(0,j);if(j<=0){del=false;i=(i+1)%P.length;return setTimeout(tick,400);}setTimeout(tick,22);}tick();})();</script>
+<script src="/geo-price.js?v=20261222a" defer></script>
 </body>
 </html>
 <!-- lp-audit-2 -->

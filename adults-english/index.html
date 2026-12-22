@@ -356,7 +356,7 @@ input,select,textarea{font-size:16px!important}
   <div class="wrap sp" style="position: relative; align-items: start">
     <div class="rv">
       <span style="display: inline-block; background: #DCFCE7; color: #14532D; font-weight: 800; font-size: 15px; padding: 4px 16px; border-radius: 999px; margin-bottom: 12px">السعر</span>
-      <h2 class="h2" style="margin: 0 0 10px; font-size: 40px; font-weight: 900"><bdi>$150</bdi> للبرنامج<span style="display: block; font-size: 0.55em; font-weight: 800; color: #166534; margin-top: 8px">وبالأردن بـ ٩٠ دينار</span></h2>
+      <h2 class="h2" style="margin: 0 0 10px; font-size: 40px; font-weight: 900" data-usd="150" data-jod="90" data-jo-note><bdi>$150</bdi> للبرنامج<span style="display: block; font-size: 0.55em; font-weight: 800; color: #166534; margin-top: 8px">وبالأردن بـ ٩٠ دينار</span></h2>
       <p style="margin: 0 0 18px; color: #566083">للبرنامج كامل، ١٥ حصة مباشرة خلال شهرين، ساعة ونص للحصة. يعني ٢٢ ساعة ونص حكي مباشر، والحصة بتطلع بـ<bdi>$10</bdi> (وبالأردن ٦ دنانير).</p>
       <div style="display: flex; flex-direction: column; gap: 10px; font-weight: 700">
         <span style="display: flex; gap: 10px"><b style="color: #0C7A7E">✓</b><span>١٥ حصة مباشرة على زوم خلال شهرين، ساعة ونص للحصة</span></span>
@@ -734,6 +734,7 @@ mountDC(Component, document.getElementById('tpl'), document.getElementById('app'
 </script>
 <noscript><p style="padding:24px;text-align:center">فعّل JavaScript لتشوف الصفحة، أو راسلنا على واتساب: <bdi dir="ltr">+962 79 689 4302</bdi></p></noscript>
 <script>(function(){var D=[["Where are you from?", "I'm from Homs, but I live in Amman now."], ["What do you do?", "I'm a teacher, and I love my job."], ["What do you think about online learning?", "I think it's easy, but you need to practice."], ["What did you do last weekend?", "I visited my family and we cooked together."]],i=0;function el(c,t){var e=document.createElement("div");e.className=c;if(t)e.textContent=t;return e;}function show(){var box=document.getElementById("dlg");if(!box){return setTimeout(show,300);}var p=D[i],rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;box.innerHTML="";box.appendChild(el("dq",p[0]));if(rm){box.appendChild(el("da",p[1]));return;}var t=el("dt");t.innerHTML="<i></i><i></i><i></i>";setTimeout(function(){box.appendChild(t);},700);setTimeout(function(){t.remove();box.appendChild(el("da",p[1]));i=(i+1)%D.length;setTimeout(show,2800);},2000);}show();})();</script>
+<script src="/geo-price.js?v=20261222a" defer></script>
 </body>
 </html>
 <!-- lp-audit-2 -->

@@ -446,3 +446,6 @@ async function showStory(sel, { root, after }) {
   addEventListener('pagehide', () => speechSynthesis.cancel());
   if (window.fbq) fbq('track', 'ViewContent', { content_name: st.title, content_category: 'story' });
 }
+
+/* السعر بعملة بلد الزائر (تقريبي) */
+(function () { var s = document.createElement('script'); s.src = '/geo-price.js?v=20261222a'; s.async = true; document.head.appendChild(s); })();

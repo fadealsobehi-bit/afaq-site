@@ -357,7 +357,7 @@ body{background:#F5FAFF!important}header{background:rgba(255,255,255,.94)!import
   <div class="wrap sp" style="position: relative; align-items: start">
     <div class="rv">
       <span style="display: inline-block; background: #E0F2FE; color: #075985; font-weight: 800; font-size: 15px; padding: 4px 16px; border-radius: 999px; margin-bottom: 12px">السعر</span>
-      <h2 class="h2" style="margin: 0 0 10px; font-size: 40px; font-weight: 900"><bdi>$100</bdi> للمستوى</h2>
+      <h2 class="h2" style="margin: 0 0 10px; font-size: 40px; font-weight: 900" data-usd="100" data-jod="70" data-jo-note><bdi>$100</bdi> للمستوى</h2>
       <p style="margin: 0 0 18px; color: #566083">للمستوى كامل، ١٥ حصة خلال شهرين، يعني أقل من <bdi>$7</bdi> للحصة. هاد السعر للأهل من خارج الأردن، وبالأردن المستوى بـ ٧٠ دينار.</p>
       <div style="display: flex; flex-direction: column; gap: 10px; font-weight: 700">
         <span style="display: flex; gap: 10px"><b style="color: #0C7A7E">✓</b><span>١٥ حصة مباشرة على زوم خلال شهرين، ٦٠ دقيقة للحصة</span></span>
@@ -728,6 +728,7 @@ mountDC(Component, document.getElementById('tpl'), document.getElementById('app'
 </script>
 <noscript><p style="padding:24px;text-align:center">فعّل JavaScript لتشوف الصفحة، أو راسلنا على واتساب: +962 79 689 4302</p></noscript>
 <script>(function(){var W=[["s", "a", "t"], ["c", "a", "t"], ["d", "o", "g"], ["s", "u", "n"], ["f", "i", "sh"]],K=["#0284C7","#F2B33D","#33B7BA","#7C3AED"],i=0;function show(){var L=document.getElementById("phx-l"),eq=document.getElementById("phx-eq"),w=document.getElementById("phx-w");if(!L){return setTimeout(show,300);}var p=W[i],rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;L.innerHTML="";eq.style.opacity=0;w.style.opacity=0;w.textContent=p.join("");function tile(k){var t=document.createElement("span");t.className="phx-t";t.style.background=K[k%K.length];if(K[k%K.length]=="#F2B33D")t.style.color="#0B1020";t.textContent=p[k];L.appendChild(t);}if(rm){for(var k=0;k<p.length;k++)tile(k);eq.style.opacity=1;w.style.opacity=1;return;}var k=0;(function step(){if(k<p.length){tile(k++);return setTimeout(step,650);}eq.style.opacity=1;w.style.opacity=1;i=(i+1)%W.length;setTimeout(show,2200);})();}show();})();</script>
+<script src="/geo-price.js?v=20261222a" defer></script>
 </body>
 </html>
 <!-- lp-audit-2 -->
