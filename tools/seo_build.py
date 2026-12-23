@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SEO build for afaqacademy.xyz (static site).
+"""SEO build for afaqskills.com (static site).
 
 Rewrites the SEO part of every page's <head> (title, description, canonical,
 Open Graph / Twitter tags, JSON-LD) and regenerates sitemap.xml and llms.txt.
@@ -21,7 +21,7 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = 'https://afaqacademy.xyz'
+SITE = 'https://afaqskills.com'
 BRAND = 'آفاق رقمية'
 SUFFIX = ' | ' + BRAND
 OG_IMAGE = SITE + '/og-image.jpg'

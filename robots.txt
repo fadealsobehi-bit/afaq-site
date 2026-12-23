@@ -1,7 +1,7 @@
-# آفاق رقمية - afaqacademy.xyz
+# آفاق رقمية - afaqskills.com
 # Search engines and AI assistants (Googlebot, Bingbot, GPTBot, OAI-SearchBot,
 # ChatGPT-User, ClaudeBot, PerplexityBot) may crawl everything.
 User-agent: *
 Allow: /
 
-Sitemap: https://afaqacademy.xyz/sitemap.xml
+Sitemap: https://afaqskills.com/sitemap.xml
