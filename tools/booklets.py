@@ -15,10 +15,10 @@ track = analytics track (en/ai/dt/mk/gen).
 SUFFIX = ' | آفاق رقمية'
 
 TRACK_NAMES = {
-    'en': ('١ الإنجليزي', '/english/', 'trk-1'),
-    'ai': ('٢ الذكاء الاصطناعي', '/ai/', 'trk-2'),
-    'dt': ('٣ المعلم الرقمي', '/teacher/', 'trk-3'),
-    'mk': ('٤ التسويق', '/marketing/', 'trk-4'),
+    'en': ('١ · الإنجليزي', '/english/', 'trk-1'),
+    'ai': ('٢ · الذكاء الاصطناعي', '/ai/', 'trk-2'),
+    'dt': ('٣ · المعلم الرقمي', '/teacher/', 'trk-3'),
+    'mk': ('٤ · التسويق', '/marketing/', 'trk-4'),
     'gen': ('الأربعة مسارات', '/', ''),
 }
 

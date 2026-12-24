@@ -3,5 +3,8 @@
 # ChatGPT-User, ClaudeBot, PerplexityBot) may crawl everything.
 User-agent: *
 Allow: /
+# ملفات الكتيبات PDF بتنحمّل من صفحاتها بعد الفورم (/free/<slug>/ مفهرسة، الملف نفسه لأ)
+Disallow: /free/*.pdf$
+Disallow: /booklets/
 
 Sitemap: https://afaqskills.com/sitemap.xml
