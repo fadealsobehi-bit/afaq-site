@@ -215,7 +215,7 @@ $('#f-lead').onsubmit = async e => {
   btn.disabled = true;
   const msg = `اختبار المستوى: ${R.t}/30 | قواعد ${S.grammar}/10 | مفردات ${S.vocab}/10 | قراءة ${S.reading}/5 | استماع ${S.listening}/5 | ${R.L.t}`;
   try {
-    await api('/leads', { method: 'POST', body: { name, whatsapp: f.whatsapp, email: f.email, website: f.website, consent: true, interest: R.title || 'اختبار المستوى', message: msg + ' | وضعي: ' + f.who + ' | أهم شي: ' + f.goal, source: 'level-test', utm: utmString() } });
+    await api('/leads', { method: 'POST', body: { name, whatsapp: f.whatsapp, email: f.email, website: f.website, consent: true, interest: R.title || 'اختبار المستوى', goal: f.goal, message: msg + ' | وضعي: ' + f.who + ' | أهم شي: ' + f.goal, source: 'level-test', utm: utmString() } });
     try { localStorage.setItem('afaq-lead', JSON.stringify({ name, email: f.email, whatsapp: f.whatsapp })); } catch { /* تجاهل */ }
     if (window.fbq) fbq('track', 'Lead', { content_name: 'level-test' });
     if (window.afaqTrack) afaqTrack('generate_lead', { track: 'en', course: 'EN-A', source: 'level-test', level: R && R.L ? R.L.k : undefined });

@@ -261,25 +261,30 @@ def home_block():
 </section>'''
 
 
+def keep_head(old, out):
+    """Carry over what seo_build wrote last time (SEO block, shared head scripts), so a rebuild alone changes nothing."""
+    m = re.search(r'<title>.*?</title>\n<!-- seo:start -->.*?<!-- seo:end -->', old, flags=re.S)
+    if m:
+        out = re.sub(r'<title>.*?</title>\n<!-- seo:start -->.*?<!-- seo:end -->', lambda _: m.group(0), out, count=1, flags=re.S)
+    tags = re.findall(r'\n<script src="/(?:analytics|vfacade)\.js\?v=[^"]*" defer></script>', old.partition('</head>')[0])
+    if tags:
+        out = out.replace('\n</head>', ''.join(tags) + '\n</head>', 1)
+    return out
+
+
 def main():
     for b in BOOKLETS:
         d = os.path.join(ROOT, 'free', b['slug'])
         os.makedirs(d, exist_ok=True)
         fp = os.path.join(d, 'index.html')
         out = booklet_page(b)
-        # keep the SEO block seo_build wrote last time, so a rebuild alone changes nothing
+        # keep what seo_build wrote last time, so a rebuild alone changes nothing
         if os.path.isfile(fp):
-            old = open(fp, encoding='utf-8').read()
-            m = re.search(r'<title>.*?</title>\n<!-- seo:start -->.*?<!-- seo:end -->', old, flags=re.S)
-            if m:
-                out = re.sub(r'<title>.*?</title>\n<!-- seo:start -->.*?<!-- seo:end -->', lambda _: m.group(0), out, count=1, flags=re.S)
+            out = keep_head(open(fp, encoding='utf-8').read(), out)
         open(fp, 'w', encoding='utf-8').write(out)
     fp = os.path.join(ROOT, 'resources/index.html')
     out = hub()
-    old = open(fp, encoding='utf-8').read()
-    m = re.search(r'<title>.*?</title>\n<!-- seo:start -->.*?<!-- seo:end -->', old, flags=re.S)
-    if m:
-        out = re.sub(r'<title>.*?</title>\n<!-- seo:start -->.*?<!-- seo:end -->', lambda _: m.group(0), out, count=1, flags=re.S)
+    out = keep_head(open(fp, encoding='utf-8').read(), out)
     open(fp, 'w', encoding='utf-8').write(out)
     for path, slugs in (('english/index.html', ['kids-english-at-home', 'english-30-days']),
                         ('ai/index.html', ['ai-4-questions']), ('teacher/index.html', ['what-to-teach-online']),
