@@ -48,7 +48,7 @@ def kick(b):
     name, _, cls = TRACK_NAMES[b['track']]
     word = 'صفحات' if b['pages'] <= 10 else 'صفحة'
     k = f'kick trk {cls}' if cls else 'kick'
-    return f'<span class="{k}">{e(b["kind"])} · {str(b["pages"]).translate(AR)} {word}</span>'
+    return f'<span class="{k}">{e(b["kind"])}، {str(b["pages"]).translate(AR)} {word}</span>'
 
 
 def card(b, lazy=True):
