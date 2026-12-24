@@ -86,8 +86,10 @@ def measure(page):
                 row['tp_load'].add(re.sub(r'^https?://([^/]+).*$', r'\1', href))
         elif 'rel="preload"' in tag and 'as="font"' in tag:
             pass  # counted with the fonts below
-    if 'fonts.css' in s:
+    if 'fonts.css' in s or 'fonts-lp.css' in s:
         files = fonts_for(css_text)
+        if 'fonts-lp.css' in s:  # landing pages: 500-900 only
+            files = [f for f in files if not f.endswith('-400.woff2')]
         row['fonts'] += sum(os.path.getsize(f) for f in files)
     if 'fonts.googleapis.com/css' in s:
         row['tp_load'].add('fonts.gstatic.com')
