@@ -27,7 +27,8 @@
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="style.css?v=20261224b">
 <link rel="icon" type="image/png" href="/favicon.png"><script src="/preview.js"></script>
-<script src="/analytics.js?v=b2b15130" defer></script></head>
+<script src="/analytics.js?v=b2b15130" defer></script>
+<script src="/vfacade.js?v=e0dfcaf0" defer></script></head>
 <body>
 <header class="top"><div class="wrap nav"><a href="index.html" class="brand"><img src="logo-88.webp" alt="" width="44" height="44">آفاق رقمية</a><nav class="menu" aria-label="التنقل الرئيسي"><a href="english/">١ الإنجليزي</a><a href="ai/">٢ الذكاء الاصطناعي</a><a href="teacher/">٣ المعلم الرقمي</a><a href="marketing/">٤ التسويق</a><a href="resources/">المكتبة</a><a href="blog/">المقالات</a><a href="about.html">من نحن</a></nav></div></header>
 <main>
@@ -40,6 +41,7 @@
   <section class="sec" style="padding-top:24px"><div class="wrap">
     <div class="asmt">
       <div>
+      <div id="v04" style="margin:0 0 20px"><div style="position: relative; width: 100%; max-width: 320px; aspect-ratio: 1 / 1; margin: 0 auto; border-radius: 20px; overflow: hidden; background: #0B1020; box-shadow: 0 18px 40px -24px rgba(11,16,32,0.55)"><img class="vfp" src="/media/v/V04.webp" alt="" width="640" height="640" loading="lazy" decoding="async"><iframe data-src="https://player.vimeo.com/video/1257826574?muted=1&amp;autoplay=1&amp;loop=1&amp;playsinline=1&amp;controls=0&amp;title=0&amp;byline=0&amp;portrait=0&amp;dnt=1" data-sound title="فيديو: تقييم مستوى الإنجليزي لطفلك" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0"></iframe></div></div>
       <form id="lf" class="cform" novalidate onsubmit="return false">
         <label class="field">الاسم<input name="name" autocomplete="name" required maxlength="80"></label>
         <label class="field">البريد الإلكتروني<input name="email" type="email" dir="ltr" inputmode="email" autocomplete="email" placeholder="name@example.com" required maxlength="120"></label>
@@ -56,6 +58,7 @@
         <p class="muted form-note">بنتواصل معك على واتساب بخصوص طلبك، وبنحمي بياناتك حسب سياسة الخصوصية.</p>
       </form>
       <div id="done" class="notice hidden" role="status"></div>
+      <div id="v02" class="hidden"><div style="position: relative; width: 100%; max-width: 320px; aspect-ratio: 1 / 1; margin: 16px auto 0; border-radius: 20px; overflow: hidden; background: #0B1020; box-shadow: 0 18px 40px -24px rgba(11,16,32,0.55)"><img class="vfp" src="/media/v/V02.webp" alt="" width="640" height="640" loading="lazy" decoding="async"><iframe data-src="https://player.vimeo.com/video/1257826573?muted=1&amp;autoplay=1&amp;loop=1&amp;playsinline=1&amp;controls=0&amp;title=0&amp;byline=0&amp;portrait=0&amp;dnt=1" data-sound title="فيديو: خطوة أخيرة، ابعت رسالتك على واتساب" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0"></iframe></div></div>
       </div>
       <aside class="nextsteps" id="nextsteps" aria-labelledby="nsT">
         <h2 id="nsT">شو بصير بعد ما ترسل؟</h2>
@@ -82,6 +85,8 @@ const ME0 = initHeader();
   const waitlist = sp.get('w') === '1';
   if (sp.get('r') === '1') { document.querySelector('h1').textContent = 'سجّل' + (t ? ' بـ ' + t : ' ببرنامج'); document.querySelector('.page-hero p').textContent = 'عبّي بياناتك وبنتواصل معك على واتساب خلال ٢٤ ساعة لنأكد المستوى والموعد وطريقة الدفع.'; $('#send').textContent = 'أرسل طلب التسجيل'; }
   if (waitlist) $('#nextsteps').classList.add('hidden');
+  // فيديو تقييم الطفل (V04): بس لصفحة التقييم العادية أو تسجيل كورس الأطفال
+  if (waitlist || (sp.get('r') === '1' && !/الأطفال/.test(t))) $('#v04').classList.add('hidden');
   if (waitlist) { document.querySelector('h1').textContent = 'سجّل اهتمامك بالنسخة المسجّلة'; document.querySelector('.page-hero p').textContent = 'اترك بياناتك وبنخبرك أول ما تنزل النسخة المسجّلة.'; $('#send').textContent = 'سجّلني بقائمة الانتظار'; }
   // لو البيانات ما وصلت، الفورم لازم يضل شغّال
   const [cR, kR, sR] = await Promise.allSettled([api('/courses'), api('/categories'), api('/site')]);
@@ -116,9 +121,10 @@ const ME0 = initHeader();
       try { localStorage.setItem('afaq-lead', JSON.stringify({ name: f.name, email: f.email, whatsapp: f.whatsapp })); } catch { /* تجاهل */ }
       if (window.fbq) fbq('track', 'Lead');
       if (window.afaqTrack) afaqTrack('generate_lead', { track: 'en', course: /ابن|بنت|طفل/.test(f.who || '') ? 'EN-K' : 'EN-A', source: sp.get('r') === '1' ? 'registration' : waitlist ? 'waitlist' : 'assessment' });
-      $('#lf').classList.add('hidden'); $('#nextsteps').classList.add('hidden');
+      $('#lf').classList.add('hidden'); $('#nextsteps').classList.add('hidden'); $('#v04').classList.add('hidden');
       const d = $('#done'); d.classList.remove('hidden');
       d.setAttribute('tabindex', '-1'); d.focus();
+      $('#v02').classList.remove('hidden');
       d.innerHTML = `<b>وصلنا طلبك، شكراً ${esc(f.name)}.</b><br>${sp.get('r') === '1' ? 'رح نتواصل معك على واتساب خلال ٢٤ ساعة لنأكد المستوى والموعد.' : waitlist ? 'رح نخبرك على واتساب أول ما تنزل النسخة المسجّلة.' : 'رح نتواصل معك على واتساب خلال ٢٤ ساعة لتحديد موعد التقييم.'}`
         + (wa ? `<p style="margin-top:14px"><a class="btn btn-line" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent('أهلاً، أنا ' + f.name + (sp.get('r') === '1' ? '. أرسلت طلب تسجيل من الموقع' : waitlist ? '. سجّلت بقائمة الانتظار من الموقع' : '. حجزت تقييم مستوى من الموقع') + (f.interest ? ' (' + f.interest + ')' : ''))}">أو راسلنا مباشرة على واتساب</a></p>` : '');
     } catch (x) { err.textContent = x.message; err.classList.remove('hidden'); btn.disabled = false; btn.textContent = label; const bad = /بريد/.test(x.message) ? F.email : /واتساب/.test(x.message) ? F.whatsapp : /اسمك/.test(x.message) ? F.name : null; if (bad) { bad.setAttribute('aria-invalid', 'true'); bad.focus(); } }

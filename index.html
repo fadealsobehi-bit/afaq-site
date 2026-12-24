@@ -142,10 +142,10 @@
 <section class="sec" id="intro" hidden>
   <div class="wrap">
     <div class="vwrap">
-      <button type="button" class="vposter" id="vplay" aria-label="شغّل الفيديو التعريفي عن آفاق رقمية">
+      <button type="button" class="vposter" id="vplay" aria-label="شغّل الفيديو: آفاق بتعلّم ١ ٢ ٣ ٤">
         <img id="vthumb" alt="" width="1280" height="720" hidden>
         <span class="vbtn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 20 12 8 19 8 5"/></svg></span>
-        <span class="vcap">تعرّف على آفاق رقمية<small id="vdur"></small></span>
+        <span class="vcap">شوف بنص دقيقة: بتعلّم ١ ٢ ٣ ٤</span>
       </button>
     </div>
   </div>
@@ -227,13 +227,13 @@ initHeader();
     if (site.video && site.video.id) {
       const v = site.video; $('#intro').hidden = false;
       if (v.thumb) { const t = $('#vthumb'); t.src = v.thumb; t.hidden = false; }
-      if (v.duration) $('#vdur').textContent = ' (' + AR(v.duration) + ' ثانية)';
       $('#vplay').onclick = () => {
         const f = document.createElement('iframe');
-        f.src = 'https://player.vimeo.com/video/' + v.id + '?autoplay=1&title=0&byline=0&portrait=0&dnt=1' + (v.h ? '&h=' + v.h : '');
-        f.allow = 'autoplay; fullscreen; picture-in-picture'; f.allowFullscreen = true; f.title = 'فيديو تعريفي عن آفاق رقمية';
+        f.src = 'https://player.vimeo.com/video/' + v.id + '?title=0&byline=0&portrait=0&playsinline=1&autoplay=1&dnt=1' + (v.h ? '&h=' + v.h : '');
+        f.allow = 'autoplay; fullscreen; picture-in-picture'; f.allowFullscreen = true; f.title = 'فيديو: آفاق بتعلّم ١ ٢ ٣ ٤';
         f.referrerPolicy = 'strict-origin-when-cross-origin';
         $('.vwrap').replaceChildren(f);
+        if (window.afaqTrack) afaqTrack('video_play', { video: v.id, mode: 'tap' });
       };
     }
   } catch { /* بدون فيديو */ }
