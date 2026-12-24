@@ -562,4 +562,4 @@ async function showStory(sel, { root, after }) {
 }
 
 /* السعر بعملة بلد الزائر (تقريبي) */
-(function () { var s = document.createElement('script'); s.src = '/geo-price.js?v=20261224a'; s.async = true; document.head.appendChild(s); })();
+(function () { var s = document.createElement('script'); s.src = '/geo-price.js?v=20261224b'; s.async = true; document.head.appendChild(s); })();
