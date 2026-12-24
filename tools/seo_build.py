@@ -394,6 +394,11 @@ block = head_block(prog_title, prog_desc, '')
 block = block.replace('<!-- seo:end -->', script + '\n<!-- seo:end -->')
 apply('program.html', prog_title, block)
 
+# ---- landing pages: hand-written <head>s (this script never edits them), listed in the sitemap only
+LANDING = ['kids-english', 'adults-english', 'ai-basics', 'digital-teacher', 'ialanak-yabee', 'ads-from-zero']
+for slug in LANDING:
+    sitemap.append((SITE + '/' + slug + '/', git_date(slug + '/index.html'), '0.9'))
+
 # ---- sitemap.xml
 seen, rows = set(), []
 for loc, lastmod, prio in sitemap:
