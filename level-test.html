@@ -203,8 +203,8 @@ async function result() {
   if (window.afaqTrack) afaqTrack('level_test_complete', { track: 'en', course: 'EN-A', level: L.k, score: t });
 }
 // زر واتساب بآخر الاختبار: لرقم الأكاديمية (api/site.json، ونفس رقم الفوتر احتياط)، ومعه المستوى والكورس المقترح
-const WA_TEAM = () => String((SITE.contact || {}).whatsapp || '962796894302').replace(/\D/g, '');
-function setWa() { const a = $('#r-wa'); if (a && R) a.href = 'https://wa.me/' + WA_TEAM() + '?text=' + encodeURIComponent(R.waMsg || ''); }
+const LT_WA = () => String((SITE.contact || {}).whatsapp || '962796894302').replace(/\D/g, '');
+function setWa() { const a = $('#r-wa'); if (a && R) a.href = 'https://wa.me/' + LT_WA() + '?text=' + encodeURIComponent(R.waMsg || ''); }
 $('#r-wa').addEventListener('click', () => { setWa(); if (window.fbq) fbq('track', 'Contact', { content_name: 'level-test' }); });
 const a01 = document.getElementById('a01'); if (a01 && a01.getAttribute('src')) a01.hidden = false;
 liveFix($('#f-lead'));
