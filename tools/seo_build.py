@@ -44,7 +44,7 @@ ORG_FULL = {
     'url': SITE + '/',
     'logo': {'@type': 'ImageObject', 'url': SITE + '/logo.png', 'width': 192, 'height': 192},
     'image': OG_IMAGE,
-    'description': 'أكاديمية أونلاين تقدّم كورسات إنجليزي مباشرة على زوم بمجموعات صغيرة للأطفال من ٦ إلى ١٣ سنة وللكبار، وكورس المعلّم الرقمي للتدريس أونلاين، وقصصاً مصورة بالإنجليزي للأطفال تُقرأ أونلاين.',
+    'description': 'أكاديمية أونلاين بتعلّم ٤ مسارات: الإنجليزي للأطفال من ٦ إلى ١٣ سنة وللكبار بحصص مباشرة ومجموعات صغيرة، والذكاء الاصطناعي من الصفر، والمعلّم الرقمي للتدريس أونلاين، والتسويق والإعلانات الممولة على فيسبوك وإنستغرام.',
     'foundingDate': '2024',
     'founder': {'@type': 'Person', 'name': site['instructor']['name']},
     'sameAs': SAME_AS,
@@ -61,9 +61,22 @@ WEBSITE = {'@type': 'WebSite', '@id': WEB_ID, 'url': SITE + '/', 'name': BRAND,
 # ---------------------------------------------------------------- pages
 # path -> title, description, url path ('' = skip canonical), sitemap priority
 PAGES = {
-    'index.html': ('كورس إنجليزي أونلاين للأطفال والكبار' + SUFFIX,
-                   'حصص إنجليزي مباشرة على زوم بمجموعات صغيرة (٦ إلى ٨ أطفال، و٦ إلى ٩ للكبار)، للأطفال من ٦ إلى ١٣ سنة وللكبار من الصفر للمحادثة. تقييم مستوى قبل التسجيل.',
+    'index.html': ('آفاق رقمية: إنجليزي، ذكاء اصطناعي، معلم رقمي وتسويق أونلاين',
+                   'أكاديمية آفاق رقمية بتعلّم ١ ٢ ٣ ٤: إنجليزي لابنك وإلك، ذكاء اصطناعي، معلم رقمي، وتسويق وإعلانات. من الصفر، بالترتيب، وبإيدك، ومعك مجتمع بعد الكورس.',
                    '/', '1.0'),
+    # the four track hubs (70-seo §٣): «بتعلّم ١ ٢ ٣ ٤»
+    'english/index.html': ('كورسات إنجليزي أونلاين للأطفال والكبار' + SUFFIX,
+                           'إنجليزي أونلاين بحصص مباشرة ومجموعات صغيرة: للأطفال من ٦ لـ ١٣ سنة وللكبار من ١٥ وفوق. تقييم مستوى بالأول، وحكي إنجليزي بكل حصة.',
+                           '/english/', '0.9'),
+    'ai/index.html': ('تعلّم الذكاء الاصطناعي من الصفر وبالترتيب' + SUFFIX,
+                      'تعلّم الذكاء الاصطناعي من الصفر وبالترتيب: كتابة الأوامر، الصور والفيديو والصوت، العروض والمواقع، ووين تنشر شغلك. كورس لايف مع مدرّب ومجتمع واتساب.',
+                      '/ai/', '0.9'),
+    'teacher/index.html': ('المعلم الرقمي: علّم أونلاين وحوّل علمك لكورس' + SUFFIX,
+                           'للمعلمين والمدربين: كيف تنقل تعليمك للأونلاين، تحوّل مادتك لعرض، تبني اسمك ومحتواك، وتوصل لطلاب. كورس لايف ١٠ جلسات بشهر، ومعه مجتمع واتساب.',
+                           '/teacher/', '0.9'),
+    'marketing/index.html': ('كورسات التسويق وإعلانات فيسبوك وإنستغرام' + SUFFIX,
+                             'تعلّم الإعلانات الممولة على فيسبوك وإنستغرام (Meta Ads) من الصفر: تعرف زبونك، تكتب إعلانك، تبني حملتك، وتقرأ أرقامك. كورس لايف أو ماستر كلاس مسجّل.',
+                             '/marketing/', '0.9'),
     'courses.html': ('دورات إنجليزي أونلاين للأطفال والكبار' + SUFFIX,
                      'كل برامج آفاق رقمية: مستويات إنجليزي الأطفال ونادي المحادثة، وكورس التأسيس والمحادثة للكبار، وكورس المعلّم الرقمي. حصص مباشرة على زوم.',
                      '/courses.html', '0.9'),
@@ -103,6 +116,14 @@ PAGES = {
     'resources/index.html': ('كتيبات إنجليزي PDF للتحميل' + SUFFIX,
                              'كتيبات وخطط وقوالب PDF للتحميل من آفاق رقمية: خطة ٣٠ يوم لتعليم طفلك الإنجليزي بالبيت، وعادات يومية للكبار، وقالب للمعلّمين.',
                              '/resources/', '0.5'),
+}
+# track hubs: name in the breadcrumb + the landing pages each one lists (only courses that have a page)
+HUBS = {
+    'english/index.html': ('الإنجليزي', [('English for Kids', '/kids-english/'), ('احكي إنجليزي', '/adults-english/')]),
+    'ai/index.html': ('الذكاء الاصطناعي', [('الذكاء الاصطناعي من الصفر', '/ai-basics/')]),
+    'teacher/index.html': ('المعلم الرقمي', [('كن معلم رقمي', '/digital-teacher/')]),
+    'marketing/index.html': ('التسويق والإعلانات', [('إعلانك يبيع', '/ialanak-yabee/'),
+                                                    ('ماستر كلاس: الإعلانات الممولة من الصفر', '/ads-from-zero/')]),
 }
 # pages that must stay out of the index (kept crawlable so the tag is seen)
 NOINDEX = {
@@ -275,6 +296,13 @@ for path, (title, desc, url, prio) in PAGES.items():
         graph += [ORG_FULL, WEBSITE]
     elif path == 'about.html':
         graph += [ORG_FULL, {'@type': 'AboutPage', 'url': SITE + url, 'name': title, 'about': {'@id': ORG_ID}, 'inLanguage': 'ar'}]
+    elif path in HUBS:
+        name, items = HUBS[path]
+        graph += [{'@type': 'CollectionPage', 'url': SITE + url, 'name': title.replace(SUFFIX, ''), 'inLanguage': 'ar',
+                   'isPartOf': {'@id': WEB_ID}, 'publisher': {'@id': ORG_ID},
+                   'mainEntity': {'@type': 'ItemList', 'itemListElement': [
+                       {'@type': 'ListItem', 'position': i + 1, 'name': n, 'url': SITE + u} for i, (n, u) in enumerate(items)]}},
+                  crumbs([('الرئيسية', '/'), (name, url)])]
     elif path.startswith('blog/cat-') or path == 'blog/index.html':
         name = text(re.search(r'<h1>(.*?)</h1>', body).group(1))
         items = [('الرئيسية', '/'), ('المقالات', '/blog/')]
@@ -375,7 +403,8 @@ for slug, (title, desc) in COURSE_META.items():
             {'@type': 'Question', 'name': x['q'], 'acceptedAnswer': {'@type': 'Answer', 'text': x['a']}} for x in faq]})
     check_len('program ' + slug, title, desc)
     courses[slug] = {'t': title, 'd': desc, 'ld': {'@context': 'https://schema.org', '@graph': graph}}
-    sitemap.insert(2 + len(courses) - 1, (SITE + url.replace('&', '&amp;'), git_date(f'api/courses/{slug}.json'), '0.9'))
+    after = next(i for i, row in enumerate(sitemap) if row[0] == SITE + '/courses.html')  # programs right after the catalogue
+    sitemap.insert(after + len(courses), (SITE + url.replace('&', '&amp;'), git_date(f'api/courses/{slug}.json'), '0.9'))
 
 prog_title = 'كورسات إنجليزي أونلاين' + SUFFIX
 prog_desc = PAGES['courses.html'][1]
@@ -411,9 +440,20 @@ open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write(
 
 # ---- llms.txt (plain summary for AI assistants; facts only from the site's own files)
 lines = [f'# {BRAND} (AFAQ Academy)', '',
-         '> أكاديمية أونلاين: كورسات إنجليزي مباشرة على زوم بمجموعات صغيرة (٦ إلى ٩ طلاب) للأطفال من ٦ إلى ١٣ سنة وللكبار، '
-         'وكورس "المعلّم الرقمي" للتدريس أونلاين، وقصص إنجليزي مصورة للأطفال، واختبار مستوى. التسجيل عبر فورم الموقع أو واتساب.', '',
-         '## البرامج']
+         '> أكاديمية أونلاين بتعلّم ٤ مسارات ("بتعلّم ١ ٢ ٣ ٤"): ١ الإنجليزي للأطفال والكبار بحصص مباشرة على زوم ومجموعات صغيرة، '
+         '٢ الذكاء الاصطناعي من الصفر، ٣ المعلّم الرقمي للتدريس أونلاين، ٤ التسويق والإعلانات الممولة على فيسبوك وإنستغرام. '
+         'وفيها قصص إنجليزي مصورة واختبار مستوى. التسجيل عبر فورم صفحة كل كورس، والترتيب على واتساب.', '',
+         '## المسارات الأربعة']
+for hp, (hname, hitems) in HUBS.items():
+    lines.append(f'- [{PAGES[hp][0].replace(SUFFIX, "")}]({SITE}{PAGES[hp][2]}): {PAGES[hp][1]}')
+lines += ['', '## صفحات الكورسات']
+for slug in LANDING:
+    ls = open(os.path.join(ROOT, slug, 'index.html'), encoding='utf-8').read()
+    lt = re.search(r'<title>(.*?)</title>', ls, re.S)
+    ldsc = re.search(r'<meta name="description" content="(.*?)"', ls)
+    if lt and ldsc:
+        lines.append(f'- [{html.unescape(lt.group(1)).replace(SUFFIX, "").strip()}]({SITE}/{slug}/): {html.unescape(ldsc.group(1))}')
+lines += ['', '## تفاصيل البرامج']
 for slug, m in courses.items():
     c = m['ld']['@graph'][0]
     lines.append(f'- [{c["name"]}]({SITE}/program.html?c={slug}): {COURSE_META[slug][1]}')

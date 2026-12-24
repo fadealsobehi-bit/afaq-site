@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://afaqskills.com/</loc><lastmod>2026-12-24</lastmod><priority>1.0</priority></url>
+  <url><loc>https://afaqskills.com/english/</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
+  <url><loc>https://afaqskills.com/ai/</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
+  <url><loc>https://afaqskills.com/teacher/</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
+  <url><loc>https://afaqskills.com/marketing/</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
   <url><loc>https://afaqskills.com/courses.html</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
   <url><loc>https://afaqskills.com/program.html?c=kids-foundation-a0</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
   <url><loc>https://afaqskills.com/program.html?c=kids-level1-a0plus</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>

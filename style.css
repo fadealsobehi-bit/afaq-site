@@ -800,3 +800,63 @@ aside.cta-box.alt[aria-label="كتيب PDF"]{display:none}
 .scov-top{max-width:760px;margin:0 auto 22px;border-radius:22px;overflow:hidden}
 .scov-top img{width:100%;height:auto;display:block;aspect-ratio:4/3}
 .scov-lock{width:100%;max-width:520px;height:auto;border-radius:20px;display:block;margin:0 auto 16px}
+
+/* ===== خريطة آفاق: «بتعلّم ١ ٢ ٣ ٤» (الرئيسية وصفحات المسارات) ===== */
+.trk-1{--trk:#0369A1}.trk-2{--trk:#5B21B6}.trk-3{--trk:#C2410C}.trk-4{--trk:#B91C3C}
+.kick.trk{background:color-mix(in srgb,var(--trk) 12%,#fff);color:var(--trk)}
+.tracks{list-style:none;margin:26px 0 18px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tracks a{height:100%;display:flex;flex-direction:column;gap:6px;padding:18px;border:1px solid var(--line);border-top:5px solid var(--trk);border-radius:var(--r-md);background:var(--panel);box-shadow:var(--shadow);color:inherit;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.tracks a:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(11,16,32,.06),0 22px 44px -18px rgba(11,16,32,.24)}
+.tracks b{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--trk);color:#fff;font:900 22px/1 Tajawal}
+.tracks strong{font-size:21px;line-height:1.4}
+.tracks small{color:var(--muted);font-size:15px;line-height:1.6}
+.tracks .go{margin-top:auto}
+.go{color:var(--teal-ink);font-weight:800;font-size:16px}
+.doors{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:6px 0 4px}
+.doors>span{font-weight:800;color:var(--muted);font-size:16px}
+.doors a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:999px;border:2px solid var(--line);background:var(--panel);font-weight:800;font-size:17px}
+.doors a:hover{border-color:var(--teal);color:var(--teal-ink)}
+.pil{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.pil li{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);padding:22px;box-shadow:var(--shadow)}
+.pil b{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--trk,var(--teal));color:#fff;font:900 22px/1 Tajawal;margin-bottom:10px}
+.pil h3{font-size:20px;line-height:1.45}
+.pil p{color:var(--muted);font-size:16px;margin-top:4px;line-height:1.7}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.cgrid .catcard h3{font-size:24px}
+.cgrid .catcard .go{margin-top:auto}
+.cgrid .catcard .chips{margin:0}
+.door{margin-bottom:48px}
+.door:last-child{margin-bottom:0}
+.door>h3{font-size:clamp(24px,calc(18px + 1vw),30px);margin-bottom:4px}
+.door>p{color:var(--muted);margin-bottom:16px}
+.ladder{font-weight:800;color:var(--text)}
+.links-row{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:22px}
+.links-row a{color:var(--teal-ink);font-weight:800;text-decoration:underline;text-underline-offset:4px;padding:8px 0}
+.dark .links-row a{color:var(--teal-ink)}
+.story-map{max-width:46em;font-size:19px}
+.story-map a{color:var(--teal-ink);font-weight:800;text-decoration:underline;text-underline-offset:4px}
+.wa-fab.wait{visibility:hidden;opacity:0;pointer-events:none}
+.fgrid.f5{grid-template-columns:1.3fr repeat(4,1fr)}
+@media(max-width:1000px){.tracks{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.fgrid.f5{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){
+  .tracks{gap:10px;margin-top:20px}
+  .tracks a{padding:14px 12px}
+  .tracks b{width:34px;height:34px;font-size:19px}
+  .tracks strong{font-size:17px}
+  .tracks small{font-size:13.5px;line-height:1.55}
+  .tracks .go{display:none}
+  .doors a{flex:1 1 auto;justify-content:center;padding:0 14px;font-size:16px}
+  .doors>span{width:100%}
+  .cgrid{grid-template-columns:1fr}
+  .pil li{padding:18px}
+}
+@media(max-width:340px){.tracks{grid-template-columns:1fr}.fgrid.f5{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.tracks a{transition:none}.tracks a:hover{transform:none}}
+.hero .lead.short{margin:14px 0 0;max-width:34em}
+.hero .trustline{margin-top:10px}
+.ccard .kick{align-self:flex-start}
+.ccard h3{line-height:1.5}
+@media(min-width:901px) and (max-width:1100px){.hdr-cta{display:none}}
+.cgrid .catcard h4{font-size:24px;font-weight:900;line-height:1.4}
+@media(max-width:640px){.cgrid .catcard h4{font-size:21px}}

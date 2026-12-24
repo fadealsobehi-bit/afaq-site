@@ -37,10 +37,13 @@ const utmString = () => { try { return localStorage.getItem('afaq-utm') || ''; }
 // رابط داخلي آمن فقط (يمنع التحويل لمواقع خارجية)
 const safeNext = n => (n && /^[a-z0-9\-_.]+\.html(\?[^\s#]*)?$/i.test(n) ? n : 'index.html');
 
-const NAV = [
-  ['index.html', 'الرئيسية'], ['courses.html', 'البرامج'], ['level-test.html', 'اختبر مستواك'], ['blog/', 'المقالات'],
-  ['about.html', 'من نحن'], ['contact.html', 'تواصل معنا'],
-];
+// «بتعلّم ١ ٢ ٣ ٤»: المسارات الأربعة بالقائمة، وصفحات الهبوط بالفوتر
+const TRACKS = [['english/', '١ الإنجليزي'], ['ai/', '٢ الذكاء الاصطناعي'], ['teacher/', '٣ المعلم الرقمي'], ['marketing/', '٤ التسويق']];
+const NAV = [...TRACKS, ['blog/', 'المقالات'], ['about.html', 'من نحن']];
+const COURSES_NAV = [['kids-english/', 'English for Kids'], ['adults-english/', 'احكي إنجليزي'], ['ai-basics/', 'الذكاء الاصطناعي من الصفر'],
+  ['digital-teacher/', 'كن معلم رقمي'], ['ialanak-yabee/', 'إعلانك يبيع'], ['ads-from-zero/', 'ماستر كلاس الإعلانات الممولة']];
+// الرئيسية وصفحات المسارات: ما في زر تسجيل أو واتساب بأول ٣٠٪ من الصفحة
+const QUIET = ['index.html', 'english/', 'ai/', 'teacher/', 'marketing/'];
 // الاسم المختصر: الأول + الأخير (فادي خالد الصبيحي -> فادي الصبيحي)
 const shortName = n => { const p = String(n || '').replace(/[\[\]]/g, '').trim().split(/\s+/); return p.length > 2 ? p[0] + ' ' + p[p.length - 1] : p.join(' '); };
 const initial = n => String(n || '؟').replace(/[\[\]]/g, '').trim().charAt(0) || '؟';
@@ -72,7 +75,11 @@ async function initHeader() {
   ME = meR.status === 'fulfilled' ? meR.value.user : null;
   const CATS = catR.status === 'fulfilled' ? catR.value.categories : [];
   const SITE0 = siteR.status === 'fulfilled' ? siteR.value.site : {};
-  const here = location.pathname.startsWith('/blog') ? 'blog/' : location.pathname.startsWith('/resources') ? 'resources/' : (location.pathname.split('/').pop() || 'index.html');
+  const seg = location.pathname.split('/')[1] || '';
+  const here = seg === 'blog' ? 'blog/' : seg === 'resources' ? 'resources/' : TRACKS.some(([h]) => h === seg + '/') ? seg + '/' : (location.pathname.split('/').pop() || 'index.html');
+  const quiet = QUIET.includes(here);
+  // زر الهيدر: بالرئيسية وصفحات المسارات «لاقي كورسك» (مش تسجيل)، وبباقي الصفحات حجز تقييم المستوى
+  const cta = quiet ? [here === 'index.html' ? '#doors' : here + '#courses', 'لاقي كورسك'] : ['assessment.html', 'احجز تقييم المستوى'];
 
   if (!document.querySelector('link[rel=icon]')) { const l = document.createElement('link'); l.rel = 'icon'; l.type = 'image/png'; l.href = 'favicon.png'; document.head.append(l); }
   const mega = () => {
@@ -95,9 +102,9 @@ async function initHeader() {
       ${NAV.map(navItem).join('')}
       ${ME && ME.role === 'admin' ? '' : ''}
       ${ME ? '<a class="only-m" href="#" id="logout2">خروج</a>' : ''}
-      <a class="btn btn-coral only-m" href="assessment.html">احجز تقييم المستوى</a>
+      <a class="btn btn-coral only-m" href="${cta[0]}">${cta[1]}</a>
     </nav>
-    <a class="btn btn-coral btn-sm hdr-cta" href="assessment.html">احجز تقييم المستوى</a>
+    <a class="btn btn-coral btn-sm hdr-cta" href="${cta[0]}">${cta[1]}</a>
     <span class="auth" id="auth-slot">${ME
       ? `${ME.role === 'admin' ? '' : ''}
          
@@ -126,25 +133,32 @@ async function initHeader() {
     fab.href = 'https://wa.me/' + waD; fab.innerHTML = WA_SVG;
     fab.addEventListener('click', () => { fab.href = 'https://wa.me/' + waD + '?text=' + encodeURIComponent('أهلاً آفاق رقمية، عندي سؤال عن: ' + document.title.split('|')[0].trim()); if (window.fbq) fbq('track', 'Contact'); });
     document.body.append(fab);
+    if (quiet) {
+      const far = () => scrollY > (document.documentElement.scrollHeight - innerHeight) * .3;
+      const wait = () => fab.classList.toggle('wait', !far());
+      addEventListener('scroll', wait, { passive: true }); wait();
+    }
   }
   // شريط سفلي على الموبايل: زر الحجز وزر واتساب، بيطلع بعد أول شاشة. مش على صفحات فيها فورم أو شريط خاص
   const noBar = /^(assessment|level-test|program|lp|stories)\.html$/.test(here);
   if (!noBar && !$('.mbar')) {
     const bar = document.createElement('div'); bar.className = 'mbar'; bar.setAttribute('aria-hidden', 'true');
-    bar.innerHTML = `<a class="btn btn-coral" href="assessment.html" tabindex="-1">احجز تقييم المستوى</a>${waD ? `<a class="btn btn-wa" href="https://wa.me/${waD}" target="_blank" rel="noopener" tabindex="-1" aria-label="راسلنا على واتساب">${WA_SVG}<span>واتساب</span></a>` : ''}`;
+    bar.innerHTML = `<a class="btn btn-coral" href="${cta[0]}" tabindex="-1">${cta[1]}</a>${waD ? `<a class="btn btn-wa" href="https://wa.me/${waD}" target="_blank" rel="noopener" tabindex="-1" aria-label="راسلنا على واتساب">${WA_SVG}<span>واتساب</span></a>` : ''}`;
     const wb = bar.querySelector('.btn-wa');
     if (wb) wb.addEventListener('click', () => { wb.href = 'https://wa.me/' + waD + '?text=' + encodeURIComponent('أهلاً آفاق رقمية، عندي سؤال عن: ' + document.title.split('|')[0].trim()); if (window.fbq) fbq('track', 'Contact'); });
     document.body.append(bar); document.body.classList.add('has-mbar');
     const mq = matchMedia('(max-width:900px)');
-    const sync = () => { const on = mq.matches && scrollY > Math.min(520, innerHeight * .7) && !document.body.classList.contains('has-player') && !document.querySelector('dialog[open]');
+    const past = () => quiet ? scrollY > (document.documentElement.scrollHeight - innerHeight) * .3 : scrollY > Math.min(520, innerHeight * .7);
+    const sync = () => { const on = mq.matches && past() && !document.body.classList.contains('has-player') && !document.querySelector('dialog[open]');
       bar.classList.toggle('on', on); bar.setAttribute('aria-hidden', String(!on)); $$('a', bar).forEach(a => on ? a.removeAttribute('tabindex') : a.setAttribute('tabindex', '-1')); };
     addEventListener('scroll', sync, { passive: true }); mq.addEventListener('change', sync); sync();
   }
-  $('#foot').innerHTML = `<div class="wrap fgrid">
+  $('#foot').innerHTML = `<div class="wrap fgrid f5">
     <div><a href="index.html" class="brand"><img src="logo.png" alt="" width="44" height="44">آفاق رقمية</a>
-      <p class="fabout">آفاق رقمية: برامج إنجليزي مباشرة بمجموعات صغيرة للأطفال والكبار.</p></div>
-    <div><h2 class="fh">الموقع</h2>${NAV.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}</div>
-    <div><h2 class="fh">معلومات</h2><a href="assessment.html">احجز تقييم المستوى</a><a href="stories.html">القصص المصورة</a><a href="privacy.html">الخصوصية</a><a href="terms.html">الشروط</a></div>
+      <p class="fabout">أكاديمية آفاق رقمية بتعلّم ١ ٢ ٣ ٤: الإنجليزي، الذكاء الاصطناعي، المعلم الرقمي، والتسويق والإعلانات.</p></div>
+    <div><h2 class="fh">المسارات</h2>${TRACKS.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}</div>
+    <div><h2 class="fh">الكورسات</h2>${COURSES_NAV.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}</div>
+    <div><h2 class="fh">الموقع</h2><a href="index.html">الرئيسية</a><a href="courses.html">برامج الإنجليزي</a><a href="level-test.html">اختبر مستواك</a><a href="assessment.html">احجز تقييم المستوى</a><a href="stories.html">القصص المصورة</a><a href="blog/">المقالات</a><a href="resources/">كتيبات PDF</a><a href="about.html">من نحن</a><a href="contact.html">تواصل معنا</a><a href="privacy.html">الخصوصية</a><a href="terms.html">الشروط</a></div>
     <div><h2 class="fh">تواصل</h2>${waD ? `<a href="https://wa.me/${waD}" rel="noopener" target="_blank">واتساب</a>` : ''}${ct.email ? `<a href="mailto:${esc(ct.email)}" dir="ltr">${esc(ct.email)}</a>` : ''}<a href="${esc(igUrl(ig))}" rel="noopener" target="_blank">إنستغرام</a>${fb ? `<a href="${esc(fb)}" rel="noopener" target="_blank">فيسبوك</a>` : ''}</div>
   </div>
   <div class="wrap fcopy">© آفاق رقمية</div>`;
