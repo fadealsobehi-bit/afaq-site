@@ -384,9 +384,9 @@ body{background:#F5FAFF!important}header{background:rgba(255,255,255,.94)!import
         <label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 16px">شو أهم شي لابنك؟<select name="goal" style="min-height: 52px; border: 1.5px solid rgba(11,16,32,0.2); border-radius: 14px; padding: 0 12px; font: inherit; font-size: 16px; background: #FFFFFF"><option>يحكي بثقة</option><option>يتحسّن بالمدرسة</option><option>يبني أساس من الصفر</option><option>لسا مش متأكد</option></select></label>
         <label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 16px">رقم الواتساب مع رمز الدولة<input name="whatsapp" aria-required="true" aria-invalid="{{ invPhone }}" aria-describedby="{{ dbPhone }}" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="{{ phPlace }}" style="min-height: 52px; border: 1.5px solid rgba(11,16,32,0.2); border-radius: 14px; padding: 0 14px; font: inherit; font-size: 16px; direction: ltr; text-align: right"></label>
         <sc-if value="{{ errPhone }}"><p id="err-whatsapp" style="margin: -8px 0 0; color: #075985; font-weight: 700; font-size: 14px">{{ errPhone }}</p></sc-if>
-        <sc-if value="{{ sent }}"><p role="status" style="margin: 0; background: #D8F1EF; color: #0A6A6E; font-weight: 800; border-radius: 14px; padding: 12px 14px">خطوة أخيرة: ابعت الرسالة اللي فتحتلك على واتساب، وهيك بيوصلنا طلبك.<a href="{{ waHref }}" target="{{ waTarget }}" rel="noopener" style="display: block; margin-top: 8px; color: #0A6A6E; font-weight: 900">ما فتح واتساب؟ اضغط هون وابعت الطلب</a></p></sc-if>
-        <div class="v02" hidden="{{ notSent }}"><div style="position: relative; width: 100%; max-width: 320px; aspect-ratio: 1 / 1; margin: 0 auto 12px; border-radius: 20px; overflow: hidden; background: #0B1020; box-shadow: 0 18px 40px -24px rgba(11,16,32,0.55)"><img class="vfp" src="/media/v/V02.webp" alt="" width="640" height="640" loading="lazy" decoding="async"><iframe data-src="https://player.vimeo.com/video/1257826573?muted=1&amp;autoplay=1&amp;loop=1&amp;playsinline=1&amp;controls=0&amp;title=0&amp;byline=0&amp;portrait=0&amp;dnt=1" data-sound title="فيديو: خطوة أخيرة، ابعت رسالتك على واتساب" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0"></iframe></div></div>
-<button type="submit" class="btn btn-c" style="min-height: 56px; border: 0; border-radius: 999px; background: #0284C7; color: #FFFFFF; font: inherit; font-weight: 800; font-size: 19px; cursor: pointer"><sc-if value="{{ notSent }}">احجز تقييم المستوى لطفلك</sc-if><sc-if value="{{ sent }}">✓ افتح واتساب وابعت الطلب</sc-if></button>
+        <sc-if value="{{ sent }}"><p role="status" style="margin: 0; background: #D8F1EF; color: #0A6A6E; font-weight: 800; border-radius: 14px; padding: 12px 14px">وصل طلبك ✓ فريق آفاق رح يتواصل معك على رقمك قريبًا، وبيرتّب معك الدفع والموعد.</p></sc-if>
+        <div class="v02" hidden><div style="position: relative; width: 100%; max-width: 320px; aspect-ratio: 1 / 1; margin: 0 auto 12px; border-radius: 20px; overflow: hidden; background: #0B1020; box-shadow: 0 18px 40px -24px rgba(11,16,32,0.55)"><img class="vfp" src="/media/v/V02.webp" alt="" width="640" height="640" loading="lazy" decoding="async"><iframe data-src="https://player.vimeo.com/video/1257826573?muted=1&amp;autoplay=1&amp;loop=1&amp;playsinline=1&amp;controls=0&amp;title=0&amp;byline=0&amp;portrait=0&amp;dnt=1" data-sound title="فيديو: خطوة أخيرة، ابعت رسالتك على واتساب" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0"></iframe></div></div>
+<button type="submit" class="btn btn-c" style="min-height: 56px; border: 0; border-radius: 999px; background: #0284C7; color: #FFFFFF; font: inherit; font-weight: 800; font-size: 19px; cursor: pointer"><sc-if value="{{ notSent }}">احجز تقييم المستوى لطفلك</sc-if><sc-if value="{{ sent }}">✓ وصل طلبك</sc-if></button>
         <a class="btn" href="{{ waHref }}" target="{{ waTarget }}" rel="noopener" style="display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; border-radius: 999px; background: #FFFFFF; border: 2px solid #15803D; color: #15803D; font-weight: 800; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>أو احكينا على واتساب مباشرة</a>
       
       </form>
@@ -603,7 +603,7 @@ class Component extends DCLogic {
     this.submitLead = () => {
       const f = this.formEl; if (!f) return;
       // بعد الإرسال: الزر بيفتح واتساب من جديد بنفس الرسالة
-      if (this.state.sent) { if (this.lastMsg && this.WA && typeof window !== 'undefined') window.open('https://wa.me/' + this.WA + '?text=' + encodeURIComponent(this.lastMsg), '_blank', 'noopener'); return; }
+      if (this.state.sent) return; // الطلب وصل الشيت، والفريق بيتابع
       const v = (n) => ((f.elements[n] && f.elements[n].value) || '').trim();
       if (v('website')) return; // honeypot: حقل مخفي، بس البوتات بتعبّيه
       const name = v('name'), country = v('country'), email = v('email').toLowerCase();
@@ -627,7 +627,6 @@ class Component extends DCLogic {
       if (typeof window !== 'undefined' && window.dataLayer) window.dataLayer.push({ event: 'lead_form_submit' });
       if (typeof window !== 'undefined' && typeof window.fbq === 'function') window.fbq('track', 'Lead', { content_name: 'إنجليزي الأطفال', value: 97, currency: 'USD' });
       if (typeof window !== 'undefined' && typeof window.afaqTrack === 'function') window.afaqTrack('generate_lead', { track: 'en', course: 'EN-K', source: 'lp-kids-english' });
-      if (this.WA && typeof window !== 'undefined') window.open('https://wa.me/' + this.WA + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
       this.lastMsg = msg;
       this.setState({ formErr: '', errs: {}, sent: true });
     };
@@ -745,7 +744,7 @@ class Component extends DCLogic {
       diagTitle: diags[dg][1], diagText: diags[dg][2], diagFix: diags[dg][3],
       stickyRef: this.stickyRef, stickyOn: this.state.stickyOn && !this.state.formVis,
       formRef: this.formRef, vidRef: this.vidRef, onFormSubmit: this.onFormSubmit, submitLead: this.submitLead, sent: this.state.sent, formErr: this.state.formErr,
-      waHref: this.WA ? 'https://wa.me/' + this.WA + '?text=' + encodeURIComponent(this.state.sent && this.lastMsg ? this.lastMsg : 'مرحبا، عندي سؤال عن كورس الإنجليزي للأطفال «English for Kids»') : '#form',
+      waHref: this.WA ? 'https://wa.me/' + this.WA + '?text=' + encodeURIComponent('مرحبا، عندي سؤال عن كورس الإنجليزي للأطفال «English for Kids»') : '#form',
       waTarget: this.WA ? '_blank' : '_self'
     });
   }
