@@ -47,7 +47,7 @@
 <link rel="icon" type="image/png" href="/favicon.png"><script src="/preview.js"></script>
 <script src="/analytics.js?v=b2b15130" defer></script></head>
 <body>
-<header class="lp-top"><div class="wrap"><a class="brand" href="index.html"><img src="logo.png" alt="" width="40" height="40">آفاق رقمية</a><a class="btn btn-line btn-sm" id="topwa" target="_blank" rel="noopener" href="#">واتساب</a></div></header>
+<header class="lp-top"><div class="wrap"><a class="brand" href="index.html"><img src="logo-88.webp" alt="" width="40" height="40">آفاق رقمية</a><a class="btn btn-line btn-sm" id="topwa" target="_blank" rel="noopener" href="#">واتساب</a></div></header>
 <main id="main"><div class="wrap"><p class="crumbs">نجهّز الصفحة…</p></div></main>
 <div class="lp-sticky hidden" id="sticky"><a class="btn btn-coral btn-block" href="#form">احجز مكانك الآن</a></div>
 
@@ -146,6 +146,7 @@
       await api('/leads', { method: 'POST', body: { ...f, message: (f.who ? 'وضعي: ' + f.who + ' · ' : '') + 'أهم شي: ' + f.goal, consent: true, interest: c.title, source: full ? 'waitlist' : 'lp:' + c.slug, utm: utm || utmString() } });
       try { localStorage.setItem('afaq-lead', JSON.stringify({ name: f.name, email: f.email, whatsapp: f.whatsapp })); } catch { /* تجاهل */ }
       if (window.fbq) fbq('track', 'Lead', { content_name: c.title });
+      if (window.afaqTrack) afaqTrack('generate_lead', { track: /^digital-teacher/.test(c.slug) ? 'dt' : 'en', course: /^kids-/.test(c.slug) ? 'EN-K' : /^adults-/.test(c.slug) ? 'EN-A' : /^digital-teacher/.test(c.slug) ? 'DT-L' : undefined, source: full ? 'waitlist' : 'lp:' + c.slug });
       F.classList.add('hidden'); $('#sticky').classList.add('hidden');
       const d = $('#done'); d.classList.remove('hidden');
       d.setAttribute('tabindex', '-1'); d.focus();

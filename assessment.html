@@ -29,7 +29,7 @@
 <link rel="icon" type="image/png" href="/favicon.png"><script src="/preview.js"></script>
 <script src="/analytics.js?v=b2b15130" defer></script></head>
 <body>
-<header class="top"><div class="wrap nav"><a href="index.html" class="brand"><img src="logo.png" alt="" width="44" height="44">آفاق رقمية</a><nav class="menu" aria-label="التنقل الرئيسي"><a href="english/">١ الإنجليزي</a><a href="ai/">٢ الذكاء الاصطناعي</a><a href="teacher/">٣ المعلم الرقمي</a><a href="marketing/">٤ التسويق</a><a href="blog/">المقالات</a><a href="about.html">من نحن</a></nav></div></header>
+<header class="top"><div class="wrap nav"><a href="index.html" class="brand"><img src="logo-88.webp" alt="" width="44" height="44">آفاق رقمية</a><nav class="menu" aria-label="التنقل الرئيسي"><a href="english/">١ الإنجليزي</a><a href="ai/">٢ الذكاء الاصطناعي</a><a href="teacher/">٣ المعلم الرقمي</a><a href="marketing/">٤ التسويق</a><a href="blog/">المقالات</a><a href="about.html">من نحن</a></nav></div></header>
 <main>
   <section class="page-hero"><div class="wrap">
     <h1>احجز تقييم المستوى</h1>
@@ -115,6 +115,7 @@ const ME0 = initHeader();
       await api('/leads', { method: 'POST', body: { ...f, message: ['لمين: ' + f.who, 'أهم شي: ' + f.goal, (f.message || '').trim()].filter(Boolean).join(' · '), consent: true, utm: utmString(), source: sp.get('r') === '1' ? 'registration' : waitlist ? 'waitlist' : 'assessment' } });
       try { localStorage.setItem('afaq-lead', JSON.stringify({ name: f.name, email: f.email, whatsapp: f.whatsapp })); } catch { /* تجاهل */ }
       if (window.fbq) fbq('track', 'Lead');
+      if (window.afaqTrack) afaqTrack('generate_lead', { track: 'en', course: /ابن|بنت|طفل/.test(f.who || '') ? 'EN-K' : 'EN-A', source: sp.get('r') === '1' ? 'registration' : waitlist ? 'waitlist' : 'assessment' });
       $('#lf').classList.add('hidden'); $('#nextsteps').classList.add('hidden');
       const d = $('#done'); d.classList.remove('hidden');
       d.setAttribute('tabindex', '-1'); d.focus();

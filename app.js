@@ -8,7 +8,7 @@ const usd = n => AR(n) + '$';
 /* بكسل ميتا: بيشتغل بس إذا انحط رقمه من الإدارة */
 function loadPixel(site) {
   if (!site || !site.pixel || window.fbq) return;
-  !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+  !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; /* PIXEL_LATER: fbevents.js بعد الـ load أو أول تفاعل، والأحداث بتستنى بالـ queue */ var go = function () { if (t.parentNode) return; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }; if (b.readyState === 'complete') setTimeout(go, 0); else f.addEventListener('load', function () { setTimeout(go, 0); }); ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (x) { f.addEventListener(x, go, { once: true, passive: true }); }); }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
   fbq('init', site.pixel); fbq('track', 'PageView');
 }
 async function api(path, { method = 'GET', body } = {}) {
@@ -97,7 +97,7 @@ async function initHeader() {
   let top = $('header.top');
   if (!top) { top = document.createElement('header'); top.className = 'top'; document.body.prepend(top); }
   top.innerHTML = `<div class="wrap nav">
-    <a href="index.html" class="brand"><img src="logo.png" alt="" width="44" height="44">آفاق رقمية</a>
+    <a href="index.html" class="brand"><img src="logo-88.webp" alt="" width="44" height="44">آفاق رقمية</a>
     <nav class="menu" id="menu" aria-label="التنقل الرئيسي">
       ${NAV.map(navItem).join('')}
       ${ME && ME.role === 'admin' ? '' : ''}
@@ -154,7 +154,7 @@ async function initHeader() {
     addEventListener('scroll', sync, { passive: true }); mq.addEventListener('change', sync); sync();
   }
   $('#foot').innerHTML = `<div class="wrap fgrid f5">
-    <div><a href="index.html" class="brand"><img src="logo.png" alt="" width="44" height="44">آفاق رقمية</a>
+    <div><a href="index.html" class="brand"><img src="logo-88.webp" alt="" width="44" height="44">آفاق رقمية</a>
       <p class="fabout">أكاديمية آفاق رقمية بتعلّم ١ ٢ ٣ ٤: الإنجليزي، الذكاء الاصطناعي، المعلم الرقمي، والتسويق والإعلانات.</p></div>
     <div><h2 class="fh">المسارات</h2>${TRACKS.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}</div>
     <div><h2 class="fh">الكورسات</h2>${COURSES_NAV.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}</div>
@@ -270,11 +270,15 @@ function libDialogs() {
   $$('#libGate [data-close], #libReader [data-close]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
   $('#libReader').addEventListener('close', () => { $('#lrB').innerHTML = ''; });
 }
+// مسار الكتيب أو القصة للتحليلات: قوالب المعلّمين = dt، والباقي إنجليزي
+const libTrack = it => /معلّ?م|first-course|كورس/.test((it.title || '') + ' ' + (it.dl || '') + ' ' + (it.read || '')) ? 'dt' : 'en';
 function libRead(it) {
   if (it.href) { location.href = it.href; return; }
   libDialogs();
   $('#lrT').textContent = it.title;
   const d = $('#lrD'); d.classList.toggle('hidden', !it.dl); if (it.dl) d.href = it.dl;
+  d.dataset.file = it.title; d.dataset.track = libTrack(it);
+  if (it.kind !== 'story' && window.afaqTrack) afaqTrack('file_download', { track: libTrack(it), file_name: it.title.slice(0, 100), method: 'open' });
   $('#lrB').innerHTML = it.embed
     ? `<iframe src="${esc(it.read)}" title="${esc(it.title)}" allow="autoplay" loading="lazy"></iframe>`
     : `<div class="rlink"><p>${it.kind === 'story' ? 'القصة' : 'الكتيب'} بيفتح بصفحة جديدة.</p><a class="btn btn-coral" target="_blank" rel="noopener" href="${esc(it.read)}">افتح الآن</a></div>`;
@@ -298,6 +302,7 @@ function libOpen(it) {
       await api('/leads', { method: 'POST', body: { name: f.name.trim(), email: f.email.trim(), whatsapp: f.whatsapp.trim(), website: f.website, interest: it.title, message: 'لمين: ' + f.who + ' · أهم شي: ' + f.goal, source: story ? 'قصة' : 'كتيب', utm: utmString() } });
       try { localStorage.setItem('afaq-lead', JSON.stringify({ name: f.name.trim(), email: f.email.trim(), whatsapp: f.whatsapp.trim() })); } catch { /* تجاهل */ }
       if (window.fbq) fbq('track', 'Lead', { content_name: it.title, content_category: story ? 'story' : 'booklet' });
+      if (window.afaqTrack) afaqTrack('generate_lead', { track: libTrack(it), source: story ? 'story' : 'booklet', item: it.title.slice(0, 80) });
       g.close(); libRead(it);
     } catch (x) { err.textContent = x.message; err.classList.remove('hidden'); }
     finally { B.disabled = false; B.textContent = 'افتح الآن'; }
