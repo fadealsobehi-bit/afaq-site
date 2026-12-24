@@ -176,7 +176,7 @@ function toast(msg, bad) {
 
 /* ---------- فحص الفورمات: رسالة واضحة تحت كل حقل، وأول حقل ناقص بياخد الفوكس ---------- */
 const EMAIL_OK = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v || '').trim());
-const PHONE_OK = v => String(v || '').replace(/\D/g, '').length >= 8;
+const PHONE_OK = v => String(v || '').replace(/[\u0660-\u0669\u06F0-\u06F9]/g, '0').replace(/\D/g, '').length >= 8; // أرقام عربية كمان
 const FORM_MSG = {
   name: 'اكتب الاسم لو سمحت.',
   email: 'اكتب إيميل صحيح، مثل name@example.com',
