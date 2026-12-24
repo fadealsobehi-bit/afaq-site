@@ -3,6 +3,7 @@
    - بنعرف البلد من المنطقة الزمنية للجهاز (بدون أي طلب للإنترنت).
    - الأسعار بالدولار للعملات المربوطة بالدولار بس، عشان التقريب يضل صحيح.
    - الأردن: إذا للمنتج سعر ثابت بالدينار (data-jod) بيطلع هو، وإلا بنحوّل.
+     كورسات الكبار (أو أي عنصر عليه data-jo-wa): سعر الأردن بالدينار على واتساب، فما منحوّل.
    - للتجربة: أضف ?cc=SA أو ?cc=JO للرابط. */
 (function () {
   'use strict';
@@ -34,13 +35,14 @@
 
   function jodOf(el) {
     if (el.getAttribute('data-jod')) return +el.getAttribute('data-jod');
-    // صفحات الموقع: الأطفال ٧٠ دينار والكبار ٩٠ دينار بالأردن
+    if (el.hasAttribute('data-jo-wa')) return -1;
+    // صفحات الموقع: الأطفال ٧٠ دينار بالأردن، والكبار سعرهم بالدينار على واتساب (-1)
     var a = el.closest('a[href]'), box = el.closest('.buy, .cta-box, .card, article, .prow');
     var h = (a && a.getAttribute('href')) || '';
     if (!/c=(kids|adults)-/.test(h) && box) { var b = box.querySelector('a[href*="c="]'); if (b) h = b.getAttribute('href'); }
     if (!/c=(kids|adults)-/.test(h) && el.closest('#sticky, .sticky, .pbuy, main') && /c=(kids|adults)-/.test(location.search)) h = location.search;
     if (/c=kids-(?!stories)/.test(h)) return 70;
-    if (/c=adults-/.test(h)) return 90;
+    if (/c=adults-/.test(h)) return -1;
     return 0;
   }
 
@@ -65,7 +67,8 @@
     var txt = '';
     if (cc === 'JO') {
       var jod = jodOf(el);
-      if (jod) txt = el.hasAttribute('data-jo-note') ? '' : 'بالأردن: ' + AR(jod) + ' دينار';
+      if (jod === -1) txt = el.hasAttribute('data-jo-note') ? '' : 'سعر الأردن بالدينار على واتساب';
+      else if (jod) txt = el.hasAttribute('data-jo-note') ? '' : 'بالأردن: ' + AR(jod) + ' دينار';
       else txt = 'يعني تقريباً ' + AR(nice(usd * C.JO.r)) + ' ' + C.JO.n;
     } else if (cc) {
       txt = 'يعني تقريباً ' + AR(nice(usd * C[cc].r)) + ' ' + C[cc].n;

@@ -40,7 +40,7 @@ const safeNext = n => (n && /^[a-z0-9\-_.]+\.html(\?[^\s#]*)?$/i.test(n) ? n : '
 // «بتعلّم ١ ٢ ٣ ٤»: المسارات الأربعة بالقائمة، وصفحات الهبوط بالفوتر
 const TRACKS = [['english/', '١ الإنجليزي'], ['ai/', '٢ الذكاء الاصطناعي'], ['teacher/', '٣ المعلم الرقمي'], ['marketing/', '٤ التسويق']];
 const NAV = [...TRACKS, ['blog/', 'المقالات'], ['about.html', 'من نحن']];
-const COURSES_NAV = [['kids-english/', 'English for Kids'], ['adults-english/', 'احكي إنجليزي'], ['ai-basics/', 'الذكاء الاصطناعي من الصفر'],
+const COURSES_NAV = [['kids-english/', 'English for Kids'], ['adults-english/', 'احكي إنجليزي'], ['ai-basics/', 'إتقان الذكاء الاصطناعي'],
   ['digital-teacher/', 'كن معلم رقمي'], ['ialanak-yabee/', 'إعلانك يبيع'], ['ads-from-zero/', 'ماستر كلاس الإعلانات الممولة']];
 // الرئيسية وصفحات المسارات: ما في زر تسجيل أو واتساب بأول ٣٠٪ من الصفحة
 const QUIET = ['index.html', 'english/', 'ai/', 'teacher/', 'marketing/'];
@@ -470,4 +470,4 @@ async function showStory(sel, { root, after }) {
 }
 
 /* السعر بعملة بلد الزائر (تقريبي) */
-(function () { var s = document.createElement('script'); s.src = '/geo-price.js?v=20261222a'; s.async = true; document.head.appendChild(s); })();
+(function () { var s = document.createElement('script'); s.src = '/geo-price.js?v=20261224a'; s.async = true; document.head.appendChild(s); })();
