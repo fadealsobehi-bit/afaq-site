@@ -58,7 +58,7 @@ const bylineHtml = ins => `<div class="byline"><span class="avatar-sm${avatarCls
 const nextCohort = () => { const n = new Date(); return String(new Intl.DateTimeFormat('ar', { day: 'numeric', month: 'long' }).format(new Date(n.getFullYear(), n.getMonth() + 1, 1))).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]); };
 const courseHref = c => (c.subscription || c.category === 'stories') ? 'stories.html' : (c.kind === 'live' ? 'program.html' : 'courses.html') + '?c=' + encodeURIComponent(c.slug);
 const catHref = c => c.id === 'stories' ? 'stories.html' : 'courses.html?cat=' + encodeURIComponent(c.id);
-const priceText = c => c.free ? 'مجاناً' : (c.price > 0 ? usd(c.price) : 'السعر عند الاستشارة');
+const priceText = c => c.free ? 'اقرأ أونلاين' : (c.price > 0 ? usd(c.price) : 'السعر عند الاستشارة');
 const consultHref = (site, title) => 'assessment.html' + (title ? '?t=' + encodeURIComponent(title) : '');
 const igUrl = h => 'https://instagram.com/' + String(h || '').replace(/^@/, '');
 
@@ -168,6 +168,9 @@ const FORM_MSG = {
   email: 'اكتب إيميل صحيح، مثل name@example.com',
   whatsapp: 'اكتب رقم واتساب صحيح مع رمز الدولة، مثل 9627xxxxxxxx',
   consent: 'لازم توافق على التواصل وسياسة الخصوصية لنكمل.',
+  who: 'اختار جواب من القائمة لو سمحت.',
+  goal: 'اختار شو أهم شي إلك لو سمحت.',
+  age: 'اكتب عمر الطفل لو سمحت.',
 };
 let ferrN = 0;
 function fieldErr(el, msg) {
@@ -210,7 +213,7 @@ const ICON_PATHS = {
 const catIcon = (id, n) => `<span class="ico t${(n || 0) % 4}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON_PATHS[id] || ICON_PATHS.english}</svg></span>`;
 
 
-/* مكتبة مجانية (قصص وكتيبات): القائمة بتنقرأ من شيت Google، وكل ملف بيفتح بعد فورم بيانات بيتعبّى مرة وحدة على الجهاز */
+/* مكتبة القصص والكتيبات: القائمة بتنقرأ من شيت Google، وكل ملف بيفتح بعد فورم بيانات بيتعبّى مرة وحدة على الجهاز */
 const driveId = u => { const m = String(u || '').match(/\/d\/([\w-]{20,})|[?&]id=([\w-]{20,})/); return m ? (m[1] || m[2]) : ''; };
 const okLink = u => /^https:\/\/[^\s"'<>]+$/i.test(u) || /^[a-z0-9][\w\-\/.]*$/i.test(u);
 function libItem(o, kind) {
@@ -239,10 +242,12 @@ function libDialogs() {
     <label class="field"><span id="lgN">الاسم</span><input name="name" autocomplete="name" required maxlength="80"></label>
     <label class="field">البريد الإلكتروني<input name="email" type="email" dir="ltr" inputmode="email" autocomplete="email" placeholder="name@example.com" required maxlength="120"></label>
     <label class="field">رقم الواتساب (مع رمز الدولة)<input name="whatsapp" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="9627xxxxxxxx" required maxlength="30"></label>
+    <label class="field">لمين؟<select name="who" required><option value="">اختار</option><option>لابني أو بنتي</option><option>إلي أنا</option><option>لطلابي (أنا بدرّس)</option></select></label>
+    <label class="field">شو أهم شي إلك؟<select name="goal" required><option value="">اختار</option><option>المحادثة</option><option>المدرسة</option><option>الشغل</option><option>السفر</option><option>التدريس أونلاين</option></select></label>
     <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;inset-inline-start:-9999px;width:1px;height:1px;opacity:0">
     <label class="check"><input type="checkbox" name="consent"><span>أوافق أن تتواصل معي آفاق رقمية على واتساب أو الإيميل. اطّلعت على <a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a>.</span></label>
     <p class="err hidden" role="alert" id="lgE"></p>
-    <button class="btn btn-coral btn-block" type="submit" id="lgB">افتح مجاناً</button>
+    <button class="btn btn-coral btn-block" type="submit" id="lgB">افتح الآن</button>
     <p class="muted form-note">بتعبّي بياناتك مرة وحدة، وبعدها بتفتح كل القصص والكتيبات على هالجهاز.</p>
   </form></dialog>
   <dialog id="libReader" class="reader" aria-labelledby="lrT"><div class="rbar">
@@ -266,22 +271,22 @@ function libOpen(it) {
   libDialogs();
   const g = $('#libGate'), F = $('#lgF'), story = it.kind === 'story';
   $('#lgT').textContent = it.title;
-  $('#lgS').textContent = story ? 'القصة مجانية. عبّي بياناتك وبتفتح معك فوراً.' : 'الكتيب مجاني. عبّي بياناتك وبيفتح معك فوراً.';
+  $('#lgS').textContent = story ? 'عبّي بياناتك مرة وحدة وبتفتح القصة معك فوراً.' : 'عبّي بياناتك مرة وحدة وبيفتح الكتيب معك فوراً.';
   $('#lgN').textContent = story && !/^الكبار/.test(it.label || '') ? 'اسم ولي الأمر' : 'الاسم';
   $('#lgE').classList.add('hidden'); liveFix(F);
   F.onsubmit = async e => {
     e.preventDefault();
     const f = Object.fromEntries(new FormData(F)), err = $('#lgE'), B = $('#lgB');
     err.classList.add('hidden');
-    if (!checkForm(F, ['name', 'email', 'whatsapp', 'consent'])) return;
+    if (!checkForm(F, ['name', 'email', 'whatsapp', 'who', 'goal', 'consent'])) return;
     B.disabled = true; B.textContent = 'لحظة…';
     try {
-      await api('/leads', { method: 'POST', body: { name: f.name.trim(), email: f.email.trim(), whatsapp: f.whatsapp.trim(), website: f.website, interest: it.title, source: story ? 'قصة' : 'كتيب', utm: utmString() } });
+      await api('/leads', { method: 'POST', body: { name: f.name.trim(), email: f.email.trim(), whatsapp: f.whatsapp.trim(), website: f.website, interest: it.title, message: 'لمين: ' + f.who + ' · أهم شي: ' + f.goal, source: story ? 'قصة' : 'كتيب', utm: utmString() } });
       try { localStorage.setItem('afaq-lead', JSON.stringify({ name: f.name.trim(), email: f.email.trim(), whatsapp: f.whatsapp.trim() })); } catch { /* تجاهل */ }
       if (window.fbq) fbq('track', 'Lead', { content_name: it.title, content_category: story ? 'story' : 'booklet' });
       g.close(); libRead(it);
     } catch (x) { err.textContent = x.message; err.classList.remove('hidden'); }
-    finally { B.disabled = false; B.textContent = 'افتح مجاناً'; }
+    finally { B.disabled = false; B.textContent = 'افتح الآن'; }
   };
   g.showModal();
 }
@@ -299,13 +304,13 @@ async function libLoad({ tab, kind, grid, count, builtins = [], rows, coverFor, 
   draw(all);
   function draw(items) {
   const G = $(grid), word = kind === 'story' ? ['قصة', 'قصص'] : ['كتيب', 'كتيبات'];
-  if (count) $(count).textContent = items.length && items.length < all.length ? `النتائج: ${AR(items.length)} ${items.length === 1 ? word[0] : items.length <= 10 ? word[1] : word[0]} من ${AR(all.length)}.` : items.length ? `حالياً في ${items.length === 1 ? word[0] + (kind === 'story' ? ' وحدة' : ' واحد') : items.length === 2 ? (kind === 'story' ? 'قصتين' : 'كتيبين') : AR(items.length) + ' ' + (items.length <= 10 ? word[1] : word[0])} مجاناً، وبنضيف باستمرار.` : '';
+  if (count) $(count).textContent = items.length && items.length < all.length ? `النتائج: ${AR(items.length)} ${items.length === 1 ? word[0] : items.length <= 10 ? word[1] : word[0]} من ${AR(all.length)}.` : items.length ? `حالياً في ${items.length === 1 ? word[0] + (kind === 'story' ? ' وحدة' : ' واحد') : items.length === 2 ? (kind === 'story' ? 'قصتين' : 'كتيبين') : AR(items.length) + ' ' + (items.length <= 10 ? word[1] : word[0])}، وبنضيف باستمرار.` : '';
   G.innerHTML = items.length ? items.map((s, i) => `<article class="scard">
     <div class="scover${s.cover ? '' : ' noimg'}"><span>${esc(s.label || (kind === 'story' ? 'قصة مصورة' : 'كتيب'))}</span>${s.cover ? `<img src="${esc(s.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</div>
     <div class="sbody">${s.label ? `<p class="muted">${esc(s.label)}</p>` : ''}<h3>${esc(s.title)}</h3>${s.description ? `<p>${esc(s.description)}</p>` : ''}
-      <button type="button" class="btn btn-coral btn-block" data-i="${i}">${kind === 'story' ? 'اقرأ القصة مجاناً' : 'افتح الكتيب مجاناً'}</button></div></article>`).join('')
+      <button type="button" class="btn btn-coral btn-block" data-i="${i}">${kind === 'story' ? 'اقرأ القصة' : 'افتح الكتيب'}</button></div></article>`).join('')
     : all.length ? `<div class="empty"><h3>ما لقينا ${kind === 'story' ? 'قصة' : 'كتيب'} بهالبحث</h3><p>جرّب كلمة ثانية أو اختار الكل.</p></div>`
-    : `<div class="empty"><h3>${kind === 'story' ? 'القصص الأولى قريباً' : 'الكتيبات قريباً'}</h3><p>${kind === 'story' ? 'تابعنا على إنستغرام، وبنعلن أول ما تنزل.' : 'لحد ما تنزل، اقرأ قصصنا المصورة المجانية أو اختبر مستواك.'}</p>${kind === 'story' ? '' : '<p class="cta-row" style="justify-content:center"><a class="btn btn-coral" href="stories.html">القصص المصورة</a><a class="btn btn-line" href="level-test.html">اختبر مستواك</a></p>'}</div>`;
+    : `<div class="empty"><h3>${kind === 'story' ? 'القصص الأولى قريباً' : 'الكتيبات قريباً'}</h3><p>${kind === 'story' ? 'تابعنا على إنستغرام، وبنعلن أول ما تنزل.' : 'لحد ما تنزل، اقرأ قصصنا المصورة أو اختبر مستواك.'}</p>${kind === 'story' ? '' : '<p class="cta-row" style="justify-content:center"><a class="btn btn-coral" href="stories.html">القصص المصورة</a><a class="btn btn-line" href="level-test.html">اختبر مستواك</a></p>'}</div>`;
   $$('[data-i]', G).forEach(b => b.addEventListener('click', () => libOpen(items[+b.dataset.i])));
   }
   return all;
@@ -358,7 +363,7 @@ async function showStory(sel, { root, after }) {
   const words = parseWords(st.words), wl = Object.keys(words);
   const it = libItem(st, 'story');
   if (!knownLead()) {
-    R.innerHTML = `<div class="wrap story-lock">${it && it.cover ? `<img class="scov-lock" src="${esc(it.cover)}" alt="" width="1200" height="900">` : ''}<h1>${esc(st.title)}</h1>${st.label ? `<p class="muted">${esc(st.label)}</p>` : ''}<p>القصة مجانية. عبّي بياناتك مرة وحدة وبتفتح معك فوراً.</p><button type="button" class="btn btn-coral" id="unlock">اقرأ القصة مجاناً</button></div>`;
+    R.innerHTML = `<div class="wrap story-lock">${it && it.cover ? `<img class="scov-lock" src="${esc(it.cover)}" alt="" width="1200" height="900">` : ''}<h1>${esc(st.title)}</h1>${st.label ? `<p class="muted">${esc(st.label)}</p>` : ''}<p>عبّي بياناتك مرة وحدة وبتفتح القصة معك فوراً.</p><button type="button" class="btn btn-coral" id="unlock">اقرأ القصة</button></div>`;
     $('#unlock').addEventListener('click', () => libOpen(it)); libOpen(it); return;
   }
   const hasTr = ps.some(p => String(p.translation || '').trim()), voice = canSpeak() && ps.length;

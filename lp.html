@@ -50,7 +50,7 @@
 <main id="main"><div class="wrap"><p class="crumbs">نجهّز الصفحة…</p></div></main>
 <div class="lp-sticky hidden" id="sticky"><a class="btn btn-coral btn-block" href="#form">احجز مكانك الآن</a></div>
 
-<script src="app.js?v=20261222c"></script>
+<script src="app.js?v=20261224a"></script>
 <script>
 (async () => {
   const sp = new URLSearchParams(location.search), slug = sp.get('c');
@@ -71,6 +71,10 @@
   const kids = /kids/.test(c.slug) || /سنة|سنوات/.test(L.age || '');
   const chips = [L.age || '', L.perWeek ? (L.perWeek === 2 ? 'حصتين بالأسبوع' : AR(L.perWeek) + ' حصص بالأسبوع') : '', L.sessionMinutes ? AR(L.sessionMinutes) + ' دقيقة للحصة' : '',
     L.group ? 'مجموعات من ' + L.group : '', L.monthly ? 'دورة جديدة كل شهر' : ''].filter(Boolean);
+  // سؤال الاختصاص وسؤال الاهتمام (قاعدة الفورم): بيختلفوا حسب الكورس
+  const teacher = /teacher/.test(c.slug);
+  const who = teacher ? ['شو وضعك؟', ['بدرّس بمدرسة أو مركز', 'بعطي دروس خصوصية', 'عندي خبرة وبدي أعلّمها', 'غير هيك']] : ['شو وضعك هلق؟', ['بدرس', 'بشتغل', 'بدوّر على شغل', 'غير هيك']];
+  const goals = teacher ? ['أبدأ أدرّس أونلاين', 'أجيب طلاب أكتر', 'أعمل كورس خاص فيني'] : kids ? ['المحادثة', 'المدرسة', 'القراءة', 'الثقة بالكلام'] : ['المحادثة', 'الشغل', 'السفر', 'الدراسة'];
   const btnLabel = full ? 'سجّلني بقائمة الانتظار' : L.monthly ? 'احجز مكانك' : 'احجز تقييم المستوى';
   const seats = D.seats && !full ? `<p class="lp-seats${D.seats.left <= 3 ? ' low' : ''}">${D.seats.left <= 3 ? 'آخر ' + AR(D.seats.left) + (D.seats.left === 1 ? ' مقعد' : D.seats.left === 2 ? ' مقعدين' : ' مقاعد') : D.seats.left >= D.seats.cap ? 'حدّ المجموعة ' + AR(D.seats.cap) + ' طلاب، مقاعد محدودة' : AR(D.seats.left) + ' مقاعد متاحة من ' + AR(D.seats.cap)} بالدفعة القادمة</p>` : '';
   const steps = L.monthly
@@ -96,7 +100,8 @@
         <label class="field">الاسم<input name="name" autocomplete="name" required maxlength="80"></label>
         <label class="field">رقم الواتساب (مع رمز الدولة)<input name="whatsapp" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="9627xxxxxxxx" required maxlength="30"></label>
         <label class="field">البريد الإلكتروني<input name="email" type="email" dir="ltr" inputmode="email" autocomplete="email" placeholder="name@example.com" required maxlength="120"></label>
-        ${kids ? '<label class="field"><span>عمر الطالب <span class="opt">(اختياري)</span></span><input name="age" inputmode="numeric" maxlength="40" placeholder="مثال: ٩ سنوات"></label>' : ''}
+        ${kids ? '<label class="field">عمر الطفل<input name="age" inputmode="numeric" maxlength="40" placeholder="مثال: ٩ سنوات" required></label>' : `<label class="field">${esc(who[0])}<select name="who" required><option value="">اختار</option>${who[1].map(x => `<option>${esc(x)}</option>`).join('')}</select></label>`}
+        <label class="field">شو أهم شي إلك؟<select name="goal" required><option value="">اختار</option>${goals.map(x => `<option>${esc(x)}</option>`).join('')}</select></label>
         <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;inset-inline-start:-9999px;width:1px;height:1px;opacity:0">
         <label class="check"><input type="checkbox" name="consent" id="consent"><span>أوافق أن تتواصل معي آفاق رقمية على واتساب بخصوص طلبي. اطّلعت على <a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a>.</span></label>
         <p class="err hidden" id="err" role="alert"></p>
@@ -134,10 +139,10 @@
     e.preventDefault();
     const err = $('#err'), btn = $('#send'), f = Object.fromEntries(new FormData(F));
     err.classList.add('hidden');
-    if (!checkForm(F, ['name', 'whatsapp', 'email', 'consent'])) return;
+    if (!checkForm(F, kids ? ['name', 'whatsapp', 'email', 'age', 'goal', 'consent'] : ['name', 'whatsapp', 'email', 'who', 'goal', 'consent'])) return;
     btn.disabled = true;
     try {
-      await api('/leads', { method: 'POST', body: { ...f, consent: true, interest: c.title, source: full ? 'waitlist' : 'lp:' + c.slug, utm: utm || utmString() } });
+      await api('/leads', { method: 'POST', body: { ...f, message: (f.who ? 'وضعي: ' + f.who + ' · ' : '') + 'أهم شي: ' + f.goal, consent: true, interest: c.title, source: full ? 'waitlist' : 'lp:' + c.slug, utm: utm || utmString() } });
       try { localStorage.setItem('afaq-lead', JSON.stringify({ name: f.name, email: f.email, whatsapp: f.whatsapp })); } catch { /* تجاهل */ }
       if (window.fbq) fbq('track', 'Lead', { content_name: c.title });
       F.classList.add('hidden'); $('#sticky').classList.add('hidden');
