@@ -39,11 +39,11 @@ const safeNext = n => (n && /^[a-z0-9\-_.]+\.html(\?[^\s#]*)?$/i.test(n) ? n : '
 
 // «بتعلّم ١ ٢ ٣ ٤»: المسارات الأربعة بالقائمة، وصفحات الهبوط بالفوتر
 const TRACKS = [['english/', '١ الإنجليزي'], ['ai/', '٢ الذكاء الاصطناعي'], ['teacher/', '٣ المعلم الرقمي'], ['marketing/', '٤ التسويق']];
-const NAV = [...TRACKS, ['blog/', 'المقالات'], ['about.html', 'من نحن']];
+const NAV = [...TRACKS, ['resources/', 'المكتبة'], ['blog/', 'المقالات'], ['about.html', 'من نحن']];
 const COURSES_NAV = [['kids-english/', 'English for Kids'], ['adults-english/', 'احكي إنجليزي'], ['ai-basics/', 'إتقان الذكاء الاصطناعي'],
   ['digital-teacher/', 'كن معلم رقمي'], ['ialanak-yabee/', 'إعلانك يبيع'], ['ads-from-zero/', 'ماستر كلاس الإعلانات الممولة']];
 // الرئيسية وصفحات المسارات: ما في زر تسجيل أو واتساب بأول ٣٠٪ من الصفحة
-const QUIET = ['index.html', 'english/', 'ai/', 'teacher/', 'marketing/'];
+const QUIET = ['index.html', 'english/', 'ai/', 'teacher/', 'marketing/', 'resources/'];
 // الاسم المختصر: الأول + الأخير (فادي خالد الصبيحي -> فادي الصبيحي)
 const shortName = n => { const p = String(n || '').replace(/[\[\]]/g, '').trim().split(/\s+/); return p.length > 2 ? p[0] + ' ' + p[p.length - 1] : p.join(' '); };
 const initial = n => String(n || '؟').replace(/[\[\]]/g, '').trim().charAt(0) || '؟';
@@ -76,10 +76,10 @@ async function initHeader() {
   const CATS = catR.status === 'fulfilled' ? catR.value.categories : [];
   const SITE0 = siteR.status === 'fulfilled' ? siteR.value.site : {};
   const seg = location.pathname.split('/')[1] || '';
-  const here = seg === 'blog' ? 'blog/' : seg === 'resources' ? 'resources/' : TRACKS.some(([h]) => h === seg + '/') ? seg + '/' : (location.pathname.split('/').pop() || 'index.html');
+  const here = seg === 'blog' ? 'blog/' : seg === 'resources' || seg === 'free' ? 'resources/' : TRACKS.some(([h]) => h === seg + '/') ? seg + '/' : (location.pathname.split('/').pop() || 'index.html');
   const quiet = QUIET.includes(here);
   // زر الهيدر: بالرئيسية وصفحات المسارات «لاقي كورسك» (مش تسجيل)، وبباقي الصفحات حجز تقييم المستوى
-  const cta = quiet ? [here === 'index.html' ? '#doors' : here + '#courses', 'لاقي كورسك'] : ['assessment.html', 'احجز تقييم المستوى'];
+  const cta = quiet ? [here === 'index.html' ? '#doors' : here === 'resources/' ? 'index.html#doors' : here + '#courses', 'لاقي كورسك'] : ['assessment.html', 'احجز تقييم المستوى'];
 
   if (!document.querySelector('link[rel=icon]')) { const l = document.createElement('link'); l.rel = 'icon'; l.type = 'image/png'; l.href = 'favicon.png'; document.head.append(l); }
   const mega = () => {
@@ -158,7 +158,7 @@ async function initHeader() {
       <p class="fabout">أكاديمية آفاق رقمية بتعلّم ١ ٢ ٣ ٤: الإنجليزي، الذكاء الاصطناعي، المعلم الرقمي، والتسويق والإعلانات.</p></div>
     <div><h2 class="fh">المسارات</h2>${TRACKS.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}</div>
     <div><h2 class="fh">الكورسات</h2>${COURSES_NAV.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}</div>
-    <div><h2 class="fh">الموقع</h2><a href="index.html">الرئيسية</a><a href="courses.html">برامج الإنجليزي</a><a href="level-test.html">اختبر مستواك</a><a href="assessment.html">احجز تقييم المستوى</a><a href="stories.html">القصص المصورة</a><a href="blog/">المقالات</a><a href="resources/">كتيبات PDF</a><a href="about.html">من نحن</a><a href="contact.html">تواصل معنا</a><a href="privacy.html">الخصوصية</a><a href="terms.html">الشروط</a></div>
+    <div><h2 class="fh">الموقع</h2><a href="index.html">الرئيسية</a><a href="courses.html">برامج الإنجليزي</a><a href="level-test.html">اختبر مستواك</a><a href="assessment.html">احجز تقييم المستوى</a><a href="stories.html">القصص المصورة</a><a href="blog/">المقالات</a><a href="resources/">المكتبة: كتيبات وقصص</a><a href="about.html">من نحن</a><a href="contact.html">تواصل معنا</a><a href="privacy.html">الخصوصية</a><a href="terms.html">الشروط</a></div>
     <div><h2 class="fh">تواصل</h2>${waD ? `<a href="https://wa.me/${waD}" rel="noopener" target="_blank">واتساب</a>` : ''}${ct.email ? `<a href="mailto:${esc(ct.email)}" dir="ltr">${esc(ct.email)}</a>` : ''}<a href="${esc(igUrl(ig))}" rel="noopener" target="_blank">إنستغرام</a>${fb ? `<a href="${esc(fb)}" rel="noopener" target="_blank">فيسبوك</a>` : ''}</div>
   </div>
   <div class="wrap fcopy">© آفاق رقمية</div>`;
@@ -184,6 +184,8 @@ const FORM_MSG = {
   consent: 'لازم توافق على التواصل وسياسة الخصوصية لنكمل.',
   who: 'اختار جواب من القائمة لو سمحت.',
   goal: 'اختار شو أهم شي إلك لو سمحت.',
+  spec: 'اختار وضعك من القائمة لو سمحت.',
+  interest: 'اختار شو مهتم تتعلّم لو سمحت.',
   age: 'اكتب عمر الطفل لو سمحت.',
 };
 let ferrN = 0;
@@ -247,31 +249,80 @@ function libItem(o, kind) {
   };
 }
 const imgUrl = u => { u = String(u || '').trim(); const i = driveId(u); return i ? `https://drive.google.com/thumbnail?id=${i}&sz=w1200` : (u && okLink(u) ? u : ''); };
-const knownLead = () => { try { const l = JSON.parse(localStorage.getItem('afaq-lead') || 'null'); return l && l.name && l.email && l.whatsapp ? l : null; } catch { return null; } };
+/* ---------- بوابة الكتيبات والقصص: فورم وحدة، بتنعبّى مرة كل ٣٠ يوم على الجهاز ----------
+   كل كتيب بيبعت للشيت: source = booklet-<slug> و interest = كود الكورس (EN-K، EN-A، AI-L، DT-L، MK-L، GEN)،
+   عشان داتا كل مسار تضل لحالها (40-tech §٢، 22-crm). الاختصاص والاهتمام بيروحوا كمان بالـ message. */
+const WA_TEAM = '962796894302';
+const A02_SRC = ''; // فويس A02 (صفحة الشكر بعد الكتيب، ١٥ ث): حط رابط ملف الصوت هون وبيطلع لحاله
+const LEAD_DAYS = 30;
+const knownLead = () => {
+  try {
+    const l = JSON.parse(localStorage.getItem('afaq-lead') || 'null');
+    if (!(l && l.name && l.email && l.whatsapp)) return null;
+    if (!l.t) { l.t = Date.now(); localStorage.setItem('afaq-lead', JSON.stringify(l)); }
+    return Date.now() - l.t < LEAD_DAYS * 864e5 ? l : null;
+  } catch { return null; }
+};
+const saveLead = l => { try { localStorage.setItem('afaq-lead', JSON.stringify(l)); } catch { /* بدون تخزين */ } };
+const SPECS = ['ولي أمر', 'طالب', 'موظف', 'معلّم أو مدرّب', 'صاحب مشروع', 'بدوّر على شغل', 'غير هيك'];
+const INTERESTS = [['EN-K', 'إنجليزي لابني أو بنتي'], ['EN-A', 'إنجليزي إلي'], ['AI-L', 'الذكاء الاصطناعي'], ['DT-L', 'التدريس أونلاين (المعلم الرقمي)'], ['MK-L', 'التسويق والإعلانات'], ['GEN', 'لسا مش متأكد']];
+const TRACK_OF = c => ({ EN: 'en', AI: 'ai', DT: 'dt', MK: 'mk' })[String(c || '').slice(0, 2)] || 'gen';
+// رقم الواتساب بنفس قواعد صفحات الهبوط: أرقام عربية، 00، صفر بعد مفتاح الدولة، ومفتاح الدولة من المنطقة الزمنية للجهاز إذا ما انكتب
+const DIAL_TZ = { 'Asia/Amman': '962', 'Asia/Riyadh': '966', 'Asia/Dubai': '971', 'Asia/Qatar': '974', 'Asia/Bahrain': '973', 'Asia/Muscat': '968', 'Asia/Kuwait': '965',
+  'Asia/Damascus': '963', 'Africa/Cairo': '20', 'Asia/Baghdad': '964', 'Asia/Beirut': '961', 'Asia/Gaza': '970', 'Asia/Hebron': '970', 'Asia/Aden': '967',
+  'Africa/Tripoli': '218', 'Africa/Tunis': '216', 'Africa/Algiers': '213', 'Africa/Casablanca': '212', 'Africa/Khartoum': '249' };
+const DIAL_CODES = [...new Set(Object.values(DIAL_TZ))];
+function normWa(raw) {
+  let s = String(raw || '').replace(/[\u0660-\u0669]/g, c => String(c.charCodeAt(0) - 0x660)).replace(/[\u06F0-\u06F9]/g, c => String(c.charCodeAt(0) - 0x6F0)).replace(/[^\d+]/g, '');
+  if (s.indexOf('00') === 0) s = '+' + s.slice(2);
+  const plus = s.charAt(0) === '+';
+  let d = s.replace(/\D/g, '');
+  if (d.length < 8 || d.length > 16) return { ok: false, err: 'bad' };
+  const fix0 = x => { const c = DIAL_CODES.find(k => x.indexOf(k + '0') === 0); return c ? c + x.slice(c.length + 1) : x; };
+  let dial = ''; try { dial = DIAL_TZ[Intl.DateTimeFormat().resolvedOptions().timeZone] || ''; } catch { dial = ''; }
+  if (plus) { d = fix0(d); return d.length >= 8 && d.length <= 15 ? { ok: true, v: '+' + d } : { ok: false, err: 'bad' }; }
+  if (d.charAt(0) === '0') return dial ? { ok: true, v: '+' + dial + d.slice(1) } : { ok: false, err: 'cc' };
+  if (d.length >= 11) { d = fix0(d); return d.length <= 15 ? { ok: true, v: '+' + d } : { ok: false, err: 'bad' }; }
+  return dial ? { ok: true, v: '+' + dial + d } : { ok: false, err: 'cc' };
+}
 function libDialogs() {
   if ($('#libGate')) return;
   document.body.insertAdjacentHTML('beforeend', `<dialog id="libGate" aria-labelledby="lgT"><form class="dlg cform" id="lgF" novalidate>
     <button type="button" class="x" data-close>إغلاق ✕</button>
     <h3 id="lgT"></h3><p class="muted" id="lgS"></p>
     <label class="field"><span id="lgN">الاسم</span><input name="name" autocomplete="name" required maxlength="80"></label>
-    <label class="field">البريد الإلكتروني<input name="email" type="email" dir="ltr" inputmode="email" autocomplete="email" placeholder="name@example.com" required maxlength="120"></label>
-    <label class="field">رقم الواتساب (مع رمز الدولة)<input name="whatsapp" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="9627xxxxxxxx" required maxlength="30"></label>
-    <label class="field">لمين؟<select name="who" required><option value="">اختار</option><option>لابني أو بنتي</option><option>إلي أنا</option><option>لطلابي (أنا بدرّس)</option></select></label>
-    <label class="field">شو أهم شي إلك؟<select name="goal" required><option value="">اختار</option><option>المحادثة</option><option>المدرسة</option><option>الشغل</option><option>السفر</option><option>التدريس أونلاين</option></select></label>
+    <label class="field">الإيميل<input name="email" type="email" dir="ltr" inputmode="email" autocomplete="email" placeholder="name@example.com" required maxlength="120"></label>
+    <label class="field">رقم الواتساب<input name="whatsapp" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="+9627xxxxxxxx" required maxlength="30"></label>
+    <label class="field">شو وضعك؟<select name="spec" required><option value="">اختار</option>${SPECS.map(o => `<option>${o}</option>`).join('')}</select></label>
+    <label class="field">شو مهتم تتعلّم؟<select name="interest" required><option value="">اختار</option>${INTERESTS.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></label>
     <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;inset-inline-start:-9999px;width:1px;height:1px;opacity:0">
     <label class="check"><input type="checkbox" name="consent"><span>أوافق أن تتواصل معي آفاق رقمية على واتساب أو الإيميل. اطّلعت على <a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a>.</span></label>
     <p class="err hidden" role="alert" id="lgE"></p>
-    <button class="btn btn-coral btn-block" type="submit" id="lgB">افتح الآن</button>
-    <p class="muted form-note">بتعبّي بياناتك مرة وحدة، وبعدها بتفتح كل القصص والكتيبات على هالجهاز.</p>
+    <button class="btn btn-coral btn-block" type="submit" id="lgB">حمّل الآن</button>
+    <p class="muted form-note">بتعبّي بياناتك مرة وحدة، وبتفتح كل الكتيبات والقصص على هالجهاز لمدة شهر.</p>
   </form></dialog>
+  <dialog id="libThanks" aria-labelledby="ltT"><div class="dlg">
+    <button type="button" class="x" data-close>إغلاق ✕</button>
+    <h3 id="ltT">وصلك الملف؟</h3>
+    <p class="muted" id="ltS"></p>
+    <p>افتحه هلق وجرّب أول صفحة اليوم، ولو خمس دقايق بس. وإذا وقفت عند شي، ابعتلنا على واتساب ومنساعدك.</p>
+    <!-- A02: فويس صفحة الشكر (90-videos-voices). بيطلع بس لما A02_SRC فوق يكون فيه رابط -->
+    <audio id="a02" preload="none" controls hidden></audio>
+    <p class="cta-row"><a class="btn btn-coral" id="ltO" target="_blank" rel="noopener">افتح الكتيب</a><a class="btn btn-wa" id="ltW" target="_blank" rel="noopener">اسألنا على واتساب</a></p>
+  </div></dialog>
   <dialog id="libReader" class="reader" aria-labelledby="lrT"><div class="rbar">
     <h3 id="lrT"></h3><div class="ract"><a class="btn btn-line btn-sm hidden" id="lrD" target="_blank" rel="noopener">تحميل PDF</a><button type="button" class="btn btn-line btn-sm" data-close>إغلاق ✕</button></div>
   </div><div class="rbody" id="lrB"></div></dialog>`);
-  $$('#libGate [data-close], #libReader [data-close]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
+  $$('#libGate [data-close], #libReader [data-close], #libThanks [data-close]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
   $('#libReader').addEventListener('close', () => { $('#lrB').innerHTML = ''; });
+  $('#ltW').addEventListener('click', () => { if (window.fbq) fbq('track', 'Contact'); });
+  const a = $('#a02'); if (A02_SRC) { a.src = A02_SRC; a.hidden = false; }
 }
-// مسار الكتيب أو القصة للتحليلات: قوالب المعلّمين = dt، والباقي إنجليزي
-const libTrack = it => /معلّ?م|first-course|كورس/.test((it.title || '') + ' ' + (it.dl || '') + ' ' + (it.read || '')) ? 'dt' : 'en';
+// مسار القصة أو الكتيب للتحليلات: قوالب المعلّمين = dt، والباقي إنجليزي
+const libTrack = it => it.track || (/معلّ?م|first-course|كورس/.test((it.title || '') + ' ' + (it.dl || '') + ' ' + (it.read || '')) ? 'dt' : 'en');
+// كود الكورس لكل عنصر: الكتيبات معلّمة؛ القصص حسب المستوى (الكبار = EN-A)
+const libCode = it => it.code || (it.kind === 'story' ? (/^الكبار/.test(it.label || '') ? 'EN-A' : 'EN-K') : libTrack(it) === 'dt' ? 'DT-L' : 'EN-K');
+const localPdf = it => it.pdf || (it.read && /^[\w\-\/.]+\.pdf$/i.test(it.read) ? '/' + it.read.replace(/^\//, '') : '');
 function libRead(it) {
   if (it.href) { location.href = it.href; return; }
   libDialogs();
@@ -284,31 +335,67 @@ function libRead(it) {
     : `<div class="rlink"><p>${it.kind === 'story' ? 'القصة' : 'الكتيب'} بيفتح بصفحة جديدة.</p><a class="btn btn-coral" target="_blank" rel="noopener" href="${esc(it.read)}">افتح الآن</a></div>`;
   $('#libReader').showModal();
 }
+// إرسال صف للشيت (ما منستنى الرد: الملف لازم يفتح بنفس الضغطة)
+function libSend(it, l, extra) {
+  const code = libCode(it), sp = INTERESTS.find(([v]) => v === l.interest);
+  const src = it.slug ? 'booklet-' + it.slug : it.kind === 'story' ? 'قصة' : 'كتيب';
+  api('/leads', { method: 'POST', body: { name: l.name, email: l.email, whatsapp: l.whatsapp, website: l.website || '', interest: code, goal: sp ? sp[1] : '',
+    message: [(it.kind === 'story' ? 'قصة: ' : 'كتيب: ') + it.title, 'الكود: ' + code, 'الاختصاص: ' + (l.spec || '-'), 'الاهتمام: ' + (sp ? sp[1] : '-'), extra].filter(Boolean).join(' · '),
+    source: src, utm: utmString() } }).catch(() => { /* الملف بيفتح حتى لو الإرسال فشل */ });
+  return src;
+}
+// بعد الفورم أو للزائر المعروف: الملف بيفتح بصفحة جديدة، وبتطلع رسالة شكر فيها زر الملف وواتساب
+function bookletDeliver(it, fresh) {
+  const pdf = localPdf(it), code = libCode(it), track = TRACK_OF(code);
+  const w = window.open(pdf, '_blank'); try { if (w) w.opener = null; } catch { /* تجاهل */ }
+  if (window.afaqTrack) afaqTrack('file_download', { track, course: code, source: it.slug ? 'booklet-' + it.slug : 'booklet', file_name: pdf.split('/').pop().slice(0, 100), link_url: pdf, method: fresh ? 'gate' : 'remembered' });
+  libDialogs();
+  $('#ltS').textContent = `«${it.title}» بيفتح بصفحة جديدة. إذا ما فتح، اضغط «افتح الكتيب».`;
+  const o = $('#ltO'); o.href = pdf; o.dataset.file = pdf.split('/').pop(); o.dataset.track = track;
+  $('#ltW').href = 'https://wa.me/' + WA_TEAM + '?text=' + encodeURIComponent(it.wa || `أهلاً آفاق رقمية، حمّلت «${it.title}» وعندي سؤال.`);
+  $('#libThanks').showModal();
+}
 function libOpen(it) {
-  if (knownLead()) return libRead(it);
+  const pdf = localPdf(it), known = knownLead();
+  if (known) {
+    // زائر معروف: ما منسأل مرة تانية. أول مرة بكورس جديد منسجّل صف للكورس هاد بس (بدون بكسل Lead)
+    const code = libCode(it), codes = known.codes || [];
+    if (it.slug && !codes.includes(code)) { libSend(it, known, 'بيانات محفوظة على الجهاز'); known.codes = codes.concat(code); saveLead(known); }
+    return pdf ? bookletDeliver(it, false) : libRead(it);
+  }
   libDialogs();
   const g = $('#libGate'), F = $('#lgF'), story = it.kind === 'story';
   $('#lgT').textContent = it.title;
   $('#lgS').textContent = story ? 'عبّي بياناتك مرة وحدة وبتفتح القصة معك فوراً.' : 'عبّي بياناتك مرة وحدة وبيفتح الكتيب معك فوراً.';
   $('#lgN').textContent = story && !/^الكبار/.test(it.label || '') ? 'اسم ولي الأمر' : 'الاسم';
+  $('#lgB').textContent = story ? 'افتح القصة' : 'حمّل الآن';
+  F.elements.interest.value = libCode(it);
   $('#lgE').classList.add('hidden'); liveFix(F);
-  F.onsubmit = async e => {
+  F.onsubmit = e => {
     e.preventDefault();
-    const f = Object.fromEntries(new FormData(F)), err = $('#lgE'), B = $('#lgB');
-    err.classList.add('hidden');
-    if (!checkForm(F, ['name', 'email', 'whatsapp', 'who', 'goal', 'consent'])) return;
-    B.disabled = true; B.textContent = 'لحظة…';
-    try {
-      await api('/leads', { method: 'POST', body: { name: f.name.trim(), email: f.email.trim(), whatsapp: f.whatsapp.trim(), website: f.website, interest: it.title, message: 'لمين: ' + f.who + ' · أهم شي: ' + f.goal, source: story ? 'قصة' : 'كتيب', utm: utmString() } });
-      try { localStorage.setItem('afaq-lead', JSON.stringify({ name: f.name.trim(), email: f.email.trim(), whatsapp: f.whatsapp.trim() })); } catch { /* تجاهل */ }
-      if (window.fbq) fbq('track', 'Lead', { content_name: it.title, content_category: story ? 'story' : 'booklet' });
-      if (window.afaqTrack) afaqTrack('generate_lead', { track: libTrack(it), source: story ? 'story' : 'booklet', item: String(it.title || '').slice(0, 80) });
-      g.close(); libRead(it);
-    } catch (x) { err.textContent = x.message; err.classList.remove('hidden'); }
-    finally { B.disabled = false; B.textContent = 'افتح الآن'; }
+    const f = Object.fromEntries(new FormData(F));
+    if (!checkForm(F, ['name', 'email', 'whatsapp', 'spec', 'interest', 'consent'])) return;
+    const ph = normWa(f.whatsapp);
+    if (!ph.ok) { const el = F.elements.whatsapp; fieldErr(el, ph.err === 'cc' ? 'اكتب الرقم مع مفتاح الدولة، مثل \u2066+962…\u2069' : FORM_MSG.whatsapp); el.focus(); return; }
+    const code = libCode(it), track = TRACK_OF(code);
+    const l = { name: f.name.trim(), email: f.email.trim().toLowerCase(), whatsapp: ph.v, spec: f.spec, interest: f.interest, website: f.website, t: Date.now(), codes: [code] };
+    const src = libSend(it, l);
+    delete l.website; saveLead(l);
+    if (window.fbq) fbq('track', 'Lead', { content_name: code, content_category: track.toUpperCase(), content_ids: [code], course_title: String(it.title || '').slice(0, 80) });
+    if (window.afaqTrack) afaqTrack('generate_lead', { track, course: code, source: src });
+    g.close();
+    if (pdf) bookletDeliver(it, true); else libRead(it);
   };
   g.showModal();
 }
+// أي زر أو رابط عليه data-booklet (المكتبة، صفحة الكتيب، المسارات، الرئيسية) بيفتح نفس البوابة
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-booklet]');
+  if (!b) return;
+  e.preventDefault();
+  const d = b.dataset;
+  libOpen({ kind: 'booklet', slug: d.booklet, title: d.title || '', code: d.code || 'GEN', track: TRACK_OF(d.code), pdf: d.pdf, wa: d.wa || '' });
+});
 async function libLoad({ tab, kind, grid, count, builtins = [], rows, coverFor, tools }) {
   if (!rows) { try { rows = ((await api('/library?tab=' + tab)).items) || []; } catch { rows = []; } }
   const all = rows.map(o => libItem(o, kind)).filter(Boolean).concat(builtins.map(o => libItem(o, kind)).filter(Boolean));

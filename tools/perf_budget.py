@@ -26,7 +26,8 @@ PAGES = ['index.html', 'english/index.html', 'ai/index.html', 'teacher/index.htm
          'kids-english/index.html', 'adults-english/index.html', 'ai-basics/index.html',
          'digital-teacher/index.html', 'ialanak-yabee/index.html', 'ads-from-zero/index.html',
          'courses.html', 'program.html', 'level-test.html', 'assessment.html', 'stories.html',
-         'resources/index.html', 'blog/index.html', 'about.html', 'contact.html']
+         'resources/index.html', 'blog/index.html', 'about.html', 'contact.html',
+         'free/ai-4-questions/index.html', 'free/kids-english-at-home/index.html']
 LANDING = {'kids-english', 'adults-english', 'ai-basics', 'digital-teacher', 'ialanak-yabee', 'ads-from-zero'}
 
 

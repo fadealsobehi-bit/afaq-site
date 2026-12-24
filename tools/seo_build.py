@@ -28,6 +28,8 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from booklets import BOOKLETS, TRACK_NAMES  # noqa: E402  (library: /free/<slug>/)
 SITE = 'https://afaqskills.com'
 BRAND = 'آفاق رقمية'
 SUFFIX = ' | ' + BRAND
@@ -120,10 +122,14 @@ PAGES = {
     'blog/cat-teacher/index.html': ('التدريس أونلاين للمعلمين: مقالات وأدلة' + SUFFIX,
                                     'أدلة عملية للمعلمين وأصحاب الخبرات عن التدريس أونلاين: كيف تبدأ، وتصمم الدروس، وتسعّر الكورس، وتحصل على أول طالب.',
                                     '/blog/cat-teacher/', '0.6'),
-    'resources/index.html': ('كتيبات إنجليزي PDF للتحميل' + SUFFIX,
-                             'كتيبات وخطط وقوالب PDF للتحميل من آفاق رقمية: خطة ٣٠ يوم لتعليم طفلك الإنجليزي بالبيت، وعادات يومية للكبار، وقالب للمعلّمين.',
-                             '/resources/', '0.5'),
+    'resources/index.html': ('مكتبة آفاق: كتيبات PDF وقصص إنجليزي للتحميل' + SUFFIX,
+                             'كتيبات PDF قصيرة لكل مسار: قصص إنجليزي للأطفال ودليل للأهل، خطة ٣٠ يوم للكبار، أوامر الذكاء الاصطناعي، ورقة للمعلم الرقمي، وقوائم فحص الإعلانات.',
+                             '/resources/', '0.7'),
 }
+# one indexable page per booklet (data: tools/booklets.py, pages: tools/free_build.py)
+BOOKLET_PAGES = {f"free/{b['slug']}/index.html": b for b in BOOKLETS}
+for _p, _b in BOOKLET_PAGES.items():
+    PAGES[_p] = (_b['seo_title'], _b['seo_desc'], f"/free/{_b['slug']}/", '0.6')
 # track hubs: name in the breadcrumb + the landing pages each one lists (only courses that have a page)
 HUBS = {
     'english/index.html': ('الإنجليزي', [('English for Kids', '/kids-english/'), ('احكي إنجليزي', '/adults-english/')]),
@@ -317,14 +323,37 @@ for path, (title, desc, url, prio) in PAGES.items():
             items.append((name, url))
         graph += [{'@type': 'CollectionPage', 'url': SITE + url, 'name': name, 'inLanguage': 'ar',
                    'isPartOf': {'@id': WEB_ID}}, crumbs(items)]
-    elif path in ('level-test.html', 'assessment.html', 'stories.html', 'courses.html', 'resources/index.html', 'contact.html'):
+    elif path == 'resources/index.html':
+        graph += [{'@type': 'CollectionPage', 'url': SITE + url, 'name': title.replace(SUFFIX, ''), 'inLanguage': 'ar',
+                   'isPartOf': {'@id': WEB_ID}, 'publisher': {'@id': ORG_ID},
+                   'mainEntity': {'@type': 'ItemList', 'itemListElement': [
+                       {'@type': 'ListItem', 'position': i + 1, 'name': b['title'], 'url': f"{SITE}/free/{b['slug']}/"}
+                       for i, b in enumerate(BOOKLETS)]}},
+                  crumbs([('الرئيسية', '/'), ('المكتبة', url)])]
+    elif path in BOOKLET_PAGES:
+        b = BOOKLET_PAGES[path]
+        tname, thub, _ = TRACK_NAMES[b['track']]
+        doc = {'@type': 'DigitalDocument', '@id': SITE + url + '#document', 'name': b['title'],
+               'description': b['seo_desc'], 'inLanguage': 'ar', 'encodingFormat': 'application/pdf',
+               'url': SITE + url, 'image': f"{SITE}/free/covers/{b['slug']}-card.webp",
+               'learningResourceType': b['kind'], 'audience': {'@type': 'Audience', 'audienceType': b['who']},
+               'publisher': {'@id': ORG_ID}, 'author': {'@id': ORG_ID}, 'isPartOf': {'@id': SITE + '/resources/'}}
+        if b['track'] != 'gen':
+            doc['about'] = {'@type': 'Thing', 'name': 'المسار ' + tname, 'url': SITE + thub}
+        graph += [{'@type': 'WebPage', 'url': SITE + url, 'name': b['title'], 'inLanguage': 'ar',
+                   'isPartOf': {'@id': WEB_ID}, 'mainEntity': {'@id': SITE + url + '#document'},
+                   'primaryImageOfPage': f"{SITE}/free/covers/{b['slug']}-card.webp"}, doc,
+                  crumbs([('الرئيسية', '/'), ('المكتبة', '/resources/'), (b['title'], url)])]
+    elif path in ('level-test.html', 'assessment.html', 'stories.html', 'courses.html', 'contact.html'):
         graph += [{'@type': 'WebPage', 'url': SITE + url, 'name': title.replace(SUFFIX, ''), 'inLanguage': 'ar',
                    'isPartOf': {'@id': WEB_ID}, 'publisher': {'@id': ORG_ID}}]
     faq = faq_from(body)
     if faq:
         graph.append({'@type': 'FAQPage', 'url': SITE + url, 'mainEntity': faq})
     check_len(path, title, desc)
-    apply(path, title, head_block(title, desc, url, extra_ld=graph or None))
+    # og/twitter: PNG (WhatsApp and some apps don't preview WebP); the page itself uses the WebP files
+    img = f"{SITE}/free/covers/{BOOKLET_PAGES[path]['slug']}-card.png" if path in BOOKLET_PAGES else OG_IMAGE
+    apply(path, title, head_block(title, desc, url, extra_ld=graph or None, image=img))
     sitemap.append((SITE + url, git_date(path), prio))
 
 # ---- noindex pages
@@ -500,7 +529,9 @@ lines += ['', '## اختبار المستوى والقصص والكتيبات',
           f'- [اختبار تحديد مستوى الإنجليزية]({SITE}/level-test.html): {PAGES["level-test.html"][1]}',
           f'- [تقييم مستوى واستشارة قبل التسجيل]({SITE}/assessment.html): {PAGES["assessment.html"][1]}',
           f'- [قصص إنجليزي مصورة للأطفال والكبار]({SITE}/stories.html): {PAGES["stories.html"][1]}',
-          f'- [كتيبات PDF]({SITE}/resources/): {PAGES["resources/index.html"][1]}',
+          f'- [المكتبة: كتيبات PDF]({SITE}/resources/): {PAGES["resources/index.html"][1]}']
+lines += [f"- [{b['title']}]({SITE}/free/{b['slug']}/): {b['seo_desc']}" for b in BOOKLETS]
+lines += [
           '', '## عن الأكاديمية',
           f'- [من نحن]({SITE}/about.html): {PAGES["about.html"][1]}',
           f'- [تواصل معنا]({SITE}/contact.html): {PAGES["contact.html"][1]}']
