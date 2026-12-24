@@ -172,7 +172,7 @@ footer a{color:#A8B0D3;display:inline-block;padding:12px 6px}
 @media(max-width:600px){.hg{gap:20px!important}.htxt{display:contents!important}.htxt>*{order:3}.htxt>:nth-child(-n+3){order:1}.htxt>:first-child{justify-self:start}.hg>.hgv{order:2}}
 </style>
 <script src="/analytics.js?v=f5a9ac81" defer></script>
-<script src="/vfacade.js?v=e0dfcaf0" defer></script>
+<script src="/vfacade.js?v=25450581" defer></script>
 </head>
 <body>
 <header>
@@ -208,8 +208,6 @@ footer a{color:#A8B0D3;display:inline-block;padding:12px 6px}
       <div class="vid">
         <iframe id="vid" data-src="https://player.vimeo.com/video/1257568560?autoplay=1&amp;loop=0&amp;playsinline=1&amp;autopause=0&amp;title=0&amp;byline=0&amp;portrait=0&amp;dnt=1&amp;unmute_button=0" title="فيديو تعريف من آفاق رقمية عن الإعلانات الممولة" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
       </div>
-      <button type="button" id="sndOn" class="snd pulse"><svg width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>شغّل الصوت</button>
-      <button type="button" id="sndOff" class="snd off" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4z"/></svg>كتم الصوت</button>
     </div>
   </div>
 </section>
@@ -629,34 +627,6 @@ footer a{color:#A8B0D3;display:inline-block;padding:12px 6px}
   addEventListener('resize', onScroll, { passive: true });
   onScroll();
 
-  // الفيديو: بيشتغل لحاله، وبيجرّب الصوت، وإذا المتصفح منعه بيضل مكتوم مع زر «شغّل الصوت»
-  var vid = document.getElementById('vid'), bOn = document.getElementById('sndOn'), bOff = document.getElementById('sndOff');
-  var soundDone = false, userMuted = false, readyAt = 0, visible = true, ended = false;
-  function send(method, value) { if (vid && vid.contentWindow) vid.contentWindow.postMessage(JSON.stringify(value === undefined ? { method: method } : { method: method, value: value }), 'https://player.vimeo.com'); }
-  function showSound(isOn) { bOn.hidden = isOn; bOff.hidden = !isOn; }
-  function soundOn(restart) { send('setMuted', false); send('setVolume', 1); if (restart === true) { ended = false; send('setCurrentTime', 0); send('play'); } setTimeout(function () { send('getMuted'); }, 900); soundDone = true; userMuted = false; showSound(true); }
-  bOn.addEventListener('click', function () { soundOn(true); });
-  bOff.addEventListener('click', function () { send('setMuted', true); userMuted = true; soundDone = false; showSound(false); });
-  document.addEventListener('click', function (e) {
-    if (soundDone || userMuted || !visible || ended) return;
-    if (e.target && e.target.closest && e.target.closest('a,button,input,select,textarea,label,summary')) return;
-    soundOn();
-  }, true);
-  addEventListener('message', function (e) {
-    if (!/^https:\/\/player\.vimeo\.com$/.test(String(e.origin))) return;
-    var d = e.data; try { if (typeof d === 'string') d = JSON.parse(d); } catch (err) { return; }
-    if (!d) return;
-    if (d.event === 'ready') { readyAt = Date.now(); send('addEventListener', 'volumechange'); send('addEventListener', 'ended'); send('addEventListener', 'finish'); send('addEventListener', 'play'); send('getMuted'); setTimeout(function () { send('getMuted'); }, 1500); setTimeout(function () { send('getMuted'); }, 3000); }
-    if (d.event === 'volumechange') send('getMuted');
-    if (d.event === 'ended' || d.event === 'finish') ended = true;
-    if (d.event === 'play' && ended) ended = false; // the visitor pressed Replay
-    var muted = d.method === 'getMuted' ? d.value : undefined;
-    if (muted === false && !soundDone && readyAt && Date.now() - readyAt > 2500) { soundDone = true; showSound(true); }
-    if (muted === true && soundDone) { soundDone = false; showSound(false); }
-  });
-  if ('IntersectionObserver' in window && vid) {
-    new IntersectionObserver(function (es) { var v = es[0].isIntersecting; if (v !== visible && !ended) send(v ? 'play' : 'pause'); visible = v; }, { threshold: 0.25 }).observe(vid);
-  }
 })();
 </script>
 <noscript><p style="padding:24px;text-align:center">للاشتراك أو أي سؤال راسلنا على واتساب: +962 79 689 4302</p></noscript>

@@ -29,7 +29,8 @@
 <link rel="stylesheet" href="style.css?v=20261224b">
 <link rel="icon" type="image/png" href="/favicon.png"><script src="/preview.js"></script>
 <!-- Google Search Console: الصق الرمز بـ content وشيل علامات التعليق --><!-- <meta name="google-site-verification" content=""> -->
-<script src="/analytics.js?v=f5a9ac81" defer></script></head>
+<script src="/analytics.js?v=f5a9ac81" defer></script>
+<script src="/vfacade.js?v=25450581" defer></script></head>
 <body>
 <header class="top"><div class="wrap nav"><a href="index.html" class="brand"><img src="logo-88.webp" alt="" width="44" height="44">آفاق رقمية</a><nav class="menu" aria-label="التنقل الرئيسي"><a href="english/">١ الإنجليزي</a><a href="ai/">٢ الذكاء الاصطناعي</a><a href="teacher/">٣ المعلم الرقمي</a><a href="marketing/">٤ التسويق</a><a href="resources/">المكتبة</a><a href="blog/">المقالات</a><a href="about.html">من نحن</a></nav></div></header>
 
@@ -139,14 +140,11 @@
   <dialog id="tbox" aria-label="رأي مكبّر"><button type="button" class="x" id="tclose">إغلاق ✕</button><img id="timg" alt=""></dialog>
 </section>
 
-<section class="sec" id="intro" hidden>
+<section class="sec" id="intro">
   <div class="wrap">
     <div class="vwrap">
-      <button type="button" class="vposter" id="vplay" aria-label="شغّل الفيديو: آفاق بتعلّم ١ ٢ ٣ ٤">
-        <img id="vthumb" alt="" width="1280" height="720" hidden>
-        <span class="vbtn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 20 12 8 19 8 5"/></svg></span>
-        <span class="vcap">شوف بنص دقيقة: بتعلّم ١ ٢ ٣ ٤</span>
-      </button>
+      <span class="vcap vfc">شوف بنص دقيقة: بتعلّم ١ ٢ ٣ ٤</span>
+      <iframe data-src="https://player.vimeo.com/video/1257826575?title=0&amp;byline=0&amp;portrait=0&amp;playsinline=1&amp;autoplay=1&amp;muted=1&amp;autopause=0&amp;dnt=1&amp;unmute_button=0" title="فيديو: آفاق بتعلّم ١ ٢ ٣ ٤" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
     </div>
   </div>
 </section>
@@ -220,24 +218,7 @@ initHeader();
   $('#tnext').onclick = () => car.scrollBy({ left: -step(), behavior: sm });
   $('#tprev').onclick = () => car.scrollBy({ left: step(), behavior: sm });
 })();
-(async () => {
-  // الفيديو التعريفي: تحت (مش بأول شاشة)، وبينحمّل بس بعد الضغط
-  try {
-    const { site } = await api('/site');
-    if (site.video && site.video.id) {
-      const v = site.video; $('#intro').hidden = false;
-      if (v.thumb) { const t = $('#vthumb'); t.src = v.thumb; t.hidden = false; }
-      $('#vplay').onclick = () => {
-        const f = document.createElement('iframe');
-        f.src = 'https://player.vimeo.com/video/' + v.id + '?title=0&byline=0&portrait=0&playsinline=1&autoplay=1&dnt=1' + (v.h ? '&h=' + v.h : '');
-        f.allow = 'autoplay; fullscreen; picture-in-picture'; f.allowFullscreen = true; f.title = 'فيديو: آفاق بتعلّم ١ ٢ ٣ ٤';
-        f.referrerPolicy = 'strict-origin-when-cross-origin';
-        $('.vwrap').replaceChildren(f);
-        if (window.afaqTrack) afaqTrack('video_play', { video: v.id, mode: 'tap' });
-      };
-    }
-  } catch { /* بدون فيديو */ }
-})();
+// الفيديو التعريفي (V01) بالـ HTML فوق: vfacade.js بيشغّله لحاله صامت أول ما يبين، مع زر «شغّل الصوت». ما بيتحمّل شي من Vimeo قبل ما يقرّب
 </script>
 </body>
 </html>
