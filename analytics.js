@@ -11,7 +11,7 @@
      level_test_complete  خلص اختبار المستوى       level, score */
 (function () {
   'use strict';
-  var GA4_ID = ''; // ← هون، مثلاً 'G-ABC123XYZ'
+  var GA4_ID = 'G-W4TZYP123Y'; // ← هون، مثلاً 'G-ABC123XYZ'
 
   var real = !!location.hostname && !/claude|anthropic|localhost|127\.0\.0\.1/i.test(location.hostname);
   var on = !!(GA4_ID && real);
