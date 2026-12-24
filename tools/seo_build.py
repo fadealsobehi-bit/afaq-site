@@ -30,6 +30,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from booklets import BOOKLETS, TRACK_NAMES  # noqa: E402  (library: /free/<slug>/)
+from stories_data import STORY_PAGES, seo_title as story_title, seo_desc as story_desc, summary_of, topic_of  # noqa: E402
 SITE = 'https://afaqskills.com'
 BRAND = 'آفاق رقمية'
 SUFFIX = ' | ' + BRAND
@@ -95,7 +96,7 @@ PAGES = {
     'assessment.html': ('احجز تقييم مستوى الإنجليزي' + SUFFIX,
                         'احجز تقييم مستوى واستشارة لطفلك أو لنفسك قبل التسجيل في كورسات الإنجليزي المباشرة من آفاق رقمية، وبنرشّح لك المجموعة المناسبة.',
                         '/assessment.html', '0.7'),
-    'stories.html': ('قصص إنجليزي مصورة للأطفال والكبار' + SUFFIX,
+    'stories.html': ('قصص إنجليزي مصورة مترجمة للأطفال والكبار' + SUFFIX,
                      '٦٠ قصة قصيرة مصورة بالإنجليزي مع الترجمة للعربي، مرتّبة حسب المستوى: ٤ مستويات للأطفال ومستويين للكبار، وبتقرأها أونلاين على الموقع.',
                      '/stories.html', '0.8'),
     'about.html': ('من نحن: أكاديمية آفاق رقمية للتعلّم أونلاين' + SUFFIX,
@@ -110,9 +111,15 @@ PAGES = {
     'terms.html': ('شروط التسجيل' + SUFFIX,
                    'شروط التسجيل والحضور في برامج الإنجليزي المباشرة من آفاق رقمية للأطفال والكبار.',
                    '/terms.html', '0.2'),
-    'blog/index.html': ('مقالات تعلّم الإنجليزية للأطفال والكبار' + SUFFIX,
-                        'مقالات وأدلة عملية من آفاق رقمية: تعليم الإنجليزية للأطفال في البيت، وتعلّم الإنجليزي للكبار من الصفر والمحادثة، والتدريس أونلاين.',
+    'blog/index.html': ('مقالات آفاق رقمية: إنجليزي وذكاء اصطناعي وتعليم وتسويق',
+                        'مقالات وأدلة عملية من آفاق رقمية: الإنجليزية للأطفال والكبار، والذكاء الاصطناعي للمبتدئين، والتدريس أونلاين، وإعلانات فيسبوك وإنستغرام.',
                         '/blog/', '0.7'),
+    'blog/cat-ai/index.html': ('تعلّم الذكاء الاصطناعي للمبتدئين: مقالات وأدلة' + SUFFIX,
+                               'أدلة عملية لتعلّم الذكاء الاصطناعي من الصفر: كيف تكتب أمر ChatGPT صحيح، وتختار بين الأدوات، وتختار كورس ذكاء اصطناعي يناسبك.',
+                               '/blog/cat-ai/', '0.6'),
+    'blog/cat-marketing/index.html': ('إعلانات فيسبوك وإنستغرام: مقالات وأدلة' + SUFFIX,
+                                      'أدلة عملية لأصحاب المشاريع عن الإعلانات الممولة: الجمهور المستهدف، وترويج المنشور أم مدير الإعلانات، وكيف تتعلّم Meta Ads من الصفر.',
+                                      '/blog/cat-marketing/', '0.6'),
     'blog/cat-kids/index.html': ('تعليم الإنجليزية للأطفال: نصائح للأهل' + SUFFIX,
                                  'مقالات عملية لأهالي الأطفال من ٦ إلى ١٣ سنة: كيف يتعلم طفلك الإنجليزية في البيت، والفونكس، ومعرفة مستواه، واختيار الكورس المناسب.',
                                  '/blog/cat-kids/', '0.6'),
@@ -144,7 +151,9 @@ NOINDEX = {
 }
 CATS = {'cat-kids': ('إنجليزي الأطفال', '/blog/cat-kids/'),
         'cat-adults': ('إنجليزي الكبار', '/blog/cat-adults/'),
-        'cat-teacher': ('المعلّم الرقمي', '/blog/cat-teacher/')}
+        'cat-ai': ('الذكاء الاصطناعي', '/blog/cat-ai/'),
+        'cat-teacher': ('المعلّم الرقمي', '/blog/cat-teacher/'),
+        'cat-marketing': ('التسويق والإعلانات', '/blog/cat-marketing/')}
 CAT_BY_LABEL = {v[0]: k for k, v in CATS.items()}
 
 # article title overrides: (keyword-led, <= 60 chars). Default: H1 + suffix, or H1 alone if too long.
@@ -374,7 +383,10 @@ for fp in sorted(glob.glob(os.path.join(ROOT, 'blog/*/index.html'))):
     h1 = text(re.search(r'<h1>(.*?)</h1>', body).group(1))
     old_desc = re.search(r'<meta name="description" content="(.*?)"', s)
     desc = ARTICLE_DESC.get(slug) or html.unescape(old_desc.group(1))
-    title = ARTICLE_TITLES.get(slug) or (h1 + SUFFIX if len(h1 + SUFFIX) <= 60 else h1)
+    cur = re.search(r'<title>(.*?)</title>', s, re.S)
+    cur = html.unescape(cur.group(1)).strip() if cur else ''
+    title = (ARTICLE_TITLES.get(slug) or (cur if cur.endswith(SUFFIX) and len(cur) <= 60 else None)
+             or (h1 + SUFFIX if len(h1 + SUFFIX) <= 60 else h1))
     url = f'/blog/{slug}/'
     meta = re.search(r'class="muted ameta">(.*?)</p>', body)
     cat_label, published = None, None
@@ -405,6 +417,32 @@ for fp in sorted(glob.glob(os.path.join(ROOT, 'blog/*/index.html'))):
     apply(path, title, head_block(title, desc, url, og_type='article', extra_ld=graph))
     sitemap.append((SITE + url, git_date(path), '0.6'))
     articles.append((cat, h1, url, desc))
+
+# ---- story pages (data: tools/stories_data.py, pages: tools/stories_build.py)
+story_rows = []
+for path, st in STORY_PAGES.items():
+    if not os.path.isfile(os.path.join(ROOT, path)):
+        continue
+    url = f"/stories/{st['slug']}/"
+    title, desc = story_title(st), story_desc(st)
+    lv = st['level']
+    work = {'@type': 'CreativeWork', '@id': SITE + url + '#story', 'name': st['title'],
+            'alternateName': 'قصة ' + st['title'] + ' بالإنجليزي مع الترجمة', 'description': summary_of(st),
+            'genre': 'قصة قصيرة مصورة', 'inLanguage': ['en', 'ar'], 'image': SITE + '/' + st['cover'],
+            'educationalLevel': st['label'] + ' (' + lv['cefr'] + ')', 'learningResourceType': 'قصة إنجليزي مصورة مع الترجمة',
+            'audience': {'@type': 'EducationalAudience', 'educationalRole': 'student',
+                         'audienceType': 'أطفال من ٦ إلى ١٣ سنة' if lv['kids'] else 'كبار يتعلّمون الإنجليزية'},
+            'publisher': {'@id': ORG_ID}, 'author': {'@id': ORG_ID}, 'isPartOf': {'@id': SITE + '/stories.html'}}
+    if topic_of(st):
+        work['about'] = topic_of(st)
+    graph = [{'@type': 'WebPage', 'url': SITE + url, 'name': title.replace(SUFFIX, ''), 'inLanguage': 'ar',
+              'isPartOf': {'@id': WEB_ID}, 'mainEntity': {'@id': SITE + url + '#story'},
+              'primaryImageOfPage': SITE + '/' + st['cover']}, work,
+             crumbs([('الرئيسية', '/'), ('القصص المصورة', '/stories.html'), (st['title'], url)])]
+    check_len(path, title, desc)
+    apply(path, title, head_block(title, desc, url, extra_ld=graph))
+    sitemap.append((SITE + url, git_date(path), '0.5'))
+    story_rows.append((st, title, url, desc))
 
 # ---- course pages (one HTML file, content chosen by ?c=slug in the browser)
 courses = {}
@@ -492,7 +530,8 @@ def ensure_scripts(path):
 GSC_META = '<!-- Google Search Console: الصق الرمز بـ content وشيل علامات التعليق --><!-- <meta name="google-site-verification" content=""> -->'
 PUBLIC = (list(PAGES) + list(NOINDEX) + ['program.html', 'instructor.html']
           + [f'blog/{a[2].split("/")[2]}/index.html' for a in articles]
-          + [slug + '/index.html' for slug in LANDING])
+          + [slug + '/index.html' for slug in LANDING]
+          + [f"stories/{r[0]['slug']}/index.html" for r in story_rows])
 for path in PUBLIC:
     ensure_scripts(path)
 
@@ -535,6 +574,8 @@ lines += [
           '', '## عن الأكاديمية',
           f'- [من نحن]({SITE}/about.html): {PAGES["about.html"][1]}',
           f'- [تواصل معنا]({SITE}/contact.html): {PAGES["contact.html"][1]}']
+lines += ['', '## القصص المصورة: صفحة لكل قصة (أول صفحتين مع الترجمة وكلمات القصة)']
+lines += [f"- [{st['title']} ({st['label']})]({SITE}{url}): {summary_of(st)}" for st, _t, url, _d in story_rows]
 for cat, (label, curl) in CATS.items():
     lines += ['', f'## مقالات: {label}', f'- [كل مقالات {label}]({SITE}{curl})']
     for c, h1, url, desc in articles:

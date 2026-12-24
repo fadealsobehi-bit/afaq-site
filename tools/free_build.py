@@ -17,7 +17,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from booklets import BOOKLETS, LEGACY, TRACK_NAMES  # noqa: E402
+from booklets import BOOKLETS, LEGACY, STORY_BOOK_OF_LEGACY, TRACK_NAMES  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AR = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
@@ -40,7 +40,8 @@ def dl_attrs(slug, title, code, pdf, wa=''):
 
 
 def dl_button(b, cls='btn btn-coral', label='حمّل الكتيب'):
-    return (f'<button type="button" class="{cls}" {dl_attrs(b["slug"], b["title"], b["code"], "/free/" + b["slug"] + ".pdf", b.get("thanks_wa", ""))}>'
+    pdf = b.get('pdf') or '/free/' + b['slug'] + '.pdf'
+    return (f'<button type="button" class="{cls}" {dl_attrs(b.get("dl_slug", b["slug"]), b["title"], b["code"], pdf, b.get("thanks_wa", ""))}>'
             f'{label}</button>')
 
 
@@ -146,8 +147,54 @@ def booklet_page(b):
     <div class="bkp-p">{after}</div>
     <p class="links-row"><a href="resources/">كل كتيبات المكتبة</a>{stories}</p>
   </div>
-</section>'''
+</section>{extra_sections(b)}'''
     return shell(b['seo_title'], body, True)
+
+
+def article_title(slug):
+    fp = os.path.join(ROOT, 'blog', slug, 'index.html')
+    if not os.path.isfile(fp):
+        return None
+    m = re.search(r'<h1>(.*?)</h1>', open(fp, encoding='utf-8').read(), re.S)
+    return html.unescape(re.sub(r'<[^>]+>', '', m.group(1))).strip() if m else None
+
+
+def extra_sections(b):
+    """Story links (story booklets), related articles and FAQ (SEO, 24 Dec). FAQ becomes FAQPage in seo_build."""
+    out = ''
+    if b.get('story_links'):
+        items = ''.join(f'<li><a href="stories/{sl}/">{e(t)}</a></li>' for sl, t in b['story_links'])
+        out += f'''
+
+<section class="sec" id="stories-in" style="padding-top:8px">
+  <div class="wrap">
+    <div class="sec-h"><h2>اقرأ القصص على الموقع</h2><p>كل قصة بالكتيب إلها صفحة فيها ملخصها وأول صفحتين مع الترجمة وكلماتها.</p></div>
+    <ul class="bkp-list">{items}</ul>
+  </div>
+</section>'''
+    rel = [(sl, article_title(sl)) for sl in b.get('related', [])]
+    rel = [(sl, t) for sl, t in rel if t]
+    if rel:
+        items = ''.join(f'<li><a href="blog/{sl}/">{e(t)}</a></li>' for sl, t in rel)
+        out += f'''
+
+<section class="sec" id="read" style="padding-top:8px">
+  <div class="wrap">
+    <div class="sec-h"><h2>مقالات بتكمّل الكتيب</h2></div>
+    <ul class="bkp-list">{items}</ul>
+  </div>
+</section>'''
+    if b.get('faq'):
+        qs = ''.join(f'<details><summary>{e(x["q"])}</summary><p>{e(x["a"])}</p></details>' for x in b['faq'])
+        out += f'''
+
+<section class="sec" id="faqSec" style="padding-top:8px">
+  <div class="wrap">
+    <div class="sec-h"><h2>أسئلة عن الكتيب</h2></div>
+    <div class="faq">{qs}</div>
+  </div>
+</section>'''
+    return out
 
 
 # ------------------------------------------------------------------ the hub
@@ -186,7 +233,7 @@ def hub():
     for sid, h, sub, slug, legacy in SECTIONS:
         b = BY[slug]
         name, hubu, cls = TRACK_NAMES[b['track']]
-        cards = card(b) + ''.join(legacy_card(LEG[x]) for x in legacy)
+        cards = card(b) + ''.join(card(BY[STORY_BOOK_OF_LEGACY[x]]) if x in STORY_BOOK_OF_LEGACY else legacy_card(LEG[x]) for x in legacy)
         parts.append(f'''<section class="sec" id="{sid}" style="padding-top:16px">
   <div class="wrap">
     <div class="sec-h"><span class="kick trk {cls}">المسار {e(name)}</span><h2>{e(h)}</h2><p>{e(sub)} <a href="{hubu.lstrip("/")}">صفحة المسار</a></p></div>
@@ -252,7 +299,7 @@ def home_block():
     items = ''.join(
         f'<article class="bk bk-m"><a class="bk-cv" href="free/{b["slug"]}/" tabindex="-1" aria-hidden="true"><img src="free/covers/{b["slug"]}-thumb.webp" width="600" height="849" alt="" loading="lazy" decoding="async"></a>'
         f'<div class="bk-b">{kick(b)}<h3><a href="free/{b["slug"]}/">{e(b["title"])}</a></h3>{dl_button(b, "btn btn-line btn-sm", "حمّل")}</div></article>'
-        for b in BOOKLETS)
+        for b in BOOKLETS if b.get('group') != 'stories')
     return f'''<section class="sec" id="free" style="padding-top:24px">
   <div class="wrap">
     <div class="sec-h"><h2>مكتبة آفاق: ابدأ بكتيب</h2><p>كتيب قصير لكل مسار، بتحمّله وبتطبّق منه اليوم. <a href="resources/">افتح المكتبة</a></p></div>

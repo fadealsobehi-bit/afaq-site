@@ -71,7 +71,7 @@ BOOKLETS = [
         'kind': 'دليل الذكاء الاصطناعي',
         'hook': 'قبل ما تنسخ جواب الذكاء الاصطناعي: ٤ أسئلة بتحميك من الغلط، و٢٠ أمر جاهز.',
         'pages': 12,
-        'seo_title': '٤ أسئلة قبل ما تنسخ الجواب: كيف تكتب prompt صح' + SUFFIX,
+        'seo_title': '٤ أسئلة قبل ما تنسخ الجواب: ٢٠ أمر جاهز PDF' + SUFFIX,
         'seo_desc': 'كيف تكتب prompt صح وتتأكد من جواب الذكاء الاصطناعي قبل ما تستعمله: معادلة السؤال الصح، ٤ أسئلة للتحقق، و٢٠ أمر جاهز. كتيب PDF بالعربي.',
         'intro': 'أدوات الذكاء الاصطناعي بتجاوب بسرعة وبثقة، حتى لما تكون غلطانة. والجواب الغلط بيطلع بنفس ثقة الجواب الصح. الحل مش إنك تبطّل تستعملها، الحل إنك تسأل صح وتفحص قبل ما تنسخ. هالكتيب دليل عملي لأي حدا بيستعمل الذكاء الاصطناعي بدراسته أو شغله أو مشروعه.',
         'who': 'للمبتدئ وللي بيستعمل الأدوات كل يوم وبدّه جواب بيعتمد عليه.',
@@ -113,7 +113,7 @@ BOOKLETS = [
         'kind': 'قوائم فحص للإعلان',
         'hook': 'كل اللي لازم يصير قبل ما تكبس زر الإعلان، بورقة وحدة وقوائم فحص.',
         'pages': 14,
-        'seo_title': 'قبل ما تطلق إعلانك: الجمهور المستهدف والنص' + SUFFIX,
+        'seo_title': 'قبل ما تطلق إعلانك: قائمة فحص الإعلان PDF' + SUFFIX,
         'seo_desc': 'قبل إعلان فيسبوك وإنستغرام: حدّد الجمهور المستهدف بورقة «زبوني وعرضي»، ارسم رحلة زبونك، وافحص نص الإعلان والحملة والأرقام. كتيب PDF.',
         'intro': 'في ناس بتدفع على إعلان وبتقعد تستنى الرسائل، وما بيجي شي. والمشكلة غالبًا مش بالزر، المشكلة باللي لازم يصير قبله. هالكتيب لصاحب المشروع اللي بدّه يعلن على فيسبوك وإنستغرام: بتعرف زبونك وعرضك، بترسم رحلة زبونك، وبتمرّق على قوائم فحص قبل ما تكبس الزر.',
         'who': 'لصاحب المشروع أو المحل اللي بدّه يعلن بإيده، أو اللي جرّب وما زبط معه.',
@@ -164,3 +164,71 @@ LEGACY = [
     ('adults-10-english-habits', '١٠ عادات يومية لإنجليزيتك', 'عادات قصيرة للمبتدئين الكبار، ١٠ دقايق باليوم، مع جدول أسبوعي للمتابعة.', '/booklets/adults-10-english-habits.pdf', '/img/stories/abeer-s-busy-week.webp', 'EN-A', 'en'),
     ('first-course-template', 'قالب عرض الكورس الأول', 'قالب بيرتّبلك فكرة الكورس وجمهوره ومحتواه وسعره.', '/booklets/first-course-template.pdf', '/img/stories/duha-s-first-presentation.webp', 'DT-L', 'dt'),
 ]
+
+# ---------------------------------------------------------------- story booklets (SEO, 24 Dec)
+# The six story PDFs (already on the site under /booklets/) get their own page at
+# /free/<slug>/, built from the stories they hold (tools/stories_data.py).
+# 'pdf' and 'dl_slug' keep the old file and the old data-booklet name, so the
+# sheet and analytics keep counting them the same way. 'group' keeps them out
+# of the home strip (they show in the library hub, the story pages and articles).
+import json as _json  # noqa: E402
+import os as _os  # noqa: E402
+from stories_data import LEVELS as _LEVELS, STORIES as _STORIES, summary_of as _summary  # noqa: E402
+
+_STORY_BOOKS = [
+    # slug, legacy slug, label in stories.json, pages, title, seo title, code
+    ('stories-kids-foundation', 'afaq-stories-kids-foundation', 'المستوى التأسيسي', 13,
+     'قصص إنجليزي مصورة: المستوى التأسيسي', 'قصص إنجليزي للأطفال مترجمة PDF: المستوى التأسيسي', 'EN-K'),
+    ('stories-kids-level-1', 'afaq-stories-kids-level-1', 'المستوى الأول', 13,
+     'قصص إنجليزي مصورة: المستوى الأول', 'قصص إنجليزي للأطفال مترجمة PDF: المستوى الأول', 'EN-K'),
+    ('stories-kids-level-2', 'afaq-stories-kids-level-2', 'المستوى الثاني', 13,
+     'قصص إنجليزي مصورة: المستوى الثاني', 'قصص إنجليزي للأطفال مترجمة PDF: المستوى الثاني', 'EN-K'),
+    ('stories-kids-level-3', 'afaq-stories-kids-level-3', 'المستوى الثالث', 14,
+     'قصص إنجليزي مصورة: المستوى الثالث', 'قصص إنجليزي للأطفال PDF: المستوى الثالث (الماضي)', 'EN-K'),
+    ('stories-adults-a1', 'afaq-stories-adults-a1', 'الكبار · التأسيس A1', 13,
+     'قصص إنجليزي للكبار: التأسيس A1', 'قصص إنجليزي قصيرة للكبار مترجمة PDF: مستوى A1', 'EN-A'),
+    ('stories-adults-a2', 'afaq-stories-adults-a2', 'الكبار · المحادثة A2', 14,
+     'قصص إنجليزي للكبار: المحادثة A2', 'قصص إنجليزي للكبار للمحادثة PDF: مستوى A2', 'EN-A'),
+]
+_LEG = {l[0]: l for l in LEGACY}
+STORY_BOOK_OF_LEGACY = {}
+for _slug, _old, _label, _pages, _title, _seo, _code in _STORY_BOOKS:
+    _lv = _LEVELS[_label]
+    _ss = [s for s in _STORIES if s['label'] == _label]
+    _kids = _lv['kids']
+    _names = '، '.join(s['title'] for s in _ss[:3])
+    _n = str(len(_ss)).translate(str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩'))
+    _desc = (f'{_n} قصص إنجليزي قصيرة مع الترجمة للعربي والصور وجدول الكلمات، '
+             + ('للأطفال' if _kids else 'للكبار') + f' ({_lv["short"]}): {_names} وغيرها. كتيب PDF للطباعة.')
+    if len(_desc) > 155:
+        _desc = _desc[:154].rsplit('، ', 1)[0] + ' وغيرها.'
+    STORY_BOOK_OF_LEGACY[_old] = _slug
+    BOOKLETS.append({
+        'slug': _slug, 'dl_slug': _old, 'pdf': _LEG[_old][3], 'group': 'stories',
+        'code': _code, 'track': 'en', 'audience': 'kids' if _kids else 'adults',
+        'title': _title, 'kind': 'قصص PDF', 'pages': _pages,
+        'hook': _LEG[_old][2],
+        'seo_title': _seo + SUFFIX if len(_seo + SUFFIX) <= 60 else _seo,
+        'seo_desc': _desc,
+        'intro': (f'{_n} قصص قصيرة بالإنجليزي بصور ملوّنة، ومع كل صفحة ترجمتها للعربي، وبآخر كل قصة جدول كلماتها. '
+                  + ('بتقرأوها سوا ١٠ دقايق باليوم، وما بيلزمك تكون بتحكي إنجليزي منيح لتساعد طفلك.' if _kids
+                     else 'مواقف من الحياة اليومية بتقرأها وبتعيد جملها بصوت عالي، لتحكي مش بس تفهم.')),
+        'who': _lv['who'] + '.',
+        'use': ('اطبعوا الكتيب أو افتحوه على الموبايل، واقرأوا قصة وحدة بالأسبوع على ٣ مراحل: قبل القراءة، وخلالها، وبعدها. '
+                'وكل قصة إلها صفحة على الموقع فيها أول صفحتين وكلماتها.' if _kids else
+                'اقرأ القصة بالإنجليزي أول وخمّن المعنى، وبعدين افتح الترجمة. اختار من كل قصة جملتين بتستعملهم بيومك.'),
+        'bullets': [f'{s["title"]}: {_summary(s)}' for s in _ss],
+        'story_links': [(s['slug'], s['title']) for s in _ss],
+        'course': (('English for Kids', '/kids-english/', 'كورس إنجليزي للأطفال لايف على زوم، بعد تقييم مستوى.') if _kids else
+                   ('احكي إنجليزي', '/adults-english/', 'كورس إنجليزي للكبار بحصص مباشرة بتحكي فيها إنجليزي جوّا الحصة.')),
+        'thanks_wa': f'أهلاً آفاق رقمية، حمّلت «{_title}» وبدي أسأل عن ' + ('ابني.' if _kids else 'كورس الكبار.'),
+        'related': (['english-short-stories-for-kids-with-translation', 'how-to-choose-english-books-and-picture-stories-for-kids',
+                     'child-understands-english-but-wont-speak'] if _kids else
+                    ['english-phrases-for-daily-conversation', 'how-to-learn-english-from-zero-for-adults',
+                     'how-to-memorize-english-vocabulary-without-forgetting']),
+    })
+
+# FAQ + related articles for the main booklets (written by the team, 24 Dec)
+_EXTRA = _json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'booklet_extra.json'), encoding='utf-8'))
+for _b in BOOKLETS:
+    _b.update(_EXTRA.get(_b['slug'], {}))
