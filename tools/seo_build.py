@@ -11,8 +11,15 @@ What it owns in each <head>: the <title>, everything between
 <!-- seo:start --> and <!-- seo:end -->, and it removes any other
 description / og: / twitter: / canonical / ld+json tags so they are not
 duplicated. It never touches <body> markup.
+
+It also keeps two shared scripts in the <head> of every public page,
+landing pages included (one line each, version = hash of the file):
+/analytics.js (GA4, see 40-tech.md) and, on pages with a Vimeo facade,
+/vfacade.js. On the home page it leaves one commented
+google-site-verification meta for a Search Console token (never rewritten).
 """
 import glob
+import hashlib
 import html
 import json
 import os
@@ -427,6 +434,38 @@ apply('program.html', prog_title, block)
 LANDING = ['kids-english', 'adults-english', 'ai-basics', 'digital-teacher', 'ialanak-yabee', 'ads-from-zero']
 for slug in LANDING:
     sitemap.append((SITE + '/' + slug + '/', git_date(slug + '/index.html'), '0.9'))
+
+# ---- shared head scripts: analytics on every public page, the Vimeo facade where a page has one
+def asset_tag(name):
+    v = hashlib.md5(open(os.path.join(ROOT, name), 'rb').read()).hexdigest()[:8]
+    return f'<script src="/{name}?v={v}" defer></script>'
+
+
+def ensure_scripts(path):
+    fp = os.path.join(ROOT, path)
+    s = open(fp, encoding='utf-8').read()
+    head, sep, rest = s.partition('</head>')
+    assert sep, path
+    for name in ('analytics.js', 'vfacade.js'):
+        head = re.sub(r'\n?<script src="/' + re.escape(name) + r'\?v=[^"]*" defer></script>', '', head)
+    names = ['analytics.js'] + (['vfacade.js'] if 'data-src="https://player.vimeo.com/' in rest else [])
+    if path == 'index.html' and 'google-site-verification' not in head:
+        head = head.rstrip() + '\n' + GSC_META
+    m = re.match(r'(.*?)(\s*)$', head, re.S)
+    head = m.group(1) + ''.join('\n' + asset_tag(n) for n in names) + m.group(2)
+    out = head + sep + rest
+    if out != s:
+        open(fp, 'w', encoding='utf-8').write(out)
+
+
+# Search Console (HTML tag method): paste the token in content="" and remove the comment marks.
+# Written once; this script never rewrites or removes it afterwards.
+GSC_META = '<!-- Google Search Console: الصق الرمز بـ content وشيل علامات التعليق --><!-- <meta name="google-site-verification" content=""> -->'
+PUBLIC = (list(PAGES) + list(NOINDEX) + ['program.html', 'instructor.html']
+          + [f'blog/{a[2].split("/")[2]}/index.html' for a in articles]
+          + [slug + '/index.html' for slug in LANDING])
+for path in PUBLIC:
+    ensure_scripts(path)
 
 # ---- sitemap.xml
 seen, rows = set(), []

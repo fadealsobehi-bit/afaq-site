@@ -24,10 +24,9 @@
 <meta name="twitter:image" content="https://afaqskills.com/ads-from-zero/og.jpg?v=1">
 <meta name="theme-color" content="#0B1020">
 <link rel="icon" href="/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://player.vimeo.com">
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/tajawal-arabic-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts-lp.css">
 <style>
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -172,11 +171,13 @@ footer a{color:#A8B0D3;display:inline-block;padding:12px 6px}
 .ferr-f{margin:-6px 0 12px}
 @media(max-width:600px){.hg{gap:20px!important}.htxt{display:contents!important}.htxt>*{order:3}.htxt>:nth-child(-n+3){order:1}.htxt>:first-child{justify-self:start}.hg>.hgv{order:2}}
 </style>
+<script src="/analytics.js?v=b2b15130" defer></script>
+<script src="/vfacade.js?v=94db83c1" defer></script>
 </head>
 <body>
 <header>
   <div class="wrap hd">
-    <a class="logo" href="#top"><img src="/logo.png" alt="" width="40" height="40" style="border-radius:50%">آفاق رقمية</a>
+    <a class="logo" href="#top"><img src="/logo-88.webp" alt="" width="40" height="40" style="border-radius:50%">آفاق رقمية</a>
     <nav class="nl" aria-label="أقسام الصفحة">
       <a href="#what">شو يعني إعلان ممول</a>
       <a href="#curriculum">المنهج</a>
@@ -205,7 +206,7 @@ footer a{color:#A8B0D3;display:inline-block;padding:12px 6px}
     </div>
     <div class="hgv">
       <div class="vid">
-        <iframe id="vid" src="https://player.vimeo.com/video/1257568560?autoplay=1&amp;loop=0&amp;playsinline=1&amp;autopause=0&amp;title=0&amp;byline=0&amp;portrait=0&amp;dnt=1&amp;unmute_button=0" title="فيديو تعريف من آفاق رقمية عن الإعلانات الممولة" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+        <iframe id="vid" data-src="https://player.vimeo.com/video/1257568560?autoplay=1&amp;loop=0&amp;playsinline=1&amp;autopause=0&amp;title=0&amp;byline=0&amp;portrait=0&amp;dnt=1&amp;unmute_button=0" title="فيديو تعريف من آفاق رقمية عن الإعلانات الممولة" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
       </div>
       <button type="button" id="sndOn" class="snd pulse"><svg width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>شغّل الصوت</button>
       <button type="button" id="sndOff" class="snd off" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4z"/></svg>كتم الصوت</button>
@@ -366,7 +367,7 @@ footer a{color:#A8B0D3;display:inline-block;padding:12px 6px}
   <div class="wrap sp">
     <div class="rv" style="position:relative">
       <div aria-hidden="true" style="position:absolute;inset:20px -14px -14px 20px;border-radius:30px;background:#F2B33D"></div>
-      <img src="/fadi.jpg" alt="فادي الصبيحي" width="1280" height="853" loading="lazy" decoding="async" style="position:relative;width:100%;height:auto;aspect-ratio:1280/853;object-fit:cover;object-position:50% 20%;border-radius:30px;display:block">
+      <img src="/fadi.webp" alt="فادي الصبيحي" width="960" height="640" loading="lazy" decoding="async" style="position:relative;width:100%;height:auto;aspect-ratio: 960 / 640;object-fit:cover;object-position:50% 20%;border-radius:30px;display:block">
     </div>
     <div class="rv">
       <span class="tag t-dteal">مين بيشرح</span>
@@ -389,10 +390,10 @@ footer a{color:#A8B0D3;display:inline-block;padding:12px 6px}
       <p class="lead">رسايل حقيقية من طلاب دورات وورشات آفاق على واتساب، خبّينا أسماءهم وأرقامهم.</p>
     </div>
     <div class="rgrid rv">
-      <figure><img src="/ialanak-yabee/img/review1.jpg" width="1080" height="966" alt="رسالة من طالب في آفاق عن دورة التسويق" loading="lazy" decoding="async"></figure>
-      <figure><img src="/ialanak-yabee/img/review3.jpg" width="1080" height="744" alt="رسالة من طالب في آفاق عن دورة التسويق" loading="lazy" decoding="async"></figure>
-      <figure><img src="/ialanak-yabee/img/review2.jpg" width="1080" height="317" alt="رسالة من طالب في آفاق عن ورشة التسويق" loading="lazy" decoding="async"></figure>
-      <figure><img src="/ialanak-yabee/img/review4.jpg" width="1076" height="339" alt="رسالة من طالب في آفاق عن جلسة تسويق" loading="lazy" decoding="async"></figure>
+      <figure><img src="/ialanak-yabee/img/review1.webp" width="800" height="716" alt="رسالة من طالب في آفاق عن دورة التسويق" loading="lazy" decoding="async"></figure>
+      <figure><img src="/ialanak-yabee/img/review3.webp" width="800" height="551" alt="رسالة من طالب في آفاق عن دورة التسويق" loading="lazy" decoding="async"></figure>
+      <figure><img src="/ialanak-yabee/img/review2.webp" width="800" height="235" alt="رسالة من طالب في آفاق عن ورشة التسويق" loading="lazy" decoding="async"></figure>
+      <figure><img src="/ialanak-yabee/img/review4.webp" width="800" height="252" alt="رسالة من طالب في آفاق عن جلسة تسويق" loading="lazy" decoding="async"></figure>
     </div>
   </div>
 </section>
@@ -505,7 +506,7 @@ footer a{color:#A8B0D3;display:inline-block;padding:12px 6px}
 
   // Meta Pixel. ما بيشتغل بمعاينة Claude، بس على الدومين الحقيقي.
   if (real && !window.fbq) {
-    !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = true; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = true; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = true; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = true; t.src = v; /* PIXEL_LATER: fbevents.js بعد الـ load أو أول تفاعل، والأحداث بتستنى بالـ queue */ var go = function () { if (t.parentNode) return; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }; if (b.readyState === 'complete') setTimeout(go, 0); else f.addEventListener('load', function () { setTimeout(go, 0); }); ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (x) { f.addEventListener(x, go, { once: true, passive: true }); }); }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
     window.fbq('init', PIXEL);
     window.fbq('track', 'PageView');
   }
@@ -588,6 +589,7 @@ footer a{color:#A8B0D3;display:inline-block;padding:12px 6px}
       fetch(SHEET, { method: 'POST', mode: 'no-cors', keepalive: true, body: b }).catch(function () {});
     }
     track('Lead', { value: PRICE, currency: 'USD' });
+    if (typeof window.afaqTrack === 'function') window.afaqTrack('generate_lead', { track: 'mk', course: 'MK-R', source: 'lp-ads-from-zero' });
     sent = true;
     var link = waLink(msg); lastLink = link;
     document.getElementById('okWa').href = link;
