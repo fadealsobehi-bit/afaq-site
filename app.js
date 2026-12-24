@@ -277,8 +277,8 @@ function libRead(it) {
   libDialogs();
   $('#lrT').textContent = it.title;
   const d = $('#lrD'); d.classList.toggle('hidden', !it.dl); if (it.dl) d.href = it.dl;
-  d.dataset.file = it.title; d.dataset.track = libTrack(it);
-  if (it.kind !== 'story' && window.afaqTrack) afaqTrack('file_download', { track: libTrack(it), file_name: it.title.slice(0, 100), method: 'open' });
+  d.dataset.file = String(it.title || ''); d.dataset.track = libTrack(it);
+  if (it.kind !== 'story' && window.afaqTrack) afaqTrack('file_download', { track: libTrack(it), file_name: String(it.title || '').slice(0, 100), method: 'open' });
   $('#lrB').innerHTML = it.embed
     ? `<iframe src="${esc(it.read)}" title="${esc(it.title)}" allow="autoplay" loading="lazy"></iframe>`
     : `<div class="rlink"><p>${it.kind === 'story' ? 'القصة' : 'الكتيب'} بيفتح بصفحة جديدة.</p><a class="btn btn-coral" target="_blank" rel="noopener" href="${esc(it.read)}">افتح الآن</a></div>`;
@@ -302,7 +302,7 @@ function libOpen(it) {
       await api('/leads', { method: 'POST', body: { name: f.name.trim(), email: f.email.trim(), whatsapp: f.whatsapp.trim(), website: f.website, interest: it.title, message: 'لمين: ' + f.who + ' · أهم شي: ' + f.goal, source: story ? 'قصة' : 'كتيب', utm: utmString() } });
       try { localStorage.setItem('afaq-lead', JSON.stringify({ name: f.name.trim(), email: f.email.trim(), whatsapp: f.whatsapp.trim() })); } catch { /* تجاهل */ }
       if (window.fbq) fbq('track', 'Lead', { content_name: it.title, content_category: story ? 'story' : 'booklet' });
-      if (window.afaqTrack) afaqTrack('generate_lead', { track: libTrack(it), source: story ? 'story' : 'booklet', item: it.title.slice(0, 80) });
+      if (window.afaqTrack) afaqTrack('generate_lead', { track: libTrack(it), source: story ? 'story' : 'booklet', item: String(it.title || '').slice(0, 80) });
       g.close(); libRead(it);
     } catch (x) { err.textContent = x.message; err.classList.remove('hidden'); }
     finally { B.disabled = false; B.textContent = 'افتح الآن'; }
