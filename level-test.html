@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://afaqskills.com/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="آفاق رقمية: كورسات إنجليزي أونلاين للأطفال والكبار">
+<meta property="og:image:alt" content="آفاق رقمية: إنجليزي، ذكاء اصطناعي، معلم رقمي، وتسويق وإعلانات">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="اختبار تحديد مستوى الإنجليزية أونلاين | آفاق رقمية">
 <meta name="twitter:description" content="اختبر مستواك بالإنجليزية بنفسك في حوالي ١٠ دقائق: ٣٠ سؤالاً في القواعد والمفردات والقراءة والاستماع، ونتيجة فورية وتوصية بالبرنامج المناسب.">
@@ -173,7 +173,7 @@ function render() {
   $('#q-text').focus({ preventScroll: true });
 }
 function level(t) {
-  if (t <= 10) return { k: 'foundation', t: 'مستوى التأسيس (A1 تقريباً)', ins: 'معرفتك الحالية بحاجة لبناء الأساس خطوة بخطوة، وهذا طبيعي. نبدأ بالأساسيات بثقة، ضمن مجموعة صغيرة.', p: 'adults-foundation', why: 'كورس التأسيس على Cambridge Evolve 1 (مستوى A1)، ٣ أشهر وحصتان أسبوعياً.' };
+  if (t <= 10) return { k: 'foundation', t: 'مستوى التأسيس (A1 تقريباً)', ins: 'معرفتك الحالية بحاجة لبناء الأساس خطوة بخطوة، وهذا طبيعي. نبدأ بالأساسيات بثقة، ضمن مجموعة صغيرة.', p: 'adults-foundation', why: 'كورس التأسيس على Cambridge Evolve 1 (مستوى A1)، شهران وحصتان أسبوعياً.' };
   if (t <= 20) return { k: 'elementary', t: 'مستوى الأساسيات المتقدمة (A2 تقريباً)', ins: 'تفهم الأساسيات نوعاً ما، والمهم الآن أن تتدرب على الكلام وتبني الطلاقة بمجموعة صغيرة.', p: 'adults-conversation', why: 'كورس المحادثة على Cambridge Evolve 2 (مستوى A2)، شهران وحصتان أسبوعياً.' };
   if (t <= 26) return { k: 'intermediate', t: 'مستوى متوسط (B1 تقريباً)', ins: 'لغتك جيدة. الفرق غالباً بالتردد أثناء الكلام، والتدريب على المحادثة هو الأنفع لك.', p: 'adults-conversation', why: 'كورس المحادثة مناسب للتدريب على الكلام. وبنؤكد الدقة معك بتقييم المستوى قبل التسجيل.' };
   return { k: 'advanced', t: 'مستوى متقدم', ins: 'نتيجتك مرتفعة. برامجنا الحالية للكبار على مستويي A1 وA2، فالأفضل نحكي معك ونقيّم احتياجك بدقة.', p: '', why: 'احجز تقييم المستوى ونحكي معك عن الأنسب لك.' };
