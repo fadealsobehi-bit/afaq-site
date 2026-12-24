@@ -83,9 +83,9 @@ async function load() {
         <div class="in">
           <span class="price${c.price > 0 ? '' : ' ask'}">${esc(priceText(c))}</span>${c.price > 0 ? `<small class="muted" style="display:block;margin-top:2px">للكورس كامل${L.duration ? ' · ' + esc(L.duration) : ''}</small>` : ''}
           <div id="state"></div>
-          <ul>${[L.monthly ? 'دورة جديدة كل شهر' : 'الدفعة القادمة: ' + nextCohort() + ' (كل دفعة أول كل شهر)', 'حصص مباشرة على ' + PF + (L.perWeek ? ' (حصتين بالأسبوع)' : ''), L.monthly ? '' : 'مواعيد مرنة: بتتحدد بعد التقييم', L.recorded ? 'تسجيل كل حصة متاح لك' : '', 'قروب واتساب للمتابعة', L.noReports ? '' : 'متابعة وتقارير'].filter(Boolean).map(x => '<li>' + esc(x) + '</li>').join('')}</ul>${D.seats ? (D.seats.left <= 0
+          <ul>${[L.monthly ? 'دورة جديدة كل شهر' : 'دفعة جديدة كل شهر', 'حصص مباشرة على ' + PF + (L.perWeek ? ' (حصتين بالأسبوع)' : ''), L.monthly ? '' : 'مواعيد مرنة: بتتحدد بعد التقييم', L.recorded ? 'تسجيل كل حصة متاح لك' : '', 'قروب واتساب للمتابعة', L.noReports ? '' : 'متابعة وتقارير'].filter(Boolean).map(x => '<li>' + esc(x) + '</li>').join('')}</ul>${D.seats ? (D.seats.left <= 0
   ? `<p class="notice bad"><b>اكتملت مقاعد الدفعة القادمة.</b> <a href="assessment.html?w=1&t=${encodeURIComponent(c.title)}">سجّل اهتمامك للدفعة اللي بعدها</a></p>`
-  : `<p class="seats${D.seats.left <= 3 ? ' low' : ''}">${D.seats.left <= 3 ? 'آخر ' + AR(D.seats.left) + (D.seats.left === 1 ? ' مقعد' : D.seats.left === 2 ? ' مقعدين' : ' مقاعد') : D.seats.left >= D.seats.cap ? 'حدّ المجموعة ' + AR(D.seats.cap) + ' طلاب، مقاعد محدودة' : 'المقاعد المتاحة: ' + AR(D.seats.left) + ' من ' + AR(D.seats.cap)} بالدفعة القادمة</p>`) : ''}
+  : `<p class="seats">المجموعة بحدّ أقصى ${AR(D.seats.cap)} طلاب</p>`) : ''}
 ${L.recordedSoon ? `<p class="notice"><b>النسخة المسجّلة قريباً.</b> <a href="assessment.html?w=1&t=${encodeURIComponent(c.title)}">سجّل اهتمامك لنخبرك أول ما تنزل</a></p>` : ''}
           <p class="safe">${c.category === 'digital' || /teacher/.test(c.slug) ? 'احجز استشارة قبل التسجيل' : 'استشارة وتقييم مستوى قبل التسجيل'}</p>
         </div>
