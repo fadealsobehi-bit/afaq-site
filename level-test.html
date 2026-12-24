@@ -84,6 +84,13 @@
       <p id="r-insight" style="font-size:19px"></p>
       <div id="r-skills" style="margin-top:14px"></div>
       <div class="lt-rec" id="r-rec"></div>
+      <!-- A01: مكان الرسالة الصوتية (A01) فوق زر الواتساب. بيضل مخفي لحد ما يصير في ملف: شيل التعليق وحط الرابط بـ src، والسكربت تحت بيظهره لحاله.
+      <audio id="a01" preload="none" controls hidden src=""></audio>
+      -->
+      <div class="lt-wa" style="margin:18px 0 6px">
+        <a class="btn btn-wa btn-block" id="r-wa" href="https://wa.me/962796894302" target="_blank" rel="noopener" style="min-height:56px;font-size:19px"><svg viewBox="0 0 24 24" width="24" height="24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg><span>احكي مع فريقنا على واتساب</span></a>
+        <p class="muted" style="margin-top:8px;font-size:15px;text-align:center">بتوصلنا نتيجتك والكورس المقترح برسالة جاهزة، ومنساعدك تختار.</p>
+      </div>
       <form id="f-lead" novalidate onsubmit="return false">
         <h3 style="margin-bottom:8px">احفظ نتيجتك واحجز استشارة</h3>
         <label class="field">رقم الواتساب (مع رمز الدولة)<input name="whatsapp" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="9627xxxxxxxx" required maxlength="30"></label>
@@ -187,9 +194,17 @@ async function result() {
   let rec = `<b>التوصية المبدئية:</b> ${esc(L.why)}`;
   if (L.p) { try { const d = await api('/courses/' + L.p); R.title = d.course.title; rec = `<b>التوصية المبدئية: ${esc(d.course.title)}</b><br>${esc(L.why)}<br><a class="btn btn-line btn-sm" style="margin-top:10px" href="${courseHref(d.course)}">تفاصيل البرنامج</a>`; } catch { /* نكمل بدون رابط */ } }
   $('#r-rec').innerHTML = rec + '<p class="muted" style="margin-top:10px;font-size:15px">هذه نتيجة تقريبية من اختبار قصير، وليست شهادة. التقييم الدقيق مع المدرّب قبل التسجيل.</p>';
+  const recName = { 'adults-foundation': 'English Basics', 'adults-conversation': 'Speak Up' }[L.p] || 'تقييم مستوى مع المدرّب';
+  R.waMsg = 'مرحبا فريق آفاق، أنا ' + name + '. خلّصت اختبار المستوى: النتيجة ' + t + ' من 30، ' + L.t + '. الكورس المقترح: ' + recName + '. بدي أعرف الخطوة الجاية.';
+  setWa();
   $('#r-level').focus({ preventScroll: true });
   if (window.fbq) fbq('trackCustom', 'LevelTestCompleted', { score: t });
 }
+// زر واتساب بآخر الاختبار: لرقم الأكاديمية (api/site.json، ونفس رقم الفوتر احتياط)، ومعه المستوى والكورس المقترح
+const WA_TEAM = () => String((SITE.contact || {}).whatsapp || '962796894302').replace(/\D/g, '');
+function setWa() { const a = $('#r-wa'); if (a && R) a.href = 'https://wa.me/' + WA_TEAM() + '?text=' + encodeURIComponent(R.waMsg || ''); }
+$('#r-wa').addEventListener('click', () => { setWa(); if (window.fbq) fbq('track', 'Contact', { content_name: 'level-test' }); });
+const a01 = document.getElementById('a01'); if (a01 && a01.getAttribute('src')) a01.hidden = false;
 liveFix($('#f-lead'));
 $('#f-lead').onsubmit = async e => {
   e.preventDefault();
