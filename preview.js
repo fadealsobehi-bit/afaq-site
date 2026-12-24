@@ -30,7 +30,7 @@
         if (!LEAD_WEBHOOK) return Promise.resolve(new Response(JSON.stringify({ error: 'الفورم لسا ما اشتغل. راسلنا على واتساب لو سمحت.' }), { status: 400, headers: { 'Content-Type': 'application/json' } }));
         var raw = {}; try { raw = JSON.parse(o.body || '{}'); } catch (e) {}
         // كل الفورمات بتبعت نفس الأعمدة بالشيت، وأي حقل ثاني ما بينبعت
-        var d = {}; ['name','whatsapp','email','age','interest','message','source','utm','website'].forEach(function(k){ if (raw[k] != null && raw[k] !== '') d[k] = String(raw[k]).slice(0, 500); });
+        var d = {}; ['name','whatsapp','email','age','goal','interest','message','source','utm','website'].forEach(function(k){ if (raw[k] != null && raw[k] !== '') d[k] = String(raw[k]).slice(0, 500); });
         d.page = location.pathname; d.sent_at = new Date().toISOString();
         var b = new URLSearchParams(); Object.keys(d).forEach(function(k){ if (d[k] != null) b.append(k, String(d[k])); });
         return f(LEAD_WEBHOOK, { method: 'POST', mode: 'no-cors', body: b }).then(function(){ return new Response(JSON.stringify({ ok: true }), { status: 200, headers: { 'Content-Type': 'application/json' } }); }, function(){ return new Response(JSON.stringify({ error: 'تعذّر الإرسال. جرّب مرة ثانية أو راسلنا على واتساب.' }), { status: 400, headers: { 'Content-Type': 'application/json' } }); });
