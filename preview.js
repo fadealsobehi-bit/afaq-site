@@ -47,8 +47,10 @@
         var send = function(items){ return new Response(JSON.stringify({ items: items }), { headers: { 'Content-Type': 'application/json' } }); };
         var shown = function(o){ return String(o.show || '').trim() !== 'لا'; };
         if (tab === 'booklets') return sheet.then(function(rows){ return send(rows.filter(shown)); });
-        // نصوص القصص من ملف الموقع data/stories.json، والصور (وأي قصة زيادة أو تعديل) من الشيت
-        return Promise.all([sheet, afaqData()]).then(function(v){ return send(afaqMerge(tab, v[0], v[1])); });
+        // نصوص القصص من ملف الموقع data/stories.json، والصور (وأي قصة زيادة أو تعديل) من الشيت.
+        // الشيت ممكن يتأخر كتير عالموبايل: بعد ٤ ثواني منكمّل بنصوص الملف لحالها، لتفتح القصة وما تضل الصفحة فاضية.
+        var sheetOrWait = Promise.race([sheet, new Promise(function(r){ setTimeout(function(){ r([]); }, 4000); })]);
+        return Promise.all([sheetOrWait, afaqData()]).then(function(v){ return send(afaqMerge(tab, v[0], v[1])); });
       }
       if ((o.method || 'GET').toUpperCase() !== 'GET') return Promise.resolve(new Response(JSON.stringify({ error: 'هالخدمة مو متاحة على الموقع. راسلنا على واتساب لو سمحت.' }), { status: 400, headers: { 'Content-Type': 'application/json' } }));
       return f(url.split('?')[0].replace(/\/$/, '') + '.json');
