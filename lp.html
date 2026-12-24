@@ -151,7 +151,7 @@
       const d = $('#done'); d.classList.remove('hidden');
       d.setAttribute('tabindex', '-1'); d.focus();
       d.innerHTML = `<b>وصلنا طلبك، شكراً ${esc(f.name)}.</b><br>رح نتواصل معك على واتساب خلال ٢٤ ساعة.`
-        + (wa ? `<p style="margin-top:14px"><a class="btn btn-coral" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent('أهلاً، أنا ' + f.name + '. تركت بياناتي لـ ' + c.title)}">أو راسلنا الآن على واتساب</a></p>` : '');
+        + (wa ? `<p style="margin-top:14px"><a class="btn btn-coral" style="color:#fff" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent('أهلاً، أنا ' + f.name + '. تركت بياناتي لـ ' + c.title)}">أو راسلنا الآن على واتساب</a></p>` : '');
     } catch (x) { err.textContent = x.message; err.classList.remove('hidden'); btn.disabled = false; const bad = /بريد/.test(x.message) ? F.email : /واتساب/.test(x.message) ? F.whatsapp : /اسمك/.test(x.message) ? F.name : null; if (bad) { bad.setAttribute('aria-invalid', 'true'); bad.focus(); } }
   };
 })();
